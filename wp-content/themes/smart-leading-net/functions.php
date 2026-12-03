@@ -122,6 +122,7 @@ require SLN_THEME_DIR . '/inc/ppc-google-ads-admin-fields.php';
 require SLN_THEME_DIR . '/inc/ppc-google-ads-admin.php';
 require SLN_THEME_DIR . '/inc/ppc-subpages.php';
 require SLN_THEME_DIR . '/inc/ppc-subpage-ui.php';
+require SLN_THEME_DIR . '/inc/seo-subpages-v2.php';
 require SLN_THEME_DIR . '/inc/portfolio-page-helpers.php';
 require SLN_THEME_DIR . '/inc/portfolio-page-save.php';
 require SLN_THEME_DIR . '/inc/portfolio-page-admin-fields.php';
@@ -129,13 +130,16 @@ require SLN_THEME_DIR . '/inc/portfolio-page-admin.php';
 require SLN_THEME_DIR . '/inc/case-study-cpt.php';
 require SLN_THEME_DIR . '/inc/case-study-admin.php';
 require SLN_THEME_DIR . '/inc/case-study-watermark.php';
+require SLN_THEME_DIR . '/inc/case-study-hub-admin.php';
 require SLN_THEME_DIR . '/inc/demo-package.php';
 require SLN_THEME_DIR . '/inc/demo-importer.php';
 require SLN_THEME_DIR . '/inc/demo-exporter.php';
 require SLN_THEME_DIR . '/inc/ai-chat-api.php';
 require SLN_THEME_DIR . '/inc/home-helpers.php';
+require SLN_THEME_DIR . '/inc/home-content-admin.php';
 require SLN_THEME_DIR . '/inc/referral-partners.php';
 require SLN_THEME_DIR . '/inc/home-pages-seed.php';
+require SLN_THEME_DIR . '/inc/content-sync.php';
 require SLN_THEME_DIR . '/inc/mega-menu.php';
 
 /**

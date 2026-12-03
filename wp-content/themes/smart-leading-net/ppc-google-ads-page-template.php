@@ -27,8 +27,19 @@ while ( have_posts() ) :
 	get_template_part( 'template-parts/ppc-google-ads/stats' );
 	get_template_part( 'template-parts/ppc-google-ads/trust-bar' );
 	get_template_part( 'template-parts/ppc-google-ads/reality' );
-	$sln_is_hub = function_exists( 'sln_ppc_is_hub' ) && sln_ppc_new_design() && sln_ppc_is_hub();
-	if ( $sln_is_hub ) {
+	$sln_is_hub  = function_exists( 'sln_ppc_is_hub' ) && sln_ppc_new_design() && sln_ppc_is_hub();
+	$sln_seo_hub = $sln_is_hub && function_exists( 'sln_seo_v2_is_hub' ) && sln_seo_v2_is_hub();
+	if ( $sln_is_hub && ! $sln_seo_hub ) {
+		get_template_part( 'template-parts/ppc-google-ads/services-hub' );
+	}
+	// SEO pages: "What is [service]?" comes before "How does it work?"
+	// (owner, 2 Dec 2026): problem → definition → how it works.
+	$sln_truth_first = function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug();
+	if ( $sln_truth_first ) {
+		get_template_part( 'template-parts/ppc-google-ads/quick-truth' );
+	}
+	// SEO hub: the services grid follows "What are SEO services?".
+	if ( $sln_seo_hub ) {
 		get_template_part( 'template-parts/ppc-google-ads/services-hub' );
 	}
 	if ( function_exists( 'sln_ppc_new_design' ) && sln_ppc_new_design() && sln_ppc_guide_steps() ) {
@@ -36,13 +47,20 @@ while ( have_posts() ) :
 	} else {
 		get_template_part( 'template-parts/ppc-google-ads/approach' );
 	}
-	if ( $sln_is_hub ) {
+	if ( $sln_seo_hub ) {
+		get_template_part( 'template-parts/ppc-google-ads/seo-vs-ppc', null, sln_seo_v2_seo_vs_ppc_args() );
+	} elseif ( $sln_is_hub ) {
 		get_template_part( 'template-parts/ppc-google-ads/guide', null, sln_ppc_explainer() );
 		get_template_part( 'template-parts/ppc-google-ads/seo-vs-ppc' );
 	} else {
-		get_template_part( 'template-parts/ppc-google-ads/quick-truth' );
+		if ( ! $sln_truth_first ) {
+			get_template_part( 'template-parts/ppc-google-ads/quick-truth' );
+		}
 		if ( function_exists( 'sln_ppc_page_extras' ) && sln_ppc_new_design() ) {
 			foreach ( sln_ppc_page_extras() as $sln_extra ) {
+				if ( 'before-related' === ( $sln_extra[2] ?? '' ) ) {
+					continue;
+				}
 				get_template_part( 'template-parts/ppc-google-ads/' . $sln_extra[0], null, $sln_extra[1] );
 			}
 		}
@@ -53,15 +71,31 @@ while ( have_posts() ) :
 		sln_ppc_render_home_section( 'expertise' );
 	}
 	get_template_part( 'template-parts/ppc-google-ads/process' );
-	get_template_part( 'template-parts/ppc-google-ads/mid-cta' );
+	// SEO pages show the audit CTA after Industries instead, so it doesn't sit
+	// between two dark-blue blocks (owner, 2 Dec 2026).
+	$sln_seo_page = function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug();
+	if ( ! $sln_seo_page ) {
+		get_template_part( 'template-parts/ppc-google-ads/mid-cta' );
+	}
 	if ( function_exists( 'sln_ppc_render_home_section' ) ) {
 		sln_ppc_render_home_section( 'case-studies' );
 	}
 	get_template_part( 'template-parts/ppc-google-ads/proof' );
 	get_template_part( 'template-parts/ppc-google-ads/industries' );
+	if ( $sln_seo_page ) {
+		get_template_part( 'template-parts/ppc-google-ads/mid-cta' );
+	}
 	get_template_part( 'template-parts/ppc-google-ads/roi-estimator' );
 	sln_render_lead_analytics_section();
 	get_template_part( 'template-parts/ppc-google-ads/pricing' );
+	if ( function_exists( 'sln_ppc_page_extras' ) && sln_ppc_new_design() && ! $sln_is_hub ) {
+		foreach ( sln_ppc_page_extras() as $sln_extra ) {
+			if ( 'before-related' === ( $sln_extra[2] ?? '' ) ) {
+				get_template_part( 'template-parts/ppc-google-ads/' . $sln_extra[0], null, $sln_extra[1] );
+			}
+		}
+	}
+	get_template_part( 'template-parts/ppc-google-ads/related' );
 	get_template_part( 'template-parts/ppc-google-ads/faq' );
 	if ( function_exists( 'sln_ppc_render_audit_form' ) ) {
 		sln_ppc_render_audit_form();

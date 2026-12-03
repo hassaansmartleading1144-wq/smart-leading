@@ -45,12 +45,6 @@ function sln_get_default_our_projects_items() {
 		),
 		array(
 			'image_id' => 0,
-			'image'    => 'Cypress-Towne-Dental',
-			'title'    => 'Cypress Towne Dental',
-			'url'      => '#',
-		),
-		array(
-			'image_id' => 0,
 			'image'    => 'badgergranite',
 			'title'    => 'Badger Granite',
 			'url'      => '#',

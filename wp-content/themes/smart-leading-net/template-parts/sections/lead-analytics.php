@@ -11,7 +11,11 @@ $views = array(
 <section class="sln-la" id="marketing-dashboard" aria-labelledby="sln-la-title">
  <div class="sln-la__wrap"><div class="sln-la__grid">
   <div class="sln-la__copy">
+   <?php if ( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ) : // SEO pages: one-line heading (owner, 2 Dec 2026). ?>
+   <h2 id="sln-la-title">Every Lead, <span>One Dashboard.</span></h2>
+   <?php else : ?>
    <h2 id="sln-la-title">Your performance, leads and tasks.<br><span>One marketing dashboard.</span></h2>
+   <?php endif; ?>
    <p class="sln-la__intro">Lead Analytics is our all-in-one marketing analytics and client management platform. See how your marketing is performing, where leads come from and what our team is working on—all in your own client workspace.</p>
    <ol class="sln-la__steps">
     <li><span class="sln-la__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18M6 15v-4m6 4V5m6 10V8"/></svg></span><div><h3>See your marketing performance</h3><p>Review traffic, search visibility, ad spend and conversions from your connected platforms.</p></div></li>

@@ -110,6 +110,105 @@
 		}
 	}
 
+	/* ---------- Process: rail fills and step icons light up as you scroll ---------- */
+	var processWrap = root.querySelector('.sls-csd__process-wrap');
+	if (processWrap) {
+		var psteps = Array.prototype.slice.call(processWrap.querySelectorAll('.sls-csd__pstep'));
+		if (reduce || !hasIO) {
+			processWrap.style.setProperty('--process', '1');
+			psteps.forEach(function (li) { li.classList.add('is-done'); });
+		} else {
+			var ticking = false;
+			var updateProcess = function () {
+				ticking = false;
+				var line = window.innerHeight * 0.6;
+				var box = processWrap.getBoundingClientRect();
+				var k = Math.max(0, Math.min(1, (line - box.top - 30) / Math.max(1, box.height - 60)));
+				processWrap.style.setProperty('--process', k.toFixed(3));
+				psteps.forEach(function (li) {
+					var icon = li.querySelector('.sls-csd__pstep-icon');
+					li.classList.toggle('is-done', !!icon && icon.getBoundingClientRect().top < line);
+				});
+			};
+			var onScroll = function () {
+				if (!ticking) { ticking = true; requestAnimationFrame(updateProcess); }
+			};
+			window.addEventListener('scroll', onScroll, { passive: true });
+			window.addEventListener('resize', onScroll);
+			updateProcess();
+		}
+	}
+
+	/* ---------- Screenshot lightbox (process steps, evidence, challenge image) ---------- */
+	var lightbox = null;
+	function openLightbox(src, caption, opener) {
+		if (!lightbox) {
+			lightbox = document.createElement('dialog');
+			lightbox.className = 'sls-csd-lightbox';
+			lightbox.setAttribute('aria-label', 'Screenshot');
+			lightbox.innerHTML = '<button type="button" aria-label="Close">&times;</button><figure><img alt=""><figcaption></figcaption></figure>';
+			document.body.appendChild(lightbox);
+			lightbox.querySelector('button').addEventListener('click', function () { lightbox.close(); });
+			lightbox.addEventListener('click', function (e) { if (e.target === lightbox) { lightbox.close(); } });
+			lightbox.addEventListener('close', function () {
+				document.documentElement.style.overflow = '';
+				if (lightbox._opener) { lightbox._opener.focus(); }
+			});
+		}
+		var img = lightbox.querySelector('img');
+		var cap = lightbox.querySelector('figcaption');
+		img.src = src;
+		img.alt = caption || '';
+		cap.textContent = caption || '';
+		cap.hidden = !caption;
+		lightbox._opener = opener;
+		document.documentElement.style.overflow = 'hidden';
+		lightbox.showModal();
+	}
+	if (typeof HTMLDialogElement === 'function') {
+		root.addEventListener('click', function (e) {
+			var a = e.target.closest('.sls-csd__zoomable a, .sls-csd__evidence a, .sls-csd__figure a');
+			if (!a || !/\.(png|jpe?g|webp|gif|avif)(\?|$)/i.test(a.getAttribute('href') || '')) { return; }
+			if (e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+			e.preventDefault();
+			var fig = a.closest('figure');
+			var capEl = fig ? fig.querySelector('figcaption') : null;
+			var imgEl = a.querySelector('img');
+			openLightbox(a.href, capEl ? capEl.textContent.trim() : (imgEl ? imgEl.alt : ''), a);
+		});
+	}
+
+	/* ---------- Keyword rankings: filter chips ---------- */
+	var kwBox = root.querySelector('.sls-csd__kw');
+	if (kwBox) {
+		var kwButtons = Array.prototype.slice.call(kwBox.querySelectorAll('[data-kw-filter]'));
+		var kwRows = Array.prototype.slice.call(kwBox.querySelectorAll('.sls-csd__kw-row'));
+		var kwEmpty = kwBox.querySelector('.sls-csd__kw-empty');
+		kwButtons.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var f = btn.getAttribute('data-kw-filter');
+				kwButtons.forEach(function (b) {
+					var on = b === btn;
+					b.classList.toggle('is-active', on);
+					b.setAttribute('aria-pressed', on ? 'true' : 'false');
+				});
+				var shown = 0;
+				kwRows.forEach(function (row) {
+					var t = row.getAttribute('data-kw-tier');
+					var show = f === 'all' || (f === 'top' && t === 'top') || (f === 'page1' && (t === 'top' || t === 'page1'));
+					row.hidden = !show;
+					row.classList.remove('is-filtering');
+					if (show) {
+						shown++;
+						row.classList.add('is-in');
+						if (!reduce) { void row.offsetWidth; row.classList.add('is-filtering'); }
+					}
+				});
+				if (kwEmpty) { kwEmpty.hidden = shown > 0; }
+			});
+		});
+	}
+
 	/* ---------- Mobile sticky CTA: after the hero, hidden again at the final CTA ---------- */
 	var sticky = root.querySelector('.sls-csd__sticky-cta');
 	var hero = root.querySelector('.sls-csd__hero');

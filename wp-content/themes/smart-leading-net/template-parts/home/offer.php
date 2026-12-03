@@ -8,6 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$oc = sln_home_content()['offer'];
 ?>
 
 <section class="home-offer" aria-labelledby="home-offer-heading">
@@ -20,18 +21,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			<div class="home-offer__content">
 				<h2 id="home-offer-heading" class="home-offer__heading">
-					<?php esc_html_e( 'No sales growth?', 'smart-leading-net' ); ?>
-					<span class="home-offer__accent"><?php esc_html_e( 'No covered agency fee.', 'smart-leading-net' ); ?></span>
+					<?php echo esc_html( $oc['title'] ); ?>
+					<span class="home-offer__accent"><?php echo esc_html( $oc['accent'] ); ?></span>
 				</h2>
-				<p class="home-offer__text"><?php esc_html_e( 'For eligible businesses, we agree on a sales target and measure the results together. If we miss the agreed target, the covered agency fee is waived.', 'smart-leading-net' ); ?></p>
-				<p class="home-offer__note"><?php esc_html_e( 'Subject to eligibility and written terms. Advertising and third party costs are separate.', 'smart-leading-net' ); ?></p>
+				<p class="home-offer__text"><?php echo esc_html( $oc['text'] ); ?></p>
+				<p class="home-offer__note"><?php echo esc_html( $oc['note'] ); ?></p>
 			</div>
 
 			<div class="home-offer__action">
 				<?php
 				sln_render_cta_button(
 					array(
-						'text'    => __( 'See if you qualify', 'smart-leading-net' ),
+						'text'    => $oc['btn'],
 						'url'     => sln_home_contact_url(),
 						'variant' => 'secondary',
 					)

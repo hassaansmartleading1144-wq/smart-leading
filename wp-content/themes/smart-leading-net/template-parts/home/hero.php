@@ -17,40 +17,20 @@ $hero_cta    = sln_home_contact_url();
  * Two fixed stat cards beside the hero dashboard (they stay put while the
  * slides change). 100k+ leads and 3x ROAS are owner-confirmed (17 Nov 2026).
  */
+$hc = sln_home_content()['hero'];
+
+// Two fixed stat cards beside the hero dashboard (100k+ and 3x owner-confirmed 17 Nov 2026).
 $hero_card_slots = array(
-	'a' => array( 'icon' => 'funnel', 'value' => '100k+', 'label' => 'Leads generated', 'tone' => 'blue' ),
-	'b' => array( 'icon' => 'trend', 'value' => '3x', 'label' => 'Average ROAS improvement', 'tone' => 'orange' ),
+	'a' => array( 'icon' => 'funnel', 'value' => $hc['card_a_value'], 'label' => $hc['card_a_label'], 'tone' => 'blue' ),
+	'b' => array( 'icon' => 'trend', 'value' => $hc['card_b_value'], 'label' => $hc['card_b_label'], 'tone' => 'orange' ),
 );
 
-/*
- * Google reviews badge above the headline. Review count from the owner
- * (26 Nov 2026). The stars and rating appear once $hero_google_rating is
- * filled in from the Google Business Profile; add the reviews link too.
- */
-$hero_google_rating  = ''; // e.g. '4.9' — owner to supply.
-$hero_google_reviews = '100+';
-$hero_google_url     = ''; // Google Business Profile reviews link.
+// Google reviews badge above the headline; stars show once a rating is filled in.
+$hero_google_rating  = $hc['rating'];
+$hero_google_reviews = $hc['reviews'];
+$hero_google_url     = $hc['reviews_url'];
 
-$hero_slides = array(
-	array(
-		'lead'   => 'Want more customers,',
-		'accent' => 'sales and appointments?',
-		'text'   => 'Get a dedicated team for SEO, paid ads, websites and sales automation. We work together to bring you more of the customers your business needs.',
-		'cta'    => 'Let’s talk about your business',
-	),
-	array(
-		'lead'   => 'Spending on marketing but',
-		'accent' => 'not getting enough sales?',
-		'text'   => 'We find where you are losing customers and improve your ads, website, tracking and follow ups.',
-		'cta'    => 'Review my marketing',
-	),
-	array(
-		'lead'   => 'Want customers to find you',
-		'accent' => 'before your competitors?',
-		'text'   => 'Build your presence on Google, Maps and AI search. Give buyers a reason to trust your business.',
-		'cta'    => 'Improve my visibility',
-	),
-);
+$hero_slides = $hc['slides'];
 ?>
 
 <section class="hero-banner hero-banner--home" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Homepage banner', 'smart-leading-net' ); ?>" style="--hero-banner-pattern: url('<?php echo esc_url( $hero_assets . rawurlencode( 'banner background.webp' ) ); ?>');" data-home-hero>
@@ -73,7 +53,7 @@ $hero_slides = array(
 							<span class="home-hero__trust-sub"><?php echo esc_html( sprintf( __( 'from %s Google reviews', 'smart-leading-net' ), $hero_google_reviews ) ); ?></span>
 						<?php else : ?>
 							<strong><?php echo esc_html( sprintf( __( '%s reviews on Google', 'smart-leading-net' ), $hero_google_reviews ) ); ?></strong>
-							<span class="home-hero__trust-sub"><?php esc_html_e( 'From clients in the USA & Australia', 'smart-leading-net' ); ?></span>
+							<span class="home-hero__trust-sub"><?php echo esc_html( $hc['trust_sub'] ); ?></span>
 						<?php endif; ?>
 					</span>
 					<?php if ( $hero_google_url ) : ?>

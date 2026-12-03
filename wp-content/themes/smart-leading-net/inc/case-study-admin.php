@@ -83,6 +83,17 @@ function sln_cs_textarea( $name, $value, $label, $help = '', $rows = 4, $placeho
 }
 
 /**
+ * Icon dropdown.
+ */
+function sln_cs_icon_select( $name, $value, $label ) {
+	echo '<label class="sln-csa__field"><span>' . esc_html( $label ) . '</span><select name="' . esc_attr( $name ) . '" class="widefat"><option value="">' . esc_html__( 'Automatic', 'smart-leading-net' ) . '</option>';
+	foreach ( sln_case_study_icons() as $key => $icon ) {
+		printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( $value, $key, false ), esc_html( $icon[0] ) );
+	}
+	echo '</select></label>';
+}
+
+/**
  * Media picker.
  */
 function sln_cs_media( $name, $id, $label, $help = '' ) {
@@ -142,7 +153,59 @@ function sln_cs_repeater_row( $key, $i, $row ) {
 			break;
 		case 'approach':
 			sln_cs_input( $n( 'title' ), $v( 'title' ), 'Step title', '', 'text', 'e.g. Rebuilt Google Business Profile' );
-			sln_cs_textarea( $n( 'text' ), $v( 'text' ), 'What we did and why', '', 3 );
+			sln_cs_icon_select( $n( 'icon' ), $v( 'icon' ), 'Icon' );
+			sln_cs_textarea( $n( 'text' ), $v( 'text' ), 'What we did and why', 'Blank line = new paragraph.', 3 );
+			sln_cs_input( $n( 'caption' ), $v( 'caption' ), 'Screenshot caption', 'What the screenshot shows, with date and source.', 'text', 'e.g. Search Console, Mar 2026: new service pages indexed' );
+			sln_cs_media( $n( 'image' ), (int) $v( 'image' ), 'Screenshot for this step (recommended)', 'Audit finding, page built, profile update, report… Visitors can click it to enlarge. The SLS watermark is added automatically.' );
+			break;
+		case 'metric_groups':
+			sln_cs_input( $n( 'title' ), $v( 'title' ), 'Area', '', 'text', 'e.g. Search Engine Optimization' );
+			sln_cs_icon_select( $n( 'icon' ), $v( 'icon' ), 'Icon' );
+			sln_cs_textarea( $n( 'items' ), $v( 'items' ), 'Metrics, one per line', 'Write "Label: value". The value after the colon is shown in bold.', 5, "New organic keywords: 96 (+81)\nMonthly organic visits: 1,459" );
+			break;
+		case 'keywords':
+			sln_cs_input( $n( 'keyword' ), $v( 'keyword' ), 'Keyword', '', 'text', 'e.g. emergency dentist near me' );
+			sln_cs_input( $n( 'before' ), $v( 'before' ), 'Position before', '"NR" = was not ranking. Leave blank if there is no earlier position: only the current position is shown.', 'text', 'e.g. 34' );
+			sln_cs_input( $n( 'after' ), $v( 'after' ), 'Position now', '', 'text', 'e.g. 2' );
+			sln_cs_input( $n( 'volume' ), $v( 'volume' ), 'Monthly searches (optional)', '', 'text', 'e.g. 1.2K' );
+			sln_cs_input( $n( 'note' ), $v( 'note' ), 'Where it ranks (optional)', 'Area and result type.', 'text', 'e.g. Cudahy · Map Pack' );
+			break;
+		case 'next_steps':
+			sln_cs_input( $n( 'title' ), $v( 'title' ), 'Next step', '', 'text', 'e.g. Add location pages for nearby suburbs' );
+			sln_cs_textarea( $n( 'text' ), $v( 'text' ), 'Short description', '', 2 );
+			break;
+		case 'personas':
+			sln_cs_input( $n( 'name' ), $v( 'name' ), 'Who they are', '', 'text', 'e.g. The walk-in patient' );
+			sln_cs_icon_select( $n( 'icon' ), $v( 'icon' ), 'Icon' );
+			sln_cs_textarea( $n( 'moment' ), $v( 'moment' ), 'Their moment', 'When and how they arrive on the site.', 2, 'e.g. Sick today, searching on a phone, ready to go now.' );
+			sln_cs_textarea( $n( 'needs' ), $v( 'needs' ), 'What they need to see', '', 2 );
+			sln_cs_textarea( $n( 'worry' ), $v( 'worry' ), 'What worries them', '', 2 );
+			sln_cs_textarea( $n( 'answer' ), $v( 'answer' ), 'How the site answers', 'The pages and features built for this person.', 3 );
+			break;
+		case 'sitemap':
+			sln_cs_input( $n( 'title' ), $v( 'title' ), 'Section of the site', '', 'text', 'e.g. Location pages' );
+			sln_cs_icon_select( $n( 'icon' ), $v( 'icon' ), 'Icon' );
+			sln_cs_input( $n( 'count' ), $v( 'count' ), 'Number of pages', '', 'text', 'e.g. 10' );
+			sln_cs_textarea( $n( 'text' ), $v( 'text' ), 'Why this section exists', '', 2 );
+			sln_cs_textarea( $n( 'pages' ), $v( 'pages' ), 'Example pages, one per line', '', 4 );
+			break;
+		case 'palette':
+			sln_cs_input( $n( 'name' ), $v( 'name' ), 'Colour name', '', 'text', 'e.g. Trust navy' );
+			sln_cs_input( $n( 'hex' ), $v( 'hex' ), 'Hex code', '', 'text', '#00428b' );
+			sln_cs_input( $n( 'use' ), $v( 'use' ), 'Where it is used', '', 'text', 'e.g. Headings, menu, footer' );
+			break;
+		case 'fonts':
+			sln_cs_input( $n( 'name' ), $v( 'name' ), 'Font', '', 'text', 'e.g. Inter' );
+			sln_cs_input( $n( 'role' ), $v( 'role' ), 'Used for', '', 'text', 'e.g. Headings and buttons' );
+			break;
+		case 'features':
+			sln_cs_input( $n( 'title' ), $v( 'title' ), 'Feature', '', 'text', 'e.g. Sticky Book / Call bar on every page' );
+			sln_cs_icon_select( $n( 'icon' ), $v( 'icon' ), 'Icon' );
+			sln_cs_textarea( $n( 'text' ), $v( 'text' ), 'What it does for the visitor', '', 2 );
+			break;
+		case 'mobile_shots':
+			sln_cs_media( $n( 'image' ), (int) $v( 'image' ), 'Phone screenshot', 'Portrait, about 375 × 812.' );
+			sln_cs_input( $n( 'caption' ), $v( 'caption' ), 'Caption', '', 'text', 'e.g. Homepage: book or call in one tap' );
 			break;
 		case 'evidence':
 			sln_cs_input( $n( 'title' ), $v( 'title' ), 'Evidence title', '', 'text', 'e.g. Search Console clicks, 6 months' );
@@ -192,13 +255,23 @@ function sln_case_study_render_meta_box( $post ) {
 		<nav class="sln-csa__tabs" role="tablist">
 			<button type="button" class="is-active" data-tab="hero">1. Hero &amp; snapshot</button>
 			<button type="button" data-tab="results">2. Key results</button>
-			<button type="button" data-tab="story">3. Client, challenge &amp; goals</button>
-			<button type="button" data-tab="approach">4. Scope, work &amp; journey</button>
-			<button type="button" data-tab="evidence">5. Evidence</button>
+			<button type="button" data-tab="story">3. Client, scope &amp; where it stood</button>
+			<button type="button" data-tab="approach">4. What we did, growth &amp; next steps</button>
+			<button type="button" data-tab="evidence">5. Results evidence</button>
 			<button type="button" data-tab="quote">6. Quote &amp; CTA</button>
+			<button type="button" data-tab="web">7. Website design</button>
 		</nav>
 
 		<section class="sln-csa__panel is-active" data-panel="hero">
+			<?php
+			?>
+			<label class="sln-csa__field"><span>Case study type</span>
+				<select name="sln_cs[type]" class="widefat">
+					<option value="growth" <?php selected( $d['type'], 'growth' ); ?>>Growth (SEO, Local SEO, PPC…)</option>
+					<option value="web" <?php selected( $d['type'], 'web' ); ?>>Website design &amp; development</option>
+				</select>
+				<small>"Website design" uses the layout in tab 7: before/after, who the site is for, site structure, design system, phone screens.</small>
+			</label>
 			<?php
 			sln_cs_input( sln_cs_name( 'headline' ), $d['headline'], 'Page headline', 'Result-led if you have numbers ("How X doubled quote requests from Google"). Leave blank to use the post title.' );
 			sln_cs_textarea( sln_cs_name( 'summary' ), $d['summary'], 'Short summary', '1–2 sentences under the headline.', 3 );
@@ -229,12 +302,28 @@ function sln_case_study_render_meta_box( $post ) {
 			sln_cs_repeater( 'results', $d['results'], 'Add result' );
 			sln_cs_textarea( sln_cs_name( 'results_note' ), $d['results_note'], 'Results note (optional)', 'Tracking gaps or other changes that affected the numbers.', 2 );
 			?>
+			<h4>Keyword rankings (optional, up to 10)</h4>
+			<p class="description">The primary keywords the client gave us, in their order of importance. Use the same tool and location for before and now.</p>
+			<?php
+			sln_cs_textarea( sln_cs_name( 'kw_intro' ), $d['kw_intro'], 'Intro (optional)', '1 sentence, e.g. which keywords these are and where they were tracked.', 2 );
+			echo '<div class="sln-csa__grid">';
+			sln_cs_input( sln_cs_name( 'kw_source' ), $d['kw_source'], 'Ranking source', 'Shown as a logo when we have one.', 'text', 'e.g. Google Search Console, Semrush' );
+			sln_cs_input( sln_cs_name( 'kw_date' ), $d['kw_date'], 'Checked / compared', '', 'text', 'e.g. Jan 2025 vs Sep 2026' );
+			echo '</div>';
+			sln_cs_repeater( 'keywords', $d['keywords'], 'Add keyword' );
+			?>
+			<h4>Results by area (optional)</h4>
+			<p class="description">Detailed metrics grouped by area, e.g. SEO, Google Business Profile, AI search, Backlinks. Shown as icon cards under the headline numbers.</p>
+			<?php sln_cs_repeater( 'metric_groups', $d['metric_groups'], 'Add area' ); ?>
 		</section>
 
 		<section class="sln-csa__panel" data-panel="story">
 			<?php
 			sln_cs_textarea( sln_cs_name( 'about' ), $d['about'], 'About the client', 'Who they are, who their customers are, where they work. 2–3 sentences.', 4 );
-			sln_cs_textarea( sln_cs_name( 'challenge' ), $d['challenge'], 'The challenge', 'What was wrong before SLS started. Blank line = new paragraph.', 5 );
+			echo '<h4>Project scope</h4><p class="description">What the engagement included (services and deliverables).</p>';
+			sln_cs_repeater( 'scope', $d['scope'], 'Add scope item' );
+			echo '<h4>Where it stood (the challenge)</h4>';
+			sln_cs_textarea( sln_cs_name( 'challenge' ), $d['challenge'], 'The challenge', 'Where the client stood when they came to SLS: the problem and starting numbers. Blank line = new paragraph.', 5 );
 			sln_cs_media( sln_cs_name( 'challenge_img' ), (int) $d['challenge_img'], 'Challenge / "before" image (optional)' );
 			echo '<h4>Goals</h4>';
 			sln_cs_repeater( 'goals', $d['goals'], 'Add goal' );
@@ -242,18 +331,21 @@ function sln_case_study_render_meta_box( $post ) {
 		</section>
 
 		<section class="sln-csa__panel" data-panel="approach">
-			<h4>Project scope</h4>
-			<p class="description">What the engagement included (services and deliverables).</p>
-			<?php sln_cs_repeater( 'scope', $d['scope'], 'Add scope item' ); ?>
-			<h4>What we did</h4>
-			<p class="description">3–5 steps describing the actual work, each with a one-line reason.</p>
+			<h4>What we did (the process)</h4>
+			<p class="description">3–6 steps in the order you did them. Give each step an icon and a screenshot as proof: this is the main "how we did it" section.</p>
 			<?php sln_cs_repeater( 'approach', $d['approach'], 'Add step' ); ?>
-			<h4>The journey (milestones)</h4>
-			<p class="description">Timeline moments, e.g. "First 3 months", "Month 6", "Today".</p>
+			<h4>Client growth (the journey)</h4>
+			<p class="description">How the client grew over time, e.g. "First 3 months", "Month 6", "Today". Shown after the results evidence.</p>
 			<?php sln_cs_repeater( 'milestones', $d['milestones'], 'Add milestone' ); ?>
 			<h4>Key takeaways</h4>
 			<p class="description">2–4 lessons another business owner can use, each backed by this project.</p>
 			<?php sln_cs_repeater( 'takeaways', $d['takeaways'], 'Add takeaway' ); ?>
+			<h4>What's next (optional)</h4>
+			<p class="description">What the next phase of the work focuses on.</p>
+			<?php
+			sln_cs_textarea( sln_cs_name( 'next_intro' ), $d['next_intro'], 'Intro', '1–2 sentences.', 2 );
+			sln_cs_repeater( 'next_steps', $d['next_steps'], 'Add next step' );
+			?>
 		</section>
 
 		<section class="sln-csa__panel" data-panel="evidence">
@@ -274,6 +366,48 @@ function sln_case_study_render_meta_box( $post ) {
 			sln_cs_input( sln_cs_name( 'cta_label' ), $d['cta_label'], 'Button label' );
 			sln_cs_input( sln_cs_name( 'cta_url' ), $d['cta_url'], 'Button link', 'Blank = Contact Us page.', 'url' );
 			echo '</div>';
+			?>
+		</section>
+
+		<section class="sln-csa__panel" data-panel="web">
+			<p class="description">Only used when the case study type is <strong>Website design &amp; development</strong>. The brief uses "The challenge" and "Goals" (tab 3); the build steps use "What we did" (tab 4).</p>
+			<div class="sln-csa__grid">
+				<?php
+				sln_cs_input( sln_cs_name( 'web_platform' ), $d['web_platform'], 'Built on', '', 'text', 'e.g. WordPress + Elementor Pro' );
+				sln_cs_input( sln_cs_name( 'web_related' ), $d['web_related'] ? $d['web_related'] : '', 'Growth case study ID (optional)', 'Links to the SEO / growth case study for the same client.', 'number' );
+				?>
+			</div>
+			<h4>Before &amp; after</h4>
+			<div class="sln-csa__grid">
+				<?php
+				sln_cs_media( sln_cs_name( 'compare_before' ), (int) $d['compare_before'], 'Old website (before)', 'Same size as the after image, e.g. 1440 × 1000.' );
+				sln_cs_media( sln_cs_name( 'compare_after' ), (int) $d['compare_after'], 'New website (after)' );
+				?>
+			</div>
+			<?php sln_cs_textarea( sln_cs_name( 'compare_note' ), $d['compare_note'], 'What changed (one per line)', 'Shown next to the slider.', 4 ); ?>
+			<h4>Who the site is for</h4>
+			<?php
+			sln_cs_textarea( sln_cs_name( 'persona_intro' ), $d['persona_intro'], 'Intro', '', 2 );
+			sln_cs_repeater( 'personas', $d['personas'], 'Add person' );
+			?>
+			<h4>Site structure</h4>
+			<?php
+			sln_cs_textarea( sln_cs_name( 'sitemap_intro' ), $d['sitemap_intro'], 'Intro', '', 2 );
+			sln_cs_repeater( 'sitemap', $d['sitemap'], 'Add section' );
+			?>
+			<h4>Design system</h4>
+			<?php
+			sln_cs_textarea( sln_cs_name( 'design_note' ), $d['design_note'], 'Design direction', 'Why the site looks the way it does.', 3 );
+			sln_cs_repeater( 'palette', $d['palette'], 'Add colour' );
+			sln_cs_repeater( 'fonts', $d['fonts'], 'Add font' );
+			?>
+			<h4>Built to convert</h4>
+			<?php sln_cs_repeater( 'features', $d['features'], 'Add feature' ); ?>
+			<h4>On a phone</h4>
+			<?php
+			sln_cs_textarea( sln_cs_name( 'mobile_intro' ), $d['mobile_intro'], 'Intro', '', 2 );
+			sln_cs_repeater( 'mobile_shots', $d['mobile_shots'], 'Add phone screen' );
+			sln_cs_textarea( sln_cs_name( 'stack' ), $d['stack'], 'Tools and integrations, one per line', 'Write "Name: what it does".', 4, "WordPress: content management\nGoogle Analytics 4: tracks bookings and calls" );
 			?>
 		</section>
 	</div>

@@ -53,6 +53,12 @@ function sln_ppc_icon_paths() {
 		'search'          => '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
 		'layers'          => '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
 		'lock'            => '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+		'star'            => '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+		'link'            => '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+		'list-check'      => '<path d="M11 6h10"/><path d="M11 12h10"/><path d="M11 18h10"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/>',
+		'store'           => '<path d="M3 10l1.5-5h15L21 10"/><path d="M4 10v10h16V10"/><path d="M9 20v-5h6v5"/>',
+		'phone'           => '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 4.1 4.2 2 2 0 0 1 6.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L10 9.7a16 16 0 0 0 4.3 4.3l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/>',
+		'globe'           => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
 	);
 }
 
@@ -260,6 +266,22 @@ function sln_ppc_guide_steps( $post_id = null ) {
 				'result' => 'You know exactly what Local Service Ads bring in.',
 			),
 		),
+		'seo-services'          => array(
+			array( 'label' => 'Research', 'icon' => 'search', 'visual' => 'seo-research', 'points' => array( 'Who buys from you and why', 'What they type into Google and AI search', 'One clear search per page' ), 'result' => 'A map of the searches worth winning.' ),
+			array( 'label' => 'Foundations', 'icon' => 'gauge', 'visual' => 'seo-technical', 'points' => array( 'Speed and mobile', 'Indexing and broken links', 'Structured data' ), 'result' => 'A site Google can read and trust.' ),
+			array( 'label' => 'On-Page', 'icon' => 'layout', 'visual' => 'seo-onpage', 'points' => array( 'Titles and headings', 'Internal links', 'Content that answers the search' ), 'result' => 'Pages built to rank and convert.' ),
+			array( 'label' => 'Links', 'icon' => 'link', 'visual' => 'seo-links', 'points' => array( 'Relevant, real websites', 'Industry and local mentions', 'Every link reported' ), 'result' => 'Authority that lifts every page.' ),
+			array( 'label' => 'Local & AI', 'icon' => 'sparkles', 'visual' => 'seo-ai', 'points' => array( 'Google Business Profile', 'Consistent business details', 'Answers AI tools can quote' ), 'result' => 'Found on maps and in AI answers.' ),
+			array( 'label' => 'Leads', 'icon' => 'line-chart', 'visual' => 'seo-tracking', 'points' => array( 'Calls and forms tracked', 'Lead source in Lead Analytics', 'Monthly review of results' ), 'result' => 'Proof of what SEO brings in.' ),
+		),
+		'local-seo'             => array(
+			array( 'label' => 'The Local Search', 'icon' => 'search', 'visual' => 'local-search', 'points' => array( 'Service + area keywords', 'Competitor map positions', 'Search demand by area (estimates)' ), 'result' => 'A list of the local searches worth winning.' ),
+			array( 'label' => 'The Map Pack', 'icon' => 'map-pin', 'visual' => 'gbp-profile', 'points' => array( 'Profile claimed or recovered', 'Categories, services and service areas', 'Photos, hours, products and attributes' ), 'result' => 'A complete, accurate Google Business Profile.' ),
+			array( 'label' => 'The Reviews', 'icon' => 'star', 'visual' => 'local-reviews', 'points' => array( 'Simple review request process', 'Replies to every review', 'No fake, bought or filtered reviews' ), 'result' => 'A steady flow of genuine Google reviews.' ),
+			array( 'label' => 'The Listings', 'icon' => 'list-check', 'visual' => 'listings', 'points' => array( '100 local business listings, approved', 'Name, address and phone consistency', 'Duplicate listings cleaned up' ), 'result' => 'The same trusted details everywhere.' ),
+			array( 'label' => 'The Website', 'icon' => 'layout', 'visual' => 'location-page', 'points' => array( 'Location page strategy', 'Clear services and service areas', 'Click-to-call and quote forms' ), 'result' => 'Pages that answer questions and invite contact.' ),
+			array( 'label' => 'The Lead', 'icon' => 'line-chart', 'visual' => 'local-tracking', 'points' => array( 'Calls, forms and bookings tracked', 'Lead source in Lead Analytics', 'Monthly review of results' ), 'result' => 'Proof of which work brings customers.' ),
+		),
 		'google-ads-management' => array(
 			array(
 				'label'  => 'Cut Wasted Searches',
@@ -315,6 +337,26 @@ function sln_ppc_guide_steps( $post_id = null ) {
  * @return array<int, array{title: string, icon: string}>
  */
 function sln_ppc_why_cards() {
+	if ( 'seo-services' === sln_seo_v2_slug() ) {
+		return array(
+			array( 'title' => 'Honest Promises', 'icon' => 'shield-check' ),
+			array( 'title' => 'Leads, Not Rankings', 'icon' => 'line-chart' ),
+			array( 'title' => 'Budget-Friendly Scope', 'icon' => 'target' ),
+			array( 'title' => 'You Own Everything', 'icon' => 'lock' ),
+			array( 'title' => 'Safe, Real Links', 'icon' => 'link' ),
+		);
+	}
+
+	if ( 'local-seo' === sln_seo_v2_slug() ) {
+		return array(
+			array( 'title' => 'Honest Promises', 'icon' => 'shield-check' ),
+			array( 'title' => 'Leads, Not Rankings', 'icon' => 'line-chart' ),
+			array( 'title' => 'A 3-Month Start', 'icon' => 'rocket' ),
+			array( 'title' => 'Budget-Friendly Scope', 'icon' => 'target' ),
+			array( 'title' => 'Genuine Reviews Only', 'icon' => 'star' ),
+		);
+	}
+
 	return array(
 		array( 'title' => 'Your Account, Your Name', 'icon' => 'lock', 'inhouse' => 'One person holds the logins, and access leaves when they do' ),
 		array( 'title' => 'No Passwords. Ever.', 'icon' => 'key', 'inhouse' => 'Shared passwords passed around the team' ),
@@ -357,7 +399,14 @@ function sln_ppc_process_icons() {
  * @return string
  */
 function sln_ppc_main_class() {
-	return function_exists( 'sln_ppc_new_design' ) && sln_ppc_new_design() ? ' sln-ppc-subpage' : '';
+	$class = function_exists( 'sln_ppc_new_design' ) && sln_ppc_new_design() ? ' sln-ppc-subpage' : '';
+
+	// Redesigned SEO pages get their own type scale (assets/css/ppc-subpage.css).
+	if ( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ) {
+		$class .= ' sln-seo-v2';
+	}
+
+	return $class;
 }
 
 /**
@@ -402,6 +451,8 @@ function sln_ppc_render_home_section( $key ) {
 	$slug = $post instanceof WP_Post ? $post->post_name : '';
 
 	$copy = array(
+		// Local SEO: Accomplishments hidden (owner, 1 Dec 2026). Bring it back lower
+		// on the page, next to the case studies, once SEO case study reports are ready.
 		'ecommerce-ppc'           => array(
 			'accomplishments' => array(
 				'description' => 'The same data-driven approach behind our ecommerce PPC work has helped businesses generate leads, increase revenue and scale with confidence.',
@@ -709,6 +760,10 @@ function sln_ppc_faq_groups() {
 		'ppc' => array( array( 'About Our PPC Services', 6 ), array( 'About PPC', 6 ) ),
 	);
 
+	if ( 'seo-services' === $slug && function_exists( 'sln_seo_v2_is_hub' ) && sln_seo_v2_is_hub() ) {
+		return array( array( 'About Our SEO Services', 7 ), array( 'About SEO', 5 ) );
+	}
+
 	return $map[ $slug ] ?? array();
 }
 
@@ -788,6 +843,39 @@ function sln_ppc_page_extras() {
 		);
 	}
 
+	if ( 'local-seo' === $slug && '' !== sln_seo_v2_slug() ) {
+		return array(
+			array(
+				'choose-compare',
+				array(
+					'id'        => 'choose-local-seo-company',
+					'section'   => array(
+						'small_heading'    => 'Your Options',
+						'main_heading'     => 'How to Choose the Best',
+						'highlighted_text' => 'Local SEO Company for You.',
+						'description'      => 'Each option can work. The right one depends on your time, budget and the skills already on your team.',
+					),
+					'rows'      => array(
+						array( 'label' => 'Who does the work', 'icon' => 'users' ),
+						array( 'label' => 'What gets reported', 'icon' => 'line-chart' ),
+						array( 'label' => 'Tools', 'icon' => 'layers' ),
+						array( 'label' => 'Good fit when', 'icon' => 'target' ),
+					),
+					// "good" = clear answer, "varies" = ask first, "you" = depends on your team.
+					'options'   => array(
+						array( 'key' => 'sls', 'featured' => true, 'badge' => 'Our approach', 'icon' => 'shield-check', 'title' => 'Working With SLS', 'status' => 'good', 'status_label' => 'Clear answer', 'values' => array( 'Our team carries out the agreed work', 'Leads by source, plus the work done each month', 'Our SEO tools plus Lead Analytics, included', 'You want an outside team with a clear scope and a 3-month start' ) ),
+						array( 'key' => 'agency', 'featured' => false, 'badge' => '', 'icon' => 'users', 'title' => 'Another SEO Agency', 'status' => 'varies', 'status_label' => 'Ask first', 'values' => array( 'Some advise, some implement. Ask before you sign', 'Ask whether reports go beyond rankings and traffic', 'Varies. Check what\'s in the fee', 'Their scope and reporting match what you need' ) ),
+						array( 'key' => 'diy', 'featured' => false, 'badge' => '', 'icon' => 'store', 'title' => 'In-House or DIY', 'status' => 'you', 'status_label' => 'Up to you', 'values' => array( 'Your team, usually alongside other jobs', 'As detailed as your team has time to make it', 'You choose, learn and pay for your own tools', 'You have the time, skills and steady capacity' ) ),
+					),
+					// "5 questions to ask" block removed (owner, 2 Dec 2026).
+				),
+				// Rendered lower, before Related services, so it doesn't sit right
+				// after the dark "What is local SEO" section (owner, 1 Dec 2026).
+				'before-related',
+			),
+		);
+	}
+
 	if ( 'local-service-ads' !== $slug ) {
 		return array();
 	}
@@ -858,11 +946,109 @@ function sln_ppc_page_extras() {
 function sln_ppc_render_audit_form() {
 	$post = get_post( sln_ppc_resolve_post_id() );
 
-	if ( ! $post instanceof WP_Post || 'free-ppc-audit' !== $post->post_name ) {
+	if ( ! $post instanceof WP_Post ) {
+		return;
+	}
+
+	if ( in_array( sln_seo_v2_slug(), array( 'local-seo', 'seo-services' ), true ) ) {
+		get_template_part( 'template-parts/ppc-google-ads/audit-form', null, sln_seo_v2_audit_form_args() );
+		return;
+	}
+
+	if ( 'free-ppc-audit' !== $post->post_name ) {
 		return;
 	}
 
 	get_template_part( 'template-parts/ppc-google-ads/audit-form' );
+}
+
+/**
+ * Local SEO audit form copy (audit scope owner-confirmed: four areas, PDF, optional call).
+ *
+ * @return array<string, mixed>
+ */
+function sln_seo_v2_audit_form_args() {
+	// SEO hub: free SEO proposal with a "which service" choice (work/seo/hub/03-content.md §16).
+	if ( 'seo-services' === sln_seo_v2_slug() ) {
+		return array(
+			'type'     => 'seo',
+			'section'  => array(
+				'small_heading'    => __( 'Your Next Step', 'smart-leading-net' ),
+				'main_heading'     => __( 'Ready for More', 'smart-leading-net' ),
+				'highlighted_text' => __( 'Search Leads?', 'smart-leading-net' ),
+				'description'      => __( 'Send us your website. We\'ll look at where you stand and send a clear plan, then you decide if our SEO services are the right fit.', 'smart-leading-net' ),
+			),
+			'points'   => array(
+				__( 'Free, with no obligation', 'smart-leading-net' ),
+				__( 'A clear plan with what to fix first', 'smart-leading-net' ),
+				__( 'Local, ecommerce, international or AI search', 'smart-leading-net' ),
+				__( 'Every lead tracked once we start', 'smart-leading-net' ),
+				__( 'Clients in the USA and Australia', 'smart-leading-net' ),
+			),
+			'services' => sln_seo_v2_service_names(),
+			'submit'   => __( 'Get My Free SEO Proposal', 'smart-leading-net' ),
+		);
+	}
+
+	return array(
+		'type'    => 'local-seo',
+		'section' => array(
+			'small_heading'    => __( 'Your Next Step', 'smart-leading-net' ),
+			'main_heading'     => __( 'Ready for More', 'smart-leading-net' ),
+			'highlighted_text' => __( 'Local Calls?', 'smart-leading-net' ),
+			'description'      => __( 'Get a free audit of your local presence and see what\'s holding back your calls. Then decide if our local SEO services are the right fit.', 'smart-leading-net' ),
+		),
+		'points'  => array(
+			__( 'Local keyword visibility', 'smart-leading-net' ),
+			__( 'Local search demand', 'smart-leading-net' ),
+			__( 'Local page opportunities', 'smart-leading-net' ),
+			__( 'Citations and community presence', 'smart-leading-net' ),
+			__( 'Findings as a PDF, with an optional call', 'smart-leading-net' ),
+		),
+		'submit'  => __( 'Get My Free Local SEO Audit', 'smart-leading-net' ),
+	);
+}
+
+/**
+ * "Related services" cards on redesigned SEO pages: 2–3 siblings plus one
+ * PPC page, each with a reason (work/seo/01-content-gap-analysis.md §4).
+ *
+ * @return array<string, mixed>
+ */
+function sln_seo_v2_related() {
+	$map = array(
+		'local-seo' => array(
+			'heading' => array( 'Pairs Well With', 'Local SEO.' ),
+			'intro'   => 'Local SEO is one part of our wider <a href="' . esc_url( home_url( '/seo-services/' ) ) . '">SEO services</a>. These pair well with it.',
+			'cards'   => array(
+				array( 'path' => 'seo-services/seo-audit', 'icon' => 'clipboard-check', 'title' => 'SEO Audit', 'text' => 'Need a full check of your website beyond local signals? Start with a complete SEO audit.' ),
+				array( 'path' => 'seo-services/link-building', 'icon' => 'link', 'title' => 'Link Building', 'text' => 'Local links and mentions build the prominence Google looks for.' ),
+				array( 'path' => 'ppc/local-service-ads', 'icon' => 'shield-check', 'title' => 'Local Services Ads', 'text' => 'Want calls while SEO builds? Google Local Services Ads put you above the map pack, and you pay per lead.' ),
+			),
+		),
+	);
+
+	$slug = sln_seo_v2_slug();
+
+	if ( ! isset( $map[ $slug ] ) ) {
+		return array();
+	}
+
+	$data  = $map[ $slug ];
+	$cards = array();
+
+	foreach ( $data['cards'] as $card ) {
+		$page = get_page_by_path( $card['path'], OBJECT, 'page' );
+
+		if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+			$card['url'] = get_permalink( $page );
+			$cards[]     = $card;
+		}
+	}
+
+	$data['cards'] = $cards;
+
+	return $cards ? $data : array();
 }
 
 /**
@@ -872,6 +1058,26 @@ function sln_ppc_render_audit_form() {
  * @return array<int, array<string, mixed>>
  */
 function sln_ppc_hero_stats() {
+	// SEO hub: owner-confirmed facts only (since 2018, 7 services, USA + Australia).
+	if ( 'seo-services' === sln_seo_v2_slug() ) {
+		return array(
+			array( 'icon' => 'shield-check', 'prefix' => '', 'value' => '2018', 'decimals' => '0', 'suffix' => '', 'thousands' => '', 'label' => 'Helping businesses grow since', 'active' => true ),
+			array( 'icon' => 'layers', 'prefix' => '', 'value' => '7', 'decimals' => '0', 'suffix' => '', 'label' => 'SEO services under one roof', 'active' => true ),
+			array( 'icon' => 'map-pin', 'display_value' => 'USA & AU', 'label' => 'Clients in the USA and Australia', 'active' => true ),
+			array( 'icon' => 'line-chart', 'display_value' => 'Every', 'label' => 'Lead tracked by source', 'active' => true ),
+		);
+	}
+
+	// Local SEO: owner-confirmed 1 Dec 2026 (15% average lead increase in month one; 100 listings).
+	if ( 'local-seo' === sln_seo_v2_slug() ) {
+		return array(
+			array( 'icon' => 'trending-up', 'prefix' => '', 'value' => '15', 'decimals' => '0', 'suffix' => '%', 'label' => 'Average lead increase in month one', 'active' => true ),
+			array( 'icon' => 'list-check', 'prefix' => '', 'value' => '100', 'decimals' => '0', 'suffix' => '', 'label' => 'Local listings submitted and approved', 'active' => true ),
+			array( 'icon' => 'shield-check', 'prefix' => '', 'value' => '8', 'decimals' => '0', 'suffix' => '+', 'label' => 'Years in business, since 2018', 'active' => true ),
+			array( 'icon' => 'line-chart', 'display_value' => 'Every', 'label' => 'Lead tracked by source', 'active' => true ),
+		);
+	}
+
 	return array(
 		array( 'icon' => 'trending-up', 'prefix' => '', 'value' => '4.2', 'decimals' => '1', 'suffix' => 'X', 'label' => 'Higher ROAS, ecommerce client', 'active' => true ),
 		array( 'icon' => 'line-chart', 'prefix' => '', 'value' => '30', 'decimals' => '0', 'suffix' => '%', 'label' => 'ROI increase, paid search', 'active' => true ),
@@ -889,10 +1095,103 @@ function sln_ppc_hero_stats() {
 function sln_ppc_hero_logos() {
 	$base = SLN_THEME_URI . '/assets/images/';
 
+	if ( '' !== sln_seo_v2_slug() ) {
+		return array(
+			array( 'name' => 'Google Business Profile', 'src' => $base . 'lead-analytics/google-business-profile.webp', 'w' => 36, 'h' => 36, 'caption' => 'Business Profile' ),
+			array( 'name' => 'Google Search Console', 'src' => $base . 'lead-analytics/google-search-console.webp', 'w' => 36, 'h' => 36, 'caption' => 'Search Console' ),
+			array( 'name' => 'Google Analytics 4', 'src' => $base . 'lead-analytics/google-analytics.webp', 'w' => 36, 'h' => 36, 'caption' => 'Analytics' ),
+		);
+	}
+
 	return array(
 		array( 'name' => 'Google Partner', 'src' => $base . 'Google-Partner.webp', 'w' => 120, 'h' => 40, 'caption' => '' ),
 		array( 'name' => 'Google Ads', 'src' => $base . 'lead-analytics/google-ads.webp', 'w' => 36, 'h' => 36, 'caption' => 'Google Ads' ),
 		array( 'name' => 'Meta Ads', 'src' => $base . 'lead-analytics/meta.webp', 'w' => 36, 'h' => 36, 'caption' => 'Meta Ads' ),
 		array( 'name' => 'Google Local Services', 'src' => $base . 'lead-analytics/google-business-profile.webp', 'w' => 36, 'h' => 36, 'caption' => 'Local Services' ),
+	);
+}
+
+/**
+ * SEO service names for the hub request form.
+ *
+ * @return array<int, string>
+ */
+function sln_seo_v2_service_names() {
+	return array( 'Local SEO', 'SEO Audit', 'Technical SEO', 'Ecommerce SEO', 'International SEO', 'Link Building', 'AI SEO' );
+}
+
+/**
+ * SEO hub services grid (work/seo/hub/03-content.md §5). Cards link to a
+ * service once its page is published; until then they point to the form.
+ * "fits" = which situation chips highlight the card.
+ *
+ * @return array<string, mixed>
+ */
+function sln_seo_v2_hub_services() {
+	$cards = array(
+		array( 'path' => 'seo-services/local-seo', 'icon' => 'map-pin', 'title' => 'Local SEO', 'text' => 'For businesses that want more calls from people nearby, through Google Maps and the map pack.', 'points' => array( 'Google Business Profile', '100 local listings', 'Reviews and local links' ), 'fits' => array( 'local' ) ),
+		array( 'path' => 'seo-services/seo-audit', 'icon' => 'clipboard-check', 'title' => 'SEO Audit', 'text' => 'For when traffic or enquiries have dropped and you need to know why, in plain language.', 'points' => array( 'Technical, content and links', 'Plain-language findings', 'What to fix first' ), 'fits' => array( 'dropped' ) ),
+		array( 'path' => 'seo-services/technical-seo', 'icon' => 'gauge', 'title' => 'Technical SEO', 'text' => 'For sites that are slow, recently redesigned, or have pages Google won\'t index.', 'points' => array( 'Speed and Core Web Vitals', 'Indexing and redirects', 'Structured data' ), 'fits' => array( 'dropped' ) ),
+		array( 'path' => 'seo-services/ecommerce-seo', 'icon' => 'cart', 'title' => 'Ecommerce SEO', 'text' => 'For online stores that want product and category pages found by shoppers ready to buy.', 'points' => array( 'Category and product pages', 'Product schema', 'Sales tracked' ), 'fits' => array( 'online' ) ),
+		array( 'path' => 'seo-services/international-seo', 'icon' => 'globe', 'title' => 'International SEO', 'text' => 'For businesses selling in more than one country or language, such as the USA and Australia.', 'points' => array( 'Country and language setup', 'Hreflang', 'Local keyword research' ), 'fits' => array( 'countries', 'online' ) ),
+		array( 'path' => 'seo-services/link-building', 'icon' => 'link', 'title' => 'Link Building', 'text' => 'For sites with good pages that need more trust from relevant, real websites.', 'points' => array( 'Outreach to real sites', 'Industry and local links', 'Every link reported' ), 'fits' => array( 'local', 'online' ) ),
+		array( 'path' => array( 'seo-services/ai-seo', 'ai-seo-services' ), 'icon' => 'sparkles', 'title' => 'AI SEO', 'text' => 'For businesses that want to show up in ChatGPT, Gemini and Google\'s AI Overviews.', 'points' => array( 'AI Overviews and ChatGPT', 'Answers AI tools can quote', 'Consistent business details' ), 'fits' => array( 'ai' ) ),
+	);
+
+	foreach ( $cards as &$card ) {
+		$card['url']  = '#contact';
+		$card['live'] = false;
+
+		foreach ( (array) $card['path'] as $path ) {
+			$page = get_page_by_path( $path, OBJECT, 'page' );
+
+			if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+				$card['url']  = get_permalink( $page );
+				$card['live'] = true;
+				break;
+			}
+		}
+	}
+	unset( $card );
+
+	return array(
+		'section' => array(
+			'small_heading'    => 'Our SEO Services',
+			'main_heading'     => 'Find the Right',
+			'highlighted_text' => 'SEO Service for You.',
+			'description'      => 'Every business needs a different mix. Pick the one that sounds like you, or let us look at your site and tell you where to start.',
+		),
+		'chips'   => array(
+			'local'     => 'I serve a local area',
+			'online'    => 'I sell online',
+			'countries' => 'I sell in other countries',
+			'dropped'   => 'My traffic dropped',
+			'ai'        => 'I want to show up in AI answers',
+		),
+		'cards'   => $cards,
+	);
+}
+
+/**
+ * SEO vs PPC on the SEO hub: same toggle as the PPC hub, SEO first,
+ * linking across to /ppc/ (work/seo/hub/03-content.md §8).
+ *
+ * @return array<string, mixed>
+ */
+function sln_seo_v2_seo_vs_ppc_args() {
+	$data               = sln_ppc_seo_vs_ppc();
+	$data['link_label'] = __( 'Explore our PPC management services', 'smart-leading-net' );
+	$data['link_url']   = home_url( '/ppc/' );
+
+	return array(
+		'id'      => 'seo-vs-ppc',
+		'order'   => array( 'seo', 'ppc', 'both' ),
+		'data'    => $data,
+		'section' => array(
+			'small_heading'    => 'SEO vs PPC',
+			'main_heading'     => 'SEO vs PPC:',
+			'highlighted_text' => 'Which Do You Need?',
+			'description'      => 'Both put you in front of people searching on Google. The difference is how fast they work and how long they last. Many of our clients run both: ads for leads now, SEO for leads that keep coming.',
+		),
 	);
 }

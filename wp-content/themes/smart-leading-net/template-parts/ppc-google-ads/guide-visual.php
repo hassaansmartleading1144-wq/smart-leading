@@ -514,4 +514,182 @@ switch ( $visual ) :
 		</div>
 		<?php
 		break;
+
+	// Local SEO guide visuals (reuse the PPC visual styles).
+	case 'local-search':
+		?>
+		<div class="sln-ppc-gv-card sln-ppc-gv-serp">
+			<div class="sln-ppc-gv-serpbar"><?php echo sln_ppc_icon( 'search' ); // phpcs:ignore ?> <span>dentist near me</span></div>
+			<?php foreach ( array( 'Map', 'Map', 'Map' ) as $i => $tag ) : ?>
+				<div class="sln-ppc-gv-res is-ad" style="--i:<?php echo (int) $i; ?>"><b><?php echo esc_html( $tag ); ?></b><i></i><em></em></div>
+			<?php endforeach; ?>
+			<div class="sln-ppc-gv-res" style="--i:3"><i></i><em></em></div>
+			<span class="sln-ppc-gv-click" aria-hidden="true"></span>
+		</div>
+		<?php
+		break;
+
+	case 'gbp-profile':
+		?>
+		<div class="sln-ppc-gv-card sln-ppc-gv-lsa">
+			<div class="sln-ppc-gv-lsa-head"><b>Your Dental Clinic</b><span class="sln-ppc-gv-ggtag"><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore ?> Profile complete</span></div>
+			<div class="sln-ppc-gv-stars" aria-hidden="true"><?php for ( $i = 0; $i < 5; $i++ ) : ?><i style="--i:<?php echo (int) $i; ?>">★</i><?php endfor; ?></div>
+			<div class="sln-ppc-gv-lsa-meta"><span style="--i:0">Dentist · Cosmetic dentist</span><span style="--i:1">Open now · Serves your area</span><span style="--i:2">Photos · Services · Products</span></div>
+			<div class="sln-ppc-gv-lsa-btns"><span>Directions</span><span>Website</span><span class="is-main">Call</span></div>
+		</div>
+		<?php
+		break;
+
+	case 'local-reviews':
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'star' ); // phpcs:ignore ?> Review signals</div>
+			<div class="sln-ppc-gv-signals">
+				<?php foreach ( array( 'Recent reviews', 'Review count', 'Owner replies', 'Star rating' ) as $i => $sig ) : ?>
+					<div class="sln-ppc-gv-meter" style="--i:<?php echo (int) $i; ?>"><span><?php echo esc_html( $sig ); ?></span><i><b></b></i></div>
+				<?php endforeach; ?>
+			</div>
+			<div class="sln-ppc-gv-review"><i>★★★★★</i><span>"Friendly team, booked me in the same week."</span><em>Example review</em></div>
+		</div>
+		<?php
+		break;
+
+	case 'listings':
+		$checks = array( 'Google Business Profile', 'Apple Maps and Bing Places', 'Yelp and Facebook', 'Industry directories', 'Same name, address and phone' );
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'list-check' ); // phpcs:ignore ?> Local listings</div>
+			<ul class="sln-ppc-gv-checks">
+				<?php foreach ( $checks as $i => $c ) : ?>
+					<li style="--i:<?php echo (int) $i; ?>"><i><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore ?></i><?php echo esc_html( $c ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<div class="sln-ppc-gv-gg"><span><?php echo sln_ppc_icon( 'shield-check' ); // phpcs:ignore ?></span> 100 listings approved</div>
+		</div>
+		<?php
+		break;
+
+	case 'location-page':
+		?>
+		<div class="sln-ppc-gv-card sln-ppc-gv-browser">
+			<div class="sln-ppc-gv-browser-bar"><i></i><i></i><i></i><span>yourbusiness.com/service/your-town</span></div>
+			<div class="sln-ppc-gv-page">
+				<div class="sln-ppc-gv-page-copy">
+					<b style="--i:0"></b><b style="--i:1" class="is-short"></b>
+					<p style="--i:2"></p><p style="--i:3"></p>
+					<span class="sln-ppc-gv-cta">Call now</span>
+				</div>
+				<div class="sln-ppc-gv-form">
+					<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
+					<span class="sln-ppc-gv-cta sln-ppc-gv-cta--orange">Get a quote</span>
+				</div>
+			</div>
+		</div>
+		<?php
+		break;
+
+	case 'local-tracking':
+		?>
+		<div class="sln-ppc-gv-flow">
+			<div class="sln-ppc-gv-sources">
+				<?php foreach ( array( 'Profile calls', 'Website forms', 'Bookings', 'Direction requests' ) as $i => $src ) : ?>
+					<span style="--i:<?php echo (int) $i; ?>"><?php echo esc_html( $src ); ?></span>
+				<?php endforeach; ?>
+			</div>
+			<svg class="sln-ppc-gv-lines" viewBox="0 0 60 160" preserveAspectRatio="none">
+				<?php foreach ( array( 20, 60, 100, 140 ) as $i => $y ) : ?>
+					<path pathLength="1" style="--i:<?php echo (int) $i; ?>" d="M0 <?php echo (int) $y; ?> C30 <?php echo (int) $y; ?>, 30 80, 60 80"/>
+				<?php endforeach; ?>
+			</svg>
+			<div class="sln-ppc-gv-hubbox"><?php echo sln_ppc_icon( 'line-chart' ); // phpcs:ignore ?><b>Lead Analytics</b><span>Every lead, by source</span></div>
+		</div>
+		<?php
+		break;
+	// SEO hub guide visuals (reuse the PPC visual styles).
+	case 'seo-research':
+		$rows = array( array( 'dentist near me', '/dentist' ), array( 'teeth whitening cost', '/whitening' ), array( 'emergency dentist open now', '/emergency' ), array( 'invisalign vs braces', '/blog/invisalign' ) );
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'search' ); // phpcs:ignore ?> Searches mapped to pages</div>
+			<ul class="sln-ppc-gv-checks sln-ppc-gv-map">
+				<?php foreach ( $rows as $i => $r ) : ?>
+					<li style="--i:<?php echo (int) $i; ?>"><i><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore ?></i><?php echo esc_html( $r[0] ); ?> <em>→ <?php echo esc_html( $r[1] ); ?></em></li>
+				<?php endforeach; ?>
+			</ul>
+			<div class="sln-ppc-gv-legend"><span class="is-main">One search per page</span><span>Example</span></div>
+		</div>
+		<?php
+		break;
+
+	case 'seo-technical':
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'gauge' ); // phpcs:ignore ?> Site health</div>
+			<div class="sln-ppc-gv-signals">
+				<?php foreach ( array( 'Page speed', 'Mobile friendly', 'Pages indexed', 'Structured data' ) as $i => $sig ) : ?>
+					<div class="sln-ppc-gv-meter" style="--i:<?php echo (int) $i; ?>"><span><?php echo esc_html( $sig ); ?></span><i><b></b></i></div>
+				<?php endforeach; ?>
+			</div>
+			<div class="sln-ppc-gv-gg"><span><?php echo sln_ppc_icon( 'shield-check' ); // phpcs:ignore ?></span> Broken links and redirects fixed</div>
+		</div>
+		<?php
+		break;
+
+	case 'seo-onpage':
+		?>
+		<div class="sln-ppc-gv-card sln-ppc-gv-browser">
+			<div class="sln-ppc-gv-browser-bar"><i></i><i></i><i></i><span>yourbusiness.com/your-service</span></div>
+			<div class="sln-ppc-gv-page">
+				<div class="sln-ppc-gv-page-copy">
+					<b style="--i:0"></b><b style="--i:1" class="is-short"></b>
+					<p style="--i:2"></p><p style="--i:3"></p>
+					<span class="sln-ppc-gv-cta">Book now</span>
+				</div>
+				<div class="sln-ppc-gv-form">
+					<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
+					<span class="sln-ppc-gv-cta sln-ppc-gv-cta--orange">Get a quote</span>
+				</div>
+			</div>
+		</div>
+		<?php
+		break;
+
+	case 'seo-links':
+	case 'seo-tracking':
+		$sln_links = 'seo-links' === $visual;
+		$sources   = $sln_links ? array( 'Industry sites', 'Local news', 'Associations', 'Partners' ) : array( 'Google search', 'Google Maps', 'AI answers', 'Website forms' );
+		?>
+		<div class="sln-ppc-gv-flow">
+			<div class="sln-ppc-gv-sources">
+				<?php foreach ( $sources as $i => $src ) : ?>
+					<span style="--i:<?php echo (int) $i; ?>"><?php echo esc_html( $src ); ?></span>
+				<?php endforeach; ?>
+			</div>
+			<svg class="sln-ppc-gv-lines" viewBox="0 0 60 160" preserveAspectRatio="none">
+				<?php foreach ( array( 20, 60, 100, 140 ) as $i => $y ) : ?>
+					<path pathLength="1" style="--i:<?php echo (int) $i; ?>" d="M0 <?php echo (int) $y; ?> C30 <?php echo (int) $y; ?>, 30 80, 60 80"/>
+				<?php endforeach; ?>
+			</svg>
+			<?php if ( $sln_links ) : ?>
+				<div class="sln-ppc-gv-hubbox"><?php echo sln_ppc_icon( 'link' ); // phpcs:ignore ?><b>Your website</b><span>Trusted, relevant links</span></div>
+			<?php else : ?>
+				<div class="sln-ppc-gv-hubbox"><?php echo sln_ppc_icon( 'line-chart' ); // phpcs:ignore ?><b>Lead Analytics</b><span>Every lead, by source</span></div>
+			<?php endif; ?>
+		</div>
+		<?php
+		break;
+
+	case 'seo-ai':
+		?>
+		<div class="sln-ppc-gv-card sln-ppc-gv-ai">
+			<div class="sln-ppc-gv-serpbar"><?php echo sln_ppc_icon( 'sparkles' ); // phpcs:ignore ?> <span>who is the best dentist near me?</span></div>
+			<div class="sln-ppc-gv-ai-answer">
+				<b>AI answer</b>
+				<p style="--i:0"></p><p style="--i:1"></p><p style="--i:2" class="is-short"></p>
+			</div>
+			<div class="sln-ppc-gv-gg"><span><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore ?></span> Source: yourbusiness.com</div>
+			<div class="sln-ppc-gv-legend"><span class="is-main">Example</span><span>Not a guaranteed result</span></div>
+		</div>
+		<?php
+		break;
 endswitch;

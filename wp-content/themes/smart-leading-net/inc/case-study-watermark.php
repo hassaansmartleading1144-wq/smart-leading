@@ -235,6 +235,9 @@ function sln_cs_watermark_on_save( $post_id ) {
 		$ids[] = $ev['before'];
 		$ids[] = $ev['after'];
 	}
+	foreach ( (array) $d['approach'] as $step ) {
+		$ids[] = isset( $step['image'] ) ? $step['image'] : 0;
+	}
 	foreach ( array_unique( array_filter( array_map( 'absint', $ids ) ) ) as $id ) {
 		sln_cs_watermarked( $id );
 	}

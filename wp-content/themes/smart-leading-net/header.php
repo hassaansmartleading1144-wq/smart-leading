@@ -41,8 +41,7 @@ $sln_social_links = array(
 				<div class="header-top__inner">
 					<?php
 					// The audit link opens Contact Us until a general Free Audit page exists.
-					$sln_topbar_audit_url   = home_url( '/contact-us/' );
-					$sln_topbar_partner_url = home_url( '/referral-partners/' );
+					$sln_topbar_audit_url = home_url( '/contact-us/' );
 					?>
 					<div class="header-top__promo">
 						<span class="header-top__promo-text d-none d-xl-inline"><?php esc_html_e( 'Not sure what is holding your business back?', 'smart-leading-net' ); ?></span>
@@ -59,10 +58,6 @@ $sln_social_links = array(
 							<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M6 16v-4"/><path d="M11 16V8"/><path d="M16 16v-6"/></svg>
 							<?php esc_html_e( 'Lead Analytics', 'smart-leading-net' ); ?>
 							<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'smart-leading-net' ); ?></span>
-						</a>
-						<a class="header-top__link" href="<?php echo esc_url( $sln_topbar_partner_url ); ?>">
-							<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-							<?php esc_html_e( 'Become a Partner', 'smart-leading-net' ); ?>
 						</a>
 						<span class="header-top__divider d-none d-lg-inline-block" aria-hidden="true"></span>
 						<div class="header-top__social d-none d-lg-flex">
