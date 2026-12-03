@@ -65,7 +65,6 @@ function sln_get_default_credibility_logos() {
 		'cb_logo',
 		'clarksville_standard_logo_bold_v2',
 		'columbus_cabinets_city_logo',
-		'cypress-dental-logo',
 		'epoxy-logo',
 		'esos_countertops_cabinets_logo',
 		'glowup-dentistry',

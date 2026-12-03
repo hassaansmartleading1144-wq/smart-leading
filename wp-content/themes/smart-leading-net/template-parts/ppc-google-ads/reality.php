@@ -11,6 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/_helpers.php';
 
+// Redesigned SEO pages: journey-stage layout (slider on mobile).
+if ( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ) {
+	get_template_part( 'template-parts/ppc-google-ads/reality-journey' );
+	return;
+}
+
 $section    = sln_get_ppc_reality_section();
 $budget     = sln_get_ppc_reality_budget();
 $challenges = sln_get_ppc_reality_challenges();

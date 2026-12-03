@@ -3,8 +3,8 @@
  * One-time page setup for the homepage rebuild (26 Nov 2026), no admin menu.
  *
  * The first time an administrator opens WP-admin after this deploy:
- * - "Referral Partners" (/referral-partners/) is created and published,
- *   because the header and footer link to it.
+ * - "Referral Partners" was created here until 3 Dec 2026; it is now a draft
+ *   and no longer linked from the header, footer or menu.
  * - "Previous Homepage" (/previous-homepage/) is created as a DRAFT with the
  *   old homepage sections, so the old design stays available for reference.
  * Existing pages with those slugs are never changed.
@@ -54,7 +54,7 @@ function sln_home_seed_pages() {
 		return;
 	}
 
-	sln_home_seed_page( 'referral-partners', 'Referral Partners', 'referral-partners-template.php', 'publish' );
+	// Referral Partners was taken down on 3 Dec 2026 (page kept as a draft).
 	sln_home_seed_page( 'previous-homepage', 'Previous Homepage', 'previous-homepage-template.php', 'draft' );
 
 	update_option( 'sln_home_pages_seeded_1', gmdate( 'c' ), false );

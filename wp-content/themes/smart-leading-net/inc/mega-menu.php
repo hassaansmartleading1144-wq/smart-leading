@@ -244,7 +244,6 @@ function sln_mega_menu_resources() {
 		'links' => array(
 			array( 'Free PPC Audit', '/ppc/free-ppc-audit/' ),
 			array( 'Lead Analytics', 'https://leads.smartleading.net/' ),
-			array( 'Become a Partner', '/referral-partners/' ),
 		),
 	);
 

@@ -11,6 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/_helpers.php';
 
+// Redesigned SEO pages: industry switcher with a phone search preview.
+if ( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ) {
+	get_template_part( 'template-parts/ppc-google-ads/industries-local' );
+	return;
+}
+
 $section = sln_get_ppc_industries_section();
 $items   = sln_get_ppc_industries_items();
 

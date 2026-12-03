@@ -37,6 +37,18 @@ if ( ! sln_ppc_row_is_active( $section ) ) {
 				<div class="sln-ppc-truth-body"><?php echo sln_ppc_format_content( $section['body'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php endif; ?>
 
+			<?php if ( sln_ppc_plain_text( $section['more'] ?? '' ) ) : ?>
+				<?php // "Read more": the rest of the explainer stays in the HTML; JS collapses it. ?>
+				<div class="sln-truth-more" id="sln-truth-more" data-sln-truth-more>
+					<div class="sln-ppc-truth-body"><?php echo sln_ppc_format_content( $section['more'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+				</div>
+				<button type="button" class="sln-truth-toggle" aria-controls="sln-truth-more" aria-expanded="true" data-sln-truth-toggle hidden>
+					<span class="sln-truth-toggle-more"><?php esc_html_e( 'Read more', 'smart-leading-net' ); ?></span>
+					<span class="sln-truth-toggle-less"><?php esc_html_e( 'Read less', 'smart-leading-net' ); ?></span>
+					<span class="sln-truth-chev" aria-hidden="true"></span>
+				</button>
+			<?php endif; ?>
+
 			<?php if ( ! empty( $section['quote'] ) || ! empty( $section['quote_highlight'] ) ) : ?>
 				<div class="sln-ppc-truth-pull">
 					<q>

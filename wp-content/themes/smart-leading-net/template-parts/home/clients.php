@@ -18,41 +18,28 @@ $home_logos = array(
 	array( 'src' => '2026/06/same-flooring-1.webp', 'alt' => 'Sam’s Flooring' ),
 );
 
-$home_clients = array(
-	array(
-		'name'  => 'Kitchen Cabinet Design',
-		'text'  => 'Built online demand and supported expansion into two locations.',
-		'url'   => 'https://www.kitchencabinetdesign.us/',
-		'image' => '2026/06/kitchencabinetdesign2-768x4631.webp',
-	),
-	array(
-		'name'  => 'Columbus Cabinets City',
-		'text'  => 'Helped grow cabinet sales and expand into flooring.',
-		'url'   => 'https://columbuscabinetscity.com/',
-		'image' => '2026/06/columbuscabinetcity2-768x4508.webp',
-	),
-	array(
-		'name'  => 'Badger Granite',
-		'text'  => 'Helped build countertop demand and expand into cabinets.',
-		'url'   => 'https://badgergranite.com/',
-		'image' => '2026/06/badgergranite-768x5813.webp',
-	),
-);
+$cc            = sln_home_content()['clients'];
+$client_shots  = array( '2026/06/kitchencabinetdesign2-768x4631.webp', '2026/06/columbuscabinetcity2-768x4508.webp', '2026/06/badgergranite-768x5813.webp' );
+$home_clients  = array();
+foreach ( $cc['cards'] as $ci => $row ) {
+	$home_clients[] = array_merge( array( 'image' => isset( $client_shots[ $ci ] ) ? $client_shots[ $ci ] : '' ), $row );
+}
+$client_count  = preg_replace( '/[^\d]/', '', $cc['count'] );
 ?>
 
 <section class="home-clients" id="sls-cases" aria-labelledby="home-clients-heading">
 	<div class="sls-container">
 		<div class="home-clients__head">
 			<div data-home-reveal>
-				<p class="home-eyebrow"><?php esc_html_e( 'Our client work', 'smart-leading-net' ); ?></p>
+				<p class="home-eyebrow"><?php echo esc_html( $cc['eyebrow'] ); ?></p>
 				<h2 id="home-clients-heading" class="home-section-head__title home-clients__title">
-					<?php esc_html_e( 'From their first customers to', 'smart-leading-net' ); ?>
-					<span class="home-accent"><?php esc_html_e( 'million dollar businesses.', 'smart-leading-net' ); ?></span>
+					<?php echo esc_html( $cc['title'] ); ?>
+					<span class="home-accent"><?php echo esc_html( $cc['accent'] ); ?></span>
 				</h2>
 			</div>
 			<div class="home-clients__metric" data-home-reveal style="--reveal-delay: 120ms">
-				<span class="home-clients__number" data-home-count="30" data-home-suffix="+">30+</span>
-				<p class="home-clients__metric-text"><?php esc_html_e( 'Businesses helped to grow, with selected clients reaching over $1 million in annual sales.', 'smart-leading-net' ); ?></p>
+				<span class="home-clients__number" data-home-count="<?php echo esc_attr( $client_count ); ?>" data-home-suffix="<?php echo esc_attr( $cc['suffix'] ); ?>"><?php echo esc_html( $client_count . $cc['suffix'] ); ?></span>
+				<p class="home-clients__metric-text"><?php echo esc_html( $cc['metric_text'] ); ?></p>
 			</div>
 		</div>
 
@@ -74,7 +61,7 @@ $home_clients = array(
 						<h3 class="home-clients__name"><?php echo esc_html( $client['name'] ); ?></h3>
 						<p class="home-clients__text"><?php echo esc_html( $client['text'] ); ?></p>
 						<a class="home-clients__link" href="<?php echo esc_url( $client['url'] ); ?>" target="_blank" rel="noopener">
-							<?php esc_html_e( 'Visit client website', 'smart-leading-net' ); ?>
+							<?php echo esc_html( $cc['link_label'] ); ?>
 							<span class="screen-reader-text"><?php echo esc_html( ': ' . $client['name'] . ' ' . __( '(opens in a new tab)', 'smart-leading-net' ) ); ?></span>
 							<?php echo sln_home_icon( 'external' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>

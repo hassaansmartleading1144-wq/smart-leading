@@ -22,7 +22,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 function sln_seo_subpages_hub() {
 	$hub = get_page_by_path( 'seo-services', OBJECT, 'page' );
 
-	return $hub instanceof WP_Post && SLN_SEO_SVC_TEMPLATE === get_page_template_slug( $hub->ID ) ? $hub : null;
+	if ( ! $hub instanceof WP_Post ) {
+		return null;
+	}
+
+	$template = get_page_template_slug( $hub->ID );
+
+	// The hub can be on the old SEO template or on the redesigned layout
+	// (PPC template + v2 flag, inc/seo-subpages-v2.php).
+	if ( SLN_SEO_SVC_TEMPLATE === $template ) {
+		return $hub;
+	}
+
+	return defined( 'SLN_PPC_TEMPLATE' ) && SLN_PPC_TEMPLATE === $template && '1' === (string) get_post_meta( $hub->ID, SLN_PPC_V2_META, true ) ? $hub : null;
 }
 
 /**

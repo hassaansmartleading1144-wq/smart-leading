@@ -520,12 +520,100 @@ function sln_ppc_audit_form_handler() {
 		wp_send_json( array( 'success' => false, 'message' => __( 'Please enter a valid email address.', 'smart-leading-net' ) ), 400 );
 	}
 
-	if ( ! $platforms ) {
+	$audit_type   = isset( $_POST['audit_type'] ) ? sanitize_key( wp_unslash( $_POST['audit_type'] ) ) : '';
+	$is_local_seo = 'local-seo' === $audit_type;
+	$is_seo       = 'seo' === $audit_type;
+
+	if ( ! $platforms && ! $is_local_seo && ! $is_seo ) {
 		wp_send_json( array( 'success' => false, 'message' => __( 'Please choose at least one platform to audit.', 'smart-leading-net' ) ), 400 );
 	}
 
 	if ( ! function_exists( 'sln_ghl_upsert_contact' ) ) {
 		wp_send_json( array( 'success' => false, 'message' => __( 'Something went wrong. Please try again or contact us directly.', 'smart-leading-net' ) ), 500 );
+	}
+
+	// SEO hub: free SEO proposal request (work/seo/hub/03-content.md §16).
+	if ( $is_seo ) {
+		$business = isset( $_POST['business'] ) ? sanitize_text_field( wp_unslash( $_POST['business'] ) ) : '';
+		$service  = isset( $_POST['service'] ) ? sanitize_text_field( wp_unslash( $_POST['service'] ) ) : '';
+		$service  = function_exists( 'sln_seo_v2_service_names' ) && in_array( $service, sln_seo_v2_service_names(), true ) ? $service : '';
+		$tags     = array( 'Website Lead', 'SEO Proposal', 'Free SEO Proposal' );
+
+		if ( '' !== $service ) {
+			$tags[] = 'Interest: ' . $service;
+		}
+
+		$result = sln_ghl_upsert_contact(
+			array(
+				'name'    => $name,
+				'email'   => $email,
+				'phone'   => $phone,
+				'website' => function_exists( 'sln_ghl_normalize_website' ) ? sln_ghl_normalize_website( $website ) : $website,
+				'source'  => 'Smart Leading SEO Hub',
+				'tags'    => $tags,
+				'note'    => sprintf(
+					"Free SEO proposal request.\nBusiness: %s\nService: %s\nPhone: %s\nMessage: %s",
+					'' !== $business ? $business : 'not given',
+					'' !== $service ? $service : 'not sure yet',
+					'' !== $phone ? $phone : 'not given',
+					'' !== $message ? $message : '-'
+				),
+			)
+		);
+
+		if ( is_wp_error( $result ) ) {
+			if ( function_exists( 'sln_ghl_log' ) ) {
+				sln_ghl_log( 'SEO proposal submission failed', array( 'event' => 'seo_proposal_failure', 'email' => $email, 'error_code' => $result->get_error_code() ) );
+			}
+			wp_send_json( array( 'success' => false, 'message' => __( 'Something went wrong. Please try again or contact us directly.', 'smart-leading-net' ) ), 500 );
+		}
+
+		wp_send_json(
+			array(
+				'success'   => true,
+				'title'     => __( 'Request Received!', 'smart-leading-net' ),
+				'message'   => __( 'Thanks. We\'ll review your website and send your free SEO proposal by email.', 'smart-leading-net' ),
+				'message_2' => __( 'If you\'d like, we can talk it through on a call.', 'smart-leading-net' ),
+			)
+		);
+	}
+
+	if ( $is_local_seo ) {
+		$business = isset( $_POST['business'] ) ? sanitize_text_field( wp_unslash( $_POST['business'] ) ) : '';
+		$area     = isset( $_POST['area'] ) ? sanitize_text_field( wp_unslash( $_POST['area'] ) ) : '';
+		$result   = sln_ghl_upsert_contact(
+			array(
+				'name'    => $name,
+				'email'   => $email,
+				'phone'   => $phone,
+				'website' => function_exists( 'sln_ghl_normalize_website' ) ? sln_ghl_normalize_website( $website ) : $website,
+				'source'  => 'Smart Leading Local SEO Page',
+				'tags'    => array( 'Website Lead', 'SEO Audit', 'Free Local SEO Audit' ),
+				'note'    => sprintf(
+					"Free Local SEO Audit request.\nBusiness: %s\nMain service area: %s\nPhone: %s\nMessage: %s",
+					'' !== $business ? $business : 'not given',
+					'' !== $area ? $area : 'not given',
+					'' !== $phone ? $phone : 'not given',
+					'' !== $message ? $message : '-'
+				),
+			)
+		);
+
+		if ( is_wp_error( $result ) ) {
+			if ( function_exists( 'sln_ghl_log' ) ) {
+				sln_ghl_log( 'Local SEO audit submission failed', array( 'event' => 'local_seo_audit_failure', 'email' => $email, 'error_code' => $result->get_error_code() ) );
+			}
+			wp_send_json( array( 'success' => false, 'message' => __( 'Something went wrong. Please try again or contact us directly.', 'smart-leading-net' ) ), 500 );
+		}
+
+		wp_send_json(
+			array(
+				'success'   => true,
+				'title'     => __( 'Audit Requested!', 'smart-leading-net' ),
+				'message'   => __( 'Thanks. We\'ll review your local presence and email your findings as a PDF.', 'smart-leading-net' ),
+				'message_2' => __( 'If you\'d like, we can talk them through on a call.', 'smart-leading-net' ),
+			)
+		);
 	}
 
 	$note = sprintf(

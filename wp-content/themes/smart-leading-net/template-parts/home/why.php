@@ -9,44 +9,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$home_reasons = array(
-	array(
-		'icon'  => 'users',
-		'title' => 'Your own dedicated team',
-		'text'  => 'Experienced specialists in SEO, ads, design, development and automation work on your project. You know who is doing the work.',
-	),
-	array(
-		'icon'  => 'target',
-		'title' => 'We know what makes your customers buy',
-		'text'  => 'We study their needs, fears, interests and buying habits, so your marketing speaks to the right people.',
-	),
-	array(
-		'icon'  => 'wallet',
-		'title' => 'Your money is spent with a purpose',
-		'text'  => 'We track real leads, bookings and sales. You can see what works and where your budget goes.',
-	),
-	array(
-		'icon'  => 'key',
-		'title' => 'Everything stays yours',
-		'text'  => 'Your website, ad accounts and customer data remain under your ownership. You stay in control.',
-	),
-);
+$wc           = sln_home_content()['why'];
+$reason_icons = array( 'users', 'target', 'wallet', 'key' );
+$home_reasons = array();
+foreach ( $wc['reasons'] as $ri => $row ) {
+	$home_reasons[] = array_merge( array( 'icon' => $reason_icons[ $ri % count( $reason_icons ) ] ), $row );
+}
 ?>
 
 <section class="home-why" id="sls-why" aria-labelledby="home-why-heading">
 	<div class="sls-container">
 		<div class="home-why__panel">
 			<div class="home-why__intro" data-home-reveal>
-				<p class="home-eyebrow home-eyebrow--light"><?php esc_html_e( 'Why Smart Leading Solutions?', 'smart-leading-net' ); ?></p>
+				<p class="home-eyebrow home-eyebrow--light"><?php echo esc_html( $wc['eyebrow'] ); ?></p>
 				<h2 id="home-why-heading" class="home-why__heading">
-					<span><?php esc_html_e( 'Good people.', 'smart-leading-net' ); ?></span>
-					<span class="home-why__accent"><?php esc_html_e( 'Working for your business.', 'smart-leading-net' ); ?></span>
+					<span><?php echo esc_html( $wc['title'] ); ?></span>
+					<span class="home-why__accent"><?php echo esc_html( $wc['accent'] ); ?></span>
 				</h2>
-				<p class="home-why__text"><?php esc_html_e( 'When you hire us, you get a team that knows your market, cares about your money and takes responsibility for the work.', 'smart-leading-net' ); ?></p>
+				<p class="home-why__text"><?php echo esc_html( $wc['text'] ); ?></p>
 				<?php
 				sln_render_cta_button(
 					array(
-						'text'    => __( 'Meet your marketing team', 'smart-leading-net' ),
+						'text'    => $wc['btn'],
 						'url'     => sln_home_contact_url(),
 						'variant' => 'secondary',
 					)

@@ -118,7 +118,6 @@ function sln_get_seo_page_client_names() {
 	$map = array(
 		'badger-granite-logo'              => 'Badger Granite',
 		'noveMed-urgent-logo'              => 'NovaMed',
-		'cypress-dental-logo'              => 'Cypress Dental',
 		'anatolia_logo'                    => 'Anatolia',
 		'keystone-logo'                    => 'Keystone',
 		'cabinetsmke_logo'                 => 'Icon Kitchen & Bath',

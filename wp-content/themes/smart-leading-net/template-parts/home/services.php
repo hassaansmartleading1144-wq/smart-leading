@@ -11,19 +11,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$sc            = sln_home_content()['services'];
 $home_services = sln_home_services();
+foreach ( $sc['cards'] as $si => $row ) {
+	if ( isset( $home_services[ $si ] ) ) {
+		$home_services[ $si ] = array_merge( $home_services[ $si ], $row );
+	}
+}
 $logo_base     = trailingslashit( SLN_THEME_URI ) . 'assets/images/partners/';
 ?>
 
 <section class="home-services" id="sls-services" aria-labelledby="home-services-heading" data-home-slider>
 	<div class="sls-container">
 		<header class="home-section-head" data-home-reveal>
-			<p class="home-eyebrow"><?php esc_html_e( 'Our services', 'smart-leading-net' ); ?></p>
+			<p class="home-eyebrow"><?php echo esc_html( $sc['eyebrow'] ); ?></p>
 			<h2 id="home-services-heading" class="home-section-head__title">
-				<?php esc_html_e( 'What do you need to', 'smart-leading-net' ); ?>
-				<span class="home-accent"><?php esc_html_e( 'grow your business?', 'smart-leading-net' ); ?></span>
+				<?php echo esc_html( $sc['title'] ); ?>
+				<span class="home-accent"><?php echo esc_html( $sc['accent'] ); ?></span>
 			</h2>
-			<p class="home-section-head__text"><?php esc_html_e( 'Choose the service you need, or let us take care of your entire marketing and sales setup.', 'smart-leading-net' ); ?></p>
+			<p class="home-section-head__text"><?php echo esc_html( $sc['text'] ); ?></p>
 		</header>
 
 		<ul class="home-services__grid">
@@ -68,7 +74,7 @@ $logo_base     = trailingslashit( SLN_THEME_URI ) . 'assets/images/partners/';
 						<?php endif; ?>
 
 						<a class="home-services__link" href="<?php echo esc_url( $service['url'] ); ?>">
-							<?php esc_html_e( 'Explore service', 'smart-leading-net' ); ?>
+							<?php echo esc_html( $sc['link_label'] ); ?>
 							<span class="screen-reader-text"><?php echo esc_html( ': ' . $service['title'] ); ?></span>
 							<?php echo sln_home_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>

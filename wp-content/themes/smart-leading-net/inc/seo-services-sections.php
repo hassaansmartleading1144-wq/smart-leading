@@ -197,6 +197,14 @@ function sln_seo_services_related_pages( $post_id = null ) {
 		)
 	);
 
+	// Old top-level SEO pages, skipped once their redesigned child page is live.
+	$sibling_templates = array( 'locel-seo.php', 'ai-seo.php' );
+	$new_local         = get_page_by_path( 'seo-services/local-seo', OBJECT, 'page' );
+
+	if ( $new_local instanceof WP_Post && 'publish' === $new_local->post_status ) {
+		$sibling_templates = array_diff( $sibling_templates, array( 'locel-seo.php' ) );
+	}
+
 	$siblings = get_posts(
 		array(
 			'post_type'      => 'page',
@@ -207,7 +215,7 @@ function sln_seo_services_related_pages( $post_id = null ) {
 			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 				array(
 					'key'     => '_wp_page_template',
-					'value'   => array( 'locel-seo.php', 'ai-seo.php' ),
+					'value'   => array_values( $sibling_templates ),
 					'compare' => 'IN',
 				),
 			),
@@ -235,6 +243,8 @@ function sln_seo_services_related_summary( $page ) {
 	if ( SLN_SEO_SVC_TEMPLATE === get_page_template_slug( $page->ID ) ) {
 		$hero = sln_get_seo_services_hero( $page->ID );
 		$text = sln_seo_services_plain_text( $hero['description'] ?? '' );
+	} elseif ( defined( 'SLN_PPC_TEMPLATE' ) && SLN_PPC_TEMPLATE === get_page_template_slug( $page->ID ) ) {
+		$text = (string) get_post_meta( $page->ID, '_sln_seo_description', true );
 	} else {
 		$text = has_excerpt( $page ) ? get_the_excerpt( $page ) : trim( wp_strip_all_tags( strip_shortcodes( excerpt_remove_blocks( $page->post_content ) ) ) );
 	}

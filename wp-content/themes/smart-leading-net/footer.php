@@ -18,7 +18,7 @@ $sln_footer_columns = array(
 		'title' => 'SEO Services',
 		'links' => array(
 			array( 'SEO Services', '/seo-services/' ),
-			array( 'Local SEO', '/locale-seo/' ),
+			array( 'Local SEO', '/seo-services/local-seo/' ),
 			array( 'AI SEO Services', '/ai-seo-services/' ),
 			array( 'Answer Engine Optimization', '/digital-marketing-services/answer-engine-optimization-aeo/' ),
 			array( 'Technical SEO', '/seo-services/technical-seo/' ),
@@ -47,7 +47,6 @@ $sln_footer_columns = array(
 			array( 'Our Founders', '/founders-behind/' ),
 			array( 'Case Studies', '/case-studies/' ),
 			array( 'Portfolio', '/portfolio/' ),
-			array( 'Referral Partners', '/referral-partners/' ),
 			array( 'Contact Us', '/contact-us/' ),
 		),
 	),

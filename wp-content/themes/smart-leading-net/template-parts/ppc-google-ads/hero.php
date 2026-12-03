@@ -190,7 +190,7 @@ if ( $sln_is_sub && function_exists( 'sln_ppc_hero_stats' ) ) {
 				</div>
 				<?php if ( $sln_is_sub && function_exists( 'sln_ppc_hero_logos' ) ) : ?>
 					<div class="sln-ppc-logos">
-						<span class="sln-ppc-logos-label"><?php esc_html_e( 'Platforms we run', 'smart-leading-net' ); ?></span>
+						<span class="sln-ppc-logos-label"><?php echo esc_html( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ? __( 'Platforms we track', 'smart-leading-net' ) : __( 'Platforms we run', 'smart-leading-net' ) ); ?></span>
 						<div class="sln-ppc-logos-row">
 							<?php foreach ( sln_ppc_hero_logos() as $sln_li => $sln_logo ) : ?>
 								<span class="sln-ppc-logo" style="--i:<?php echo (int) $sln_li; ?>" title="<?php echo esc_attr( $sln_logo['name'] ); ?>">

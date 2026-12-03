@@ -11,6 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/_helpers.php';
 
+// Redesigned SEO pages: "road to your next customer" roadmap.
+if ( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ) {
+	get_template_part( 'template-parts/ppc-google-ads/process-road' );
+	return;
+}
+
 $section = sln_get_ppc_process_section();
 $steps   = sln_get_ppc_process_steps();
 

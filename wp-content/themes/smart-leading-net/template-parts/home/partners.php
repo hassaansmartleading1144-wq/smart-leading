@@ -21,6 +21,11 @@ $home_partners = array(
 	array( 'logo' => 'shopify.svg', 'w' => 304, 'h' => 87, 'name' => 'Shopify Partner', 'note' => 'Store development' ),
 	array( 'logo' => 'wordpress.png', 'w' => 480, 'h' => 163, 'name' => 'WordPress', 'note' => 'Custom development' ),
 );
+foreach ( sln_home_content()['partners']['items'] as $pi => $row ) {
+	if ( isset( $home_partners[ $pi ] ) ) {
+		$home_partners[ $pi ] = array_merge( $home_partners[ $pi ], $row );
+	}
+}
 ?>
 
 <section class="home-partners" aria-label="<?php esc_attr_e( 'Expertise and credentials', 'smart-leading-net' ); ?>" data-home-partners>
