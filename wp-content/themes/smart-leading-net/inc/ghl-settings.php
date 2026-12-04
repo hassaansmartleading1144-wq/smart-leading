@@ -21,6 +21,7 @@ function sln_ghl_get_default_settings() {
 	return array(
 		'private_token' => '',
 		'location_id'   => SLN_GHL_DEFAULT_LOCATION_ID,
+		'message_field_id' => '',
 	);
 }
 
@@ -80,6 +81,18 @@ function sln_ghl_get_location_id() {
 }
 
 /**
+ * GHL Contact Custom Field ID that stores the Contact Form message.
+ * Empty when not configured (message is then sent as a Note only).
+ *
+ * @return string
+ */
+function sln_ghl_get_message_field_id() {
+	$settings = sln_ghl_get_settings();
+
+	return trim( (string) ( $settings['message_field_id'] ?? '' ) );
+}
+
+/**
  * Register GHL settings admin page.
  */
 function sln_ghl_admin_menu() {
@@ -124,6 +137,7 @@ function sln_ghl_sanitize_settings( $input ) {
 
 	$output['private_token'] = isset( $input['private_token'] ) ? sanitize_text_field( $input['private_token'] ) : '';
 	$output['location_id']   = isset( $input['location_id'] ) ? sanitize_text_field( $input['location_id'] ) : SLN_GHL_DEFAULT_LOCATION_ID;
+	$output['message_field_id'] = isset( $input['message_field_id'] ) ? trim( sanitize_text_field( $input['message_field_id'] ) ) : '';
 
 	return $output;
 }
@@ -170,6 +184,19 @@ function sln_render_ghl_settings_page() {
 							name="<?php echo esc_attr( SLN_GHL_OPTION ); ?>[location_id]"
 							value="<?php echo esc_attr( $settings['location_id'] ); ?>"
 						/>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="sln-ghl-message-field-id"><?php esc_html_e( 'Message Custom Field ID', 'smart-leading-net' ); ?></label></th>
+					<td>
+						<input
+							id="sln-ghl-message-field-id"
+							type="text"
+							class="regular-text"
+							name="<?php echo esc_attr( SLN_GHL_OPTION ); ?>[message_field_id]"
+							value="<?php echo esc_attr( $settings['message_field_id'] ); ?>"
+						/>
+						<p class="description"><?php esc_html_e( 'ID of the existing GHL Contact Custom Field that stores the Contact Form message (GHL → Settings → Custom Fields). Leave empty to send the message as a contact Note only.', 'smart-leading-net' ); ?></p>
 					</td>
 				</tr>
 			</table>

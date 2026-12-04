@@ -255,7 +255,7 @@ function sln_ghl_validate_config() {
 /**
  * Create or update a contact in GoHighLevel.
  *
- * @param array<string, mixed> $args Contact args: name, email, phone, website, source, tags, note.
+ * @param array<string, mixed> $args Contact args: name, email, phone, website, source, tags, note, message.
  * @return array{contact_id:string}|WP_Error
  */
 function sln_ghl_upsert_contact( $args ) {
@@ -274,6 +274,7 @@ function sln_ghl_upsert_contact( $args ) {
 	$source  = isset( $args['source'] ) ? sanitize_text_field( $args['source'] ) : 'Smart Leading Website';
 	$tags    = isset( $args['tags'] ) && is_array( $args['tags'] ) ? array_map( 'sanitize_text_field', $args['tags'] ) : array();
 	$note    = isset( $args['note'] ) ? sanitize_textarea_field( $args['note'] ) : '';
+	$message = isset( $args['message'] ) ? sanitize_textarea_field( $args['message'] ) : '';
 
 	if ( '' === $name || ! is_email( $email ) ) {
 		sln_ghl_log( 'Validation failed: invalid name or email.', array( 'name' => $name, 'email' => $email ) );
@@ -306,6 +307,18 @@ function sln_ghl_upsert_contact( $args ) {
 
 	if ( ! empty( $tags ) ) {
 		$payload['tags'] = array_values( $tags );
+	}
+
+	// Map the message to the configured Contact Custom Field (same upsert as the tags).
+	$message_field_id = function_exists( 'sln_ghl_get_message_field_id' ) ? sln_ghl_get_message_field_id() : '';
+
+	if ( '' !== trim( $message ) && '' !== $message_field_id ) {
+		$payload['customFields'] = array(
+			array(
+				'id'          => $message_field_id,
+				'field_value' => $message,
+			),
+		);
 	}
 
 	sln_ghl_log( 'API request payload prepared for POST /contacts/upsert', array( 'payload' => $payload ) );
