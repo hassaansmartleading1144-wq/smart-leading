@@ -140,6 +140,7 @@ require SLN_THEME_DIR . '/inc/home-content-admin.php';
 require SLN_THEME_DIR . '/inc/referral-partners.php';
 require SLN_THEME_DIR . '/inc/home-pages-seed.php';
 require SLN_THEME_DIR . '/inc/content-sync.php';
+require SLN_THEME_DIR . '/inc/content-sync-founders.php';
 require SLN_THEME_DIR . '/inc/mega-menu.php';
 
 /**
