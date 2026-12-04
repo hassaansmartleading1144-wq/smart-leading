@@ -257,6 +257,7 @@ function sln_contact_form_submit_handler() {
 			'source'  => 'Smart Leading Contact Form',
 			'tags'    => array( 'Website Lead', 'Contact Form' ),
 			'note'    => implode( "\n", $note_lines ),
+			'message' => $message,
 		)
 	);
 
