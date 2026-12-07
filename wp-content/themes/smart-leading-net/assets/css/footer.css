@@ -793,3 +793,15 @@
 		justify-content: center;
 	}
 }
+
+.footer-bottom__address a {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.footer-bottom__address a:hover,
+.footer-bottom__address a:focus-visible {
+	color: #ffffff;
+	text-decoration: underline;
+}

@@ -171,7 +171,7 @@ while ( have_posts() ) :
 					</li>
 					<li>
 						<?php echo sln_legal_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<span>5900 Balcones Drive, Suite 58601, Austin, TX 78731, USA</span>
+						<a href="<?php echo esc_url( SLN_GOOGLE_MAPS_URL ); ?>" target="_blank" rel="noopener">Smart Leading Solutions LLC, 5900 Balcones Drive, Suite 58601, Austin, TX 78731, USA</a>
 					</li>
 				</ul>
 				<a class="sln-legal-contact__btn" href="<?php echo esc_url( $contact ); ?>">

@@ -9,9 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-	define( 'SLN_THEME_VERSION', '1.8.16' );
+	define( 'SLN_THEME_VERSION', '1.8.17' );
 define( 'SLN_THEME_DIR', get_template_directory() );
 define( 'SLN_THEME_URI', get_template_directory_uri() );
+// Google Business Profile listing, linked from the business address.
+define( 'SLN_GOOGLE_MAPS_URL', 'https://www.google.com/maps?cid=6751251059214295279' );
 
 require SLN_THEME_DIR . '/inc/theme-setup.php';
 require SLN_THEME_DIR . '/inc/template-tags.php';
@@ -144,6 +146,7 @@ require SLN_THEME_DIR . '/inc/home-pages-seed.php';
 require SLN_THEME_DIR . '/inc/content-sync.php';
 require SLN_THEME_DIR . '/inc/content-sync-founders.php';
 require SLN_THEME_DIR . '/inc/content-sync-2026-12-07.php';
+require SLN_THEME_DIR . '/inc/seo-meta-sync.php';
 require SLN_THEME_DIR . '/inc/mega-menu.php';
 
 /**

@@ -96,11 +96,13 @@ while ( have_posts() ) :
 							<div class="contact-page__info-content">
 								<span class="contact-page__info-item-label"><?php esc_html_e( 'Location', 'smart-leading-net' ); ?></span>
 								<address class="contact-page__address">
-									<?php esc_html_e( 'Smart Leading Solutions LLC', 'smart-leading-net' ); ?><br>
-									<?php esc_html_e( '5900 Balcones Drive', 'smart-leading-net' ); ?><br>
-									<?php esc_html_e( 'Suite 58601', 'smart-leading-net' ); ?><br>
-									<?php esc_html_e( 'Austin, TX 78731', 'smart-leading-net' ); ?><br>
-									<?php esc_html_e( 'USA', 'smart-leading-net' ); ?>
+									<a class="contact-page__info-link" href="<?php echo esc_url( SLN_GOOGLE_MAPS_URL ); ?>" target="_blank" rel="noopener">
+										<?php esc_html_e( 'Smart Leading Solutions LLC', 'smart-leading-net' ); ?><br>
+										<?php esc_html_e( '5900 Balcones Drive', 'smart-leading-net' ); ?><br>
+										<?php esc_html_e( 'Suite 58601', 'smart-leading-net' ); ?><br>
+										<?php esc_html_e( 'Austin, TX 78731', 'smart-leading-net' ); ?><br>
+										<?php esc_html_e( 'USA', 'smart-leading-net' ); ?>
+									</a>
 								</address>
 								<div class="contact-page__other-locations">
 									<strong class="contact-page__other-locations-title"><?php esc_html_e( 'Other Locations', 'smart-leading-net' ); ?></strong>
