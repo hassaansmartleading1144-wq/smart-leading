@@ -160,7 +160,17 @@ $sln_social_links = array(
 
 				<nav class="footer-bottom__legal" aria-label="<?php esc_attr_e( 'Legal', 'smart-leading-net' ); ?>">
 					<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'smart-leading-net' ); ?></a>
-					<a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>"><?php esc_html_e( 'Terms of Service', 'smart-leading-net' ); ?></a>
+					<?php $sln_terms_url = function_exists( 'sln_legal_page_url' ) ? sln_legal_page_url( 'terms' ) : ''; ?>
+					<a href="<?php echo esc_url( '' !== $sln_terms_url ? $sln_terms_url : home_url( '/terms-conditions/' ) ); ?>"><?php esc_html_e( 'Terms & Conditions', 'smart-leading-net' ); ?></a>
+					<?php
+					foreach ( array( 'cookies' => __( 'Cookie Policy', 'smart-leading-net' ), 'disclaimer' => __( 'Disclaimer', 'smart-leading-net' ) ) as $sln_legal_key => $sln_legal_label ) :
+						$sln_legal_url = function_exists( 'sln_legal_page_url' ) ? sln_legal_page_url( $sln_legal_key ) : '';
+						if ( '' === $sln_legal_url ) {
+							continue;
+						}
+						?>
+						<a href="<?php echo esc_url( $sln_legal_url ); ?>"><?php echo esc_html( $sln_legal_label ); ?></a>
+					<?php endforeach; ?>
 					<a class="footer-bottom__top" href="#page">
 						<?php esc_html_e( 'Back to top', 'smart-leading-net' ); ?>
 						<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>

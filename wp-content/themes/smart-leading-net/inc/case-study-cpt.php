@@ -258,7 +258,7 @@ function sln_sanitize_case_study_data( $raw ) {
 				)
 			),
 			0,
-			10
+			20
 		),
 		'metric_groups' => $rows(
 			'metric_groups',

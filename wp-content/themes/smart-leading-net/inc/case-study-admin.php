@@ -302,7 +302,7 @@ function sln_case_study_render_meta_box( $post ) {
 			sln_cs_repeater( 'results', $d['results'], 'Add result' );
 			sln_cs_textarea( sln_cs_name( 'results_note' ), $d['results_note'], 'Results note (optional)', 'Tracking gaps or other changes that affected the numbers.', 2 );
 			?>
-			<h4>Keyword rankings (optional, up to 10)</h4>
+			<h4>Keyword rankings (optional, up to 20)</h4>
 			<p class="description">The primary keywords the client gave us, in their order of importance. Use the same tool and location for before and now.</p>
 			<?php
 			sln_cs_textarea( sln_cs_name( 'kw_intro' ), $d['kw_intro'], 'Intro (optional)', '1 sentence, e.g. which keywords these are and where they were tracked.', 2 );
