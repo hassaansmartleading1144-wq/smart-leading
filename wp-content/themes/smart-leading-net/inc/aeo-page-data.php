@@ -232,7 +232,9 @@ add_filter( 'document_title_parts', 'sln_aeo_filter_document_title' );
  * Output meta description for the AEO template.
  */
 function sln_aeo_output_meta_description() {
-	if ( ! sln_is_aeo_services_page() ) {
+	// The SEO plugin prints the description; this text is AEO-only and the
+	// template is also used by the GEO page.
+	if ( ! sln_is_aeo_services_page() || ( function_exists( 'sln_ppc_seo_plugin_active' ) && sln_ppc_seo_plugin_active() ) ) {
 		return;
 	}
 

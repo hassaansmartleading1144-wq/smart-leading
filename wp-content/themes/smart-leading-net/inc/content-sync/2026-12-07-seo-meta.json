@@ -216,8 +216,10 @@
 		{
 			"path": "/generative-engine-optimization/",
 			"type": "page",
-			"slug": "generative-engine-optimization",
-			"title": "GEO Services: Generative Engine Optimization | Smart Leading"
+			"slug": "generative-engine-optimization-geo",
+			"title": "GEO Services: Generative Engine Optimization | Smart Leading",
+			"description": "Generative engine optimization (GEO) services that help ChatGPT, Gemini, Perplexity and Google AI Overviews find, trust and cite your business in their answers.",
+			"focus_keyword": "generative engine optimization services"
 		}
 	],
 	"noindex": [
