@@ -1,0 +1,245 @@
+{
+	"version": "2026-12-07-seo-meta",
+	"meta": [
+		{
+			"path": "/ai-seo-services/",
+			"type": "page",
+			"slug": "ai-seo-services",
+			"title": "AI SEO Services to Get Found in AI Search | Smart Leading",
+			"description": "AI SEO services that help ChatGPT, Gemini, Perplexity and Google AI Overviews find, understand and cite your business. Talk to us about your AI search goals.",
+			"focus_keyword": "ai seo services"
+		},
+		{
+			"path": "/digital-marketing-services/",
+			"type": "page",
+			"slug": "digital-marketing-services",
+			"title": "Digital Marketing Services for More Leads | Smart Leading",
+			"description": "Digital marketing built around leads, not likes: SEO, PPC, web design and lead tracking in one plan. Helping businesses in the USA and Australia since 2018.",
+			"focus_keyword": "digital marketing services"
+		},
+		{
+			"path": "/web-development-services/",
+			"type": "page",
+			"slug": "web-development-services",
+			"title": "Web Development Services for More Leads | Smart Leading",
+			"description": "Web design and development for new sites, redesigns and ongoing care. Fast, easy-to-use sites on the platform that fits you, built to turn visitors into leads.",
+			"focus_keyword": "web development services"
+		},
+		{
+			"path": "/seo-services/ecommerce-seo/",
+			"type": "page",
+			"slug": "ecommerce-seo",
+			"title": "Ecommerce SEO Services That Drive Sales | Smart Leading",
+			"description": "Ecommerce SEO services that fix product pages, category pages, filter URLs and store structure, so shoppers find your products when they search. Free proposal.",
+			"focus_keyword": "ecommerce seo services"
+		},
+		{
+			"path": "/seo-services/international-seo/",
+			"type": "page",
+			"slug": "international-seo",
+			"title": "International SEO Services for Every Market | Smart Leading",
+			"description": "International SEO services: site structure, hreflang and local content so the right version of your site ranks in every country and language you target.",
+			"focus_keyword": "international seo services"
+		},
+		{
+			"path": "/seo-services/link-building/",
+			"type": "page",
+			"slug": "link-building",
+			"title": "Link Building Services for Real Authority | Smart Leading",
+			"description": "Link building services that earn relevant backlinks from real websites in your industry and market. No link farms and no shortcuts that put your site at risk.",
+			"focus_keyword": "link building services"
+		},
+		{
+			"path": "/seo-services/seo-audit/",
+			"type": "page",
+			"slug": "seo-audit",
+			"title": "Free SEO Audit Services Focused on Leads | Smart Leading",
+			"description": "Free SEO audit services that check your site the way your customers see it. Technical, Business Profile and backlink audits, as a PDF in one day.",
+			"focus_keyword": "seo audit services"
+		},
+		{
+			"path": "/seo-services/technical-seo/",
+			"type": "page",
+			"slug": "technical-seo",
+			"title": "Technical SEO Services That Fix Lost Leads | Smart Leading",
+			"description": "Technical SEO services that fix what keeps Google and customers from reaching you: indexing, speed, redirects, forms and tracking. Start with a free audit.",
+			"focus_keyword": "technical seo services"
+		},
+		{
+			"path": "/contact-us/",
+			"type": "page",
+			"slug": "contact-us",
+			"title": "Contact Us | Smart Leading Solutions, Austin TX",
+			"description": "Contact Smart Leading Solutions in Austin, TX. Call (512) 764-7877 or send us a message to talk about SEO, PPC and website projects that bring you more leads.",
+			"focus_keyword": "contact smart leading"
+		},
+		{
+			"path": "/case-studies/",
+			"type": "page",
+			"slug": "case-studies",
+			"title": "Digital Marketing Case Studies & Results | Smart Leading",
+			"description": "Real SEO, local SEO and web design results for clinics, dentists and home improvement brands, with the numbers and sources behind each one. See how we did it.",
+			"focus_keyword": "digital marketing case studies"
+		},
+		{
+			"path": "/portfolio/",
+			"type": "page",
+			"slug": "portfolio",
+			"title": "Website Design Portfolio | Smart Leading Solutions",
+			"description": "See websites we designed and built for granite, kitchen and cabinet businesses and healthcare clinics, including Badger Granite and NovaMed Urgent Care.",
+			"focus_keyword": "website design portfolio"
+		},
+		{
+			"path": "/careers/",
+			"type": "page",
+			"slug": "careers",
+			"title": "Careers at Smart Leading | Digital Marketing Jobs",
+			"description": "Join Smart Leading Solutions and work on SEO, PPC, web development and design for clients in the USA and Australia. See our open roles and how to apply.",
+			"focus_keyword": "digital marketing jobs"
+		},
+		{
+			"path": "/founders-behind/",
+			"type": "page",
+			"slug": "founders-behind",
+			"title": "Meet the Founders of Smart Leading Solutions",
+			"description": "Meet Aqib Khan, CEO, and Muhammad Farooq, Co-Founder and Executive Director, who have led Smart Leading Solutions since 2018 with a focus on lead growth.",
+			"focus_keyword": "smart leading founders"
+		},
+		{
+			"path": "/revenue-growth/",
+			"type": "growth_page",
+			"slug": "revenue-growth",
+			"title": "Revenue Growth Marketing Services | Smart Leading",
+			"description": "Revenue growth marketing that ties paid ads, SEO and conversion work to real sales. Every lead is tracked, so you can see what brings in money. Free proposal.",
+			"focus_keyword": "revenue growth marketing"
+		},
+		{
+			"path": "/conversions-retention/",
+			"type": "growth_page",
+			"slug": "conversions-retention",
+			"title": "Conversion Rate Optimization & Retention | Smart Leading",
+			"description": "Turn more visitors into customers and keep them coming back. CRO, A/B testing, email marketing and retention systems that get more from the traffic you have.",
+			"focus_keyword": "conversion rate optimization services"
+		},
+		{
+			"path": "/lead-generation/",
+			"type": "growth_page",
+			"slug": "lead-generation",
+			"title": "Lead Generation Services for Qualified Leads | Smart Leading",
+			"description": "Lead generation services that turn searches into qualified leads through SEO, paid ads, funnel design and automation, with every lead tracked in one dashboard.",
+			"focus_keyword": "lead generation services"
+		},
+		{
+			"path": "/brand-visibility/",
+			"type": "growth_page",
+			"slug": "brand-visibility",
+			"title": "Brand Visibility & Digital PR Services | Smart Leading",
+			"description": "Build a brand people recognize and trust. Branding, digital PR, content, social, video, influencer and UGC campaigns that make you the obvious choice.",
+			"focus_keyword": "brand visibility services"
+		},
+		{
+			"path": "/growth-automation/",
+			"type": "growth_page",
+			"slug": "growth-automation",
+			"title": "Marketing Automation & CRM Services | Smart Leading",
+			"description": "Marketing automation that cuts the busywork: CRM automation, workflows, AI chatbots, email and SMS, and dashboards, so you grow without adding complexity.",
+			"focus_keyword": "marketing automation services"
+		},
+		{
+			"path": "/category/web-development/",
+			"type": "category",
+			"slug": "web-development",
+			"title": "Web Development Articles & Guides | Smart Leading",
+			"description": "Practical articles on web development, choosing a platform and planning a website for a growing business, from a team that builds WordPress and Shopify sites.",
+			"focus_keyword": "web development articles"
+		},
+		{
+			"path": "/case-studies/cabinets-mke/",
+			"type": "sls_case_study",
+			"slug": "cabinets-mke",
+			"title": "Cabinets MKE Case Study: 25 to 677 Keywords | Smart Leading",
+			"description": "How Cabinets MKE, a Brookfield, WI cabinet shop, grew from 25 to 677 ranking keywords and reached #1 on Google for \"kitchen cabinet shop\" with SEO.",
+			"focus_keyword": "kitchen cabinet seo case study"
+		},
+		{
+			"path": "/case-studies/usa-marble-and-granite/",
+			"type": "sls_case_study",
+			"slug": "usa-marble-and-granite",
+			"title": "USA Marble and Granite Local SEO Case Study | Smart Leading",
+			"description": "How a Fairfax, VA countertop fabricator reached Google's top 3 for 18 of 19 tracked searches in 8 months, with about 580 Google-driven leads.",
+			"focus_keyword": "countertop seo case study"
+		},
+		{
+			"path": "/case-studies/south-shore-dentistry/",
+			"type": "sls_case_study",
+			"slug": "south-shore-dentistry",
+			"title": "Dental SEO Case Study: South Shore Dentistry | Smart Leading",
+			"description": "How South Shore Dentistry & Implants in Cudahy, WI got 926 appointment requests from its website in 8 months with SEO, local SEO and a new website.",
+			"focus_keyword": "dental seo case study"
+		},
+		{
+			"path": "/case-studies/arynova-aesthetics/",
+			"type": "sls_case_study",
+			"slug": "arynova-aesthetics",
+			"title": "Med Spa SEO Case Study: Arynova Aesthetics | Smart Leading",
+			"description": "How Arynova Aesthetics, a Chicago med spa, grew Google Business Profile calls 136.6% and website clicks 186.1% in 2026 with SEO, local SEO and a new website.",
+			"focus_keyword": "med spa seo case study"
+		},
+		{
+			"path": "/case-studies/novamed-urgent-care/",
+			"type": "sls_case_study",
+			"slug": "novamed-urgent-care",
+			"title": "Urgent Care SEO Case Study: NovaMed | Smart Leading",
+			"description": "How NovaMed Urgent Care in Chicago grew booking page clicks 658% and contact page clicks 1,071% year over year with SEO, local SEO and a new website.",
+			"focus_keyword": "urgent care seo case study"
+		},
+		{
+			"path": "/case-studies/novamed-urgent-care-website-design/",
+			"type": "sls_case_study",
+			"slug": "novamed-urgent-care-website-design",
+			"title": "NovaMed Website Design Case Study | Smart Leading",
+			"description": "How a new website for NovaMed Urgent Care in Chicago lifted booking page clicks 658% and click-to-call taps 65%, and became the base for search growth.",
+			"focus_keyword": "urgent care website design"
+		},
+		{
+			"path": "/shopify-vs-wordpress-in-2026-which-platform-fits-your-business/",
+			"type": "post",
+			"slug": "shopify-vs-wordpress-in-2026-which-platform-fits-your-business",
+			"title": "Shopify vs WordPress in 2026: Which Fits Your Business?"
+		},
+		{
+			"path": "/seo-services/",
+			"type": "page",
+			"slug": "seo-services",
+			"title": "SEO Services That Bring Leads, Not Traffic | Smart Leading"
+		},
+		{
+			"path": "/generative-engine-optimization/",
+			"type": "page",
+			"slug": "generative-engine-optimization",
+			"title": "GEO Services: Generative Engine Optimization | Smart Leading"
+		}
+	],
+	"noindex": [
+		{
+			"path": "/hello-world/",
+			"type": "post",
+			"slug": "hello-world"
+		},
+		{
+			"path": "/thank-you/",
+			"type": "page",
+			"slug": "thank-you"
+		},
+		{
+			"path": "/speed-test-page/",
+			"type": "page",
+			"slug": "speed-test-page"
+		},
+		{
+			"path": "/category/uncategorized/",
+			"type": "category",
+			"slug": "uncategorized"
+		}
+	]
+}

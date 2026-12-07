@@ -360,3 +360,19 @@ function sln_force_front_page_template( $template ) {
 	return $template;
 }
 add_filter( 'template_include', 'sln_force_front_page_template', 99 );
+
+/**
+ * robots.txt: list the sitemap as /sitemap.xml (owner, 7 Dec 2026).
+ *
+ * Runs after Rank Math, removes any Sitemap line it added and adds ours, so
+ * there is exactly one.
+ *
+ * @param string $output robots.txt content.
+ * @return string
+ */
+function sln_robots_txt_sitemap( $output ) {
+	$output = preg_replace( '/^\s*Sitemap:.*$\R?/mi', '', (string) $output );
+
+	return rtrim( $output ) . "\n\nSitemap: " . home_url( '/sitemap.xml' ) . "\n";
+}
+add_filter( 'robots_txt', 'sln_robots_txt_sitemap', 999 );

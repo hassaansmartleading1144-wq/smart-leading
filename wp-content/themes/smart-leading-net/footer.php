@@ -155,7 +155,7 @@ $sln_social_links = array(
 
 				<address class="footer-bottom__address">
 					<?php echo sln_home_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php esc_html_e( '5900 Balcones Drive, Suite 58601, Austin, TX 78731, USA', 'smart-leading-net' ); ?>
+					<a href="<?php echo esc_url( SLN_GOOGLE_MAPS_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Smart Leading Solutions LLC, 5900 Balcones Drive, Suite 58601, Austin, TX 78731, USA', 'smart-leading-net' ); ?></a>
 				</address>
 
 				<nav class="footer-bottom__legal" aria-label="<?php esc_attr_e( 'Legal', 'smart-leading-net' ); ?>">
