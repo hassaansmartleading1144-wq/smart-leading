@@ -22,7 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'SLN_SEO_META_SYNC_FILE', 'inc/content-sync/2026-12-07-seo-meta.json' );
-define( 'SLN_SEO_META_SYNC_FLAG', 'sln_seo_meta_sync_2026_12_07' );
+// Second run (b): adds the GEO page, whose slug differs from its URL.
+define( 'SLN_SEO_META_SYNC_FLAG', 'sln_seo_meta_sync_2026_12_07b' );
 
 /**
  * Find the post or term an entry points to.
@@ -37,7 +38,10 @@ function sln_seo_meta_sync_target( $item ) {
 	}
 	if ( 'page' === $item['type'] ) {
 		$page = get_page_by_path( trim( $item['path'], '/' ), OBJECT, 'page' );
-		return array( 'post', $page instanceof WP_Post ? (int) $page->ID : 0 );
+		if ( $page instanceof WP_Post ) {
+			return array( 'post', (int) $page->ID );
+		}
+		// Some pages use a custom permalink, so their slug differs from the URL.
 	}
 	$found = get_posts(
 		array(
