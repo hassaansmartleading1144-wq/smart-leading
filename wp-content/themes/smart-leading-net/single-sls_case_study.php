@@ -596,11 +596,28 @@ while ( have_posts() ) :
 				<section id="evidence" class="sls-csd__block">
 					<p class="sls-csd__eyebrow"><?php printf( "%02d", ++$sec ); ?></p>
 					<h2><?php esc_html_e( 'Results & evidence', 'smart-leading-net' ); ?></h2>
-					<?php foreach ( $d['evidence'] as $ev ) : ?>
-						<figure class="sls-csd__evidence" data-reveal="zoom">
+					<?php
+					// Ranking proofs ("#1 for …") sit together in a 2-column grid.
+					$ev_list = array_values( $d['evidence'] );
+					$ev_rank = static function ( $e ) {
+						return (bool) preg_match( '/^#\d/', trim( (string) $e['title'] ) );
+					};
+					?>
+					<?php foreach ( $ev_list as $ev_i => $ev ) : ?>
+						<?php
+						$is_rank   = $ev_rank( $ev );
+						$prev_rank = $ev_i > 0 && $ev_rank( $ev_list[ $ev_i - 1 ] );
+						$next_rank = isset( $ev_list[ $ev_i + 1 ] ) && $ev_rank( $ev_list[ $ev_i + 1 ] );
+						?>
+						<?php if ( $is_rank && ! $prev_rank ) : ?><div class="sls-csd__ev-grid"><?php endif; ?>
+						<figure class="sls-csd__evidence<?php echo $is_rank ? ' sls-csd__evidence--rank' : ''; ?>" data-reveal="zoom">
 							<?php if ( $ev['title'] ) : ?><h3><?php echo esc_html( $ev['title'] ); ?></h3><?php endif; ?>
 							<?php if ( $ev['before'] && $ev['after'] ) : ?>
-								<div class="sls-csd__compare">
+								<?php
+								$ev_meta = wp_get_attachment_metadata( $ev['after'] );
+								$ev_tall = ! empty( $ev_meta['width'] ) && ! empty( $ev_meta['height'] ) && $ev_meta['height'] > 2 * $ev_meta['width'];
+								?>
+								<div class="sls-csd__compare<?php echo $ev_tall ? ' sls-csd__compare--tall' : ''; ?>">
 									<div><span class="sls-csd__badge">Before</span><?php echo sln_cs_screenshot( $ev['before'], 'Before: ' . $ev['title'], true ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 									<div><span class="sls-csd__badge sls-csd__badge--after">After</span><?php echo sln_cs_screenshot( $ev['after'], 'After: ' . $ev['title'], true ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 								</div>
@@ -610,6 +627,7 @@ while ( have_posts() ) :
 							<?php endif; ?>
 							<?php if ( $ev['text'] ) : ?><figcaption><?php echo esc_html( $ev['text'] ); ?></figcaption><?php endif; ?>
 						</figure>
+						<?php if ( $is_rank && ! $next_rank ) : ?></div><?php endif; ?>
 					<?php endforeach; ?>
 				</section>
 				<?php endif; ?>

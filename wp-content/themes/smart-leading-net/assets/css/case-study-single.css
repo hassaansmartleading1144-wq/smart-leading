@@ -417,6 +417,7 @@
 .sls-csd__next li:hover .sls-csd__next-icon{transform:translate(2px,-3px) rotate(-6deg)}
 .sls-csd__next h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .sls-csd__next p{font-size:15px;line-height:1.6;margin:0!important}
+.sls-csd__next li:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}
 
 /* ---------- Screenshot lightbox (dialog sits outside .sls-csd) ---------- */
 .sls-csd-lightbox{border:0;padding:0;margin:auto;background:transparent;max-width:min(1200px,94vw);max-height:94vh;overflow:visible}
@@ -512,3 +513,17 @@
 	.sls-csd__kw-term{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.sls-csd__kw-row.is-filtering{animation:none}}
+
+/* Evidence: ranking proofs in a 2-column grid */
+.sls-csd__ev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:40px;align-items:start}
+.sls-csd__evidence+.sls-csd__ev-grid,.sls-csd__ev-grid+.sls-csd__evidence{margin-top:40px}
+.sls-csd__ev-grid .sls-csd__evidence{margin:0}
+.sls-csd__evidence--rank h3{font-size:16px;margin-bottom:10px}
+.sls-csd__evidence--rank figcaption{font-size:13px}
+/* Very tall before/after screenshots (full pages): show the top, open the full page on click */
+.sls-csd__compare--tall a{position:relative;max-height:960px}
+.sls-csd__compare--tall a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none;border-radius:0 0 12px 12px}
+@media (max-width:767px){
+	.sls-csd__ev-grid{grid-template-columns:1fr}
+	.sls-csd__compare--tall a{max-height:620px}
+}

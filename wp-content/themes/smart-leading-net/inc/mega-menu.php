@@ -241,9 +241,14 @@ function sln_mega_menu_resources() {
 		'title' => 'Free tools',
 		'icon'  => 'sparkle',
 		'tone'  => 'violet',
-		'links' => array(
-			array( 'Free PPC Audit', '/ppc/free-ppc-audit/' ),
-			array( 'Lead Analytics', 'https://leads.smartleading.net/' ),
+		'links' => array_values(
+			array_filter(
+				array(
+					array( 'Free PPC Audit', '/ppc/free-ppc-audit/' ),
+					sln_mega_menu_page_exists( '/tools/leadleak/' ) ? array( 'LeadLeak Chrome Extension', '/tools/leadleak/' ) : null,
+					array( 'Lead Analytics', 'https://leads.smartleading.net/' ),
+				)
+			)
 		),
 	);
 
