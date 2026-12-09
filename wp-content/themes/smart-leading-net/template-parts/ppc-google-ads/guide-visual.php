@@ -692,4 +692,63 @@ switch ( $visual ) :
 		</div>
 		<?php
 		break;
+	// SEO Audit guide visuals (reuse the PPC visual styles).
+	case 'audit-persona':
+		$rows = array( 'Homeowner, ready to book', 'Searches "kitchen remodel near me"', 'Wants photos, prices and reviews', 'Decides in seconds' );
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'users' ); // phpcs:ignore ?> Your buyer persona</div>
+			<ul class="sln-ppc-gv-checks">
+				<?php foreach ( $rows as $i => $r ) : ?>
+					<li style="--i:<?php echo (int) $i; ?>"><i><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore ?></i><?php echo esc_html( $r ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<div class="sln-ppc-gv-legend"><span class="is-main">Example</span><span>Built from your business</span></div>
+		</div>
+		<?php
+		break;
+
+	case 'audit-seo-work':
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'line-chart' ); // phpcs:ignore ?> SEO so far</div>
+			<div class="sln-ppc-gv-signals">
+				<?php foreach ( array( 'Keywords that bring buyers', 'Content added', 'Links built', 'Leads from search' ) as $i => $sig ) : ?>
+					<div class="sln-ppc-gv-meter" style="--i:<?php echo (int) $i; ?>"><span><?php echo esc_html( $sig ); ?></span><i><b></b></i></div>
+				<?php endforeach; ?>
+			</div>
+			<div class="sln-ppc-gv-legend"><span class="is-main">Working</span><span>Wasted effort</span></div>
+		</div>
+		<?php
+		break;
+
+	case 'audit-one-second':
+		?>
+		<div class="sln-ppc-gv-card sln-ppc-gv-browser">
+			<div class="sln-ppc-gv-browser-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+			<div class="sln-ppc-gv-page">
+				<div class="sln-ppc-gv-page-copy">
+					<b style="--i:0"></b><b style="--i:1" class="is-short"></b>
+					<p style="--i:2"></p>
+					<span class="sln-ppc-gv-cta">Call now</span>
+				</div>
+				<div class="sln-ppc-gv-timer"><b>1s</b><span>Clear message?<br>Button in reach?</span></div>
+			</div>
+		</div>
+		<?php
+		break;
+
+	case 'audit-trust':
+		$checks = array( 'Real experience shown', 'Credentials and team', 'Reviews and results', 'About page', 'Contact details' );
+		?>
+		<div class="sln-ppc-gv-card">
+			<div class="sln-ppc-gv-title"><?php echo sln_ppc_icon( 'shield-check' ); // phpcs:ignore ?> Trust check (E-E-A-T)</div>
+			<ul class="sln-ppc-gv-checks">
+				<?php foreach ( $checks as $i => $c ) : ?>
+					<li style="--i:<?php echo (int) $i; ?>"><i><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore ?></i><?php echo esc_html( $c ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+		<?php
+		break;
 endswitch;

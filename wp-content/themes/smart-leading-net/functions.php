@@ -141,6 +141,7 @@ require SLN_THEME_DIR . '/inc/home-helpers.php';
 require SLN_THEME_DIR . '/inc/home-content-admin.php';
 require SLN_THEME_DIR . '/inc/referral-partners.php';
 require SLN_THEME_DIR . '/inc/legal-pages.php';
+require SLN_THEME_DIR . '/inc/team-page.php';
 require SLN_THEME_DIR . '/inc/leadleak-page.php';
 require SLN_THEME_DIR . '/inc/home-pages-seed.php';
 require SLN_THEME_DIR . '/inc/content-sync.php';

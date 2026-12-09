@@ -42,6 +42,11 @@ while ( have_posts() ) :
 	if ( $sln_seo_hub ) {
 		get_template_part( 'template-parts/ppc-google-ads/services-hub' );
 	}
+	// SEO Audit: "We check your customer" comes before "What our audit covers" (approved copy, 4 Dec 2026).
+	$sln_why_first = function_exists( 'sln_seo_v2_slug' ) && 'seo-audit' === sln_seo_v2_slug();
+	if ( $sln_why_first ) {
+		get_template_part( 'template-parts/ppc-google-ads/why-flip' );
+	}
 	if ( function_exists( 'sln_ppc_new_design' ) && sln_ppc_new_design() && sln_ppc_guide_steps() ) {
 		get_template_part( 'template-parts/ppc-google-ads/guide' );
 	} else {
@@ -65,7 +70,9 @@ while ( have_posts() ) :
 			}
 		}
 	}
-	get_template_part( 'template-parts/ppc-google-ads/' . ( function_exists( 'sln_ppc_new_design' ) && sln_ppc_new_design() ? 'why-flip' : 'why-sls' ) );
+	if ( ! $sln_why_first ) {
+		get_template_part( 'template-parts/ppc-google-ads/' . ( function_exists( 'sln_ppc_new_design' ) && sln_ppc_new_design() ? 'why-flip' : 'why-sls' ) );
+	}
 	get_template_part( 'template-parts/ppc-google-ads/services' );
 	if ( function_exists( 'sln_ppc_render_home_section' ) ) {
 		sln_ppc_render_home_section( 'expertise' );
@@ -94,6 +101,9 @@ while ( have_posts() ) :
 				get_template_part( 'template-parts/ppc-google-ads/' . $sln_extra[0], null, $sln_extra[1] );
 			}
 		}
+	}
+	if ( function_exists( 'sln_team_strip' ) ) {
+		sln_team_strip( array( 'dept' => function_exists( 'sln_seo_v2_is_page' ) && sln_seo_v2_is_page() ? 'seo' : 'ppc' ) );
 	}
 	get_template_part( 'template-parts/ppc-google-ads/related' );
 	get_template_part( 'template-parts/ppc-google-ads/faq' );

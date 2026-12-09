@@ -266,6 +266,14 @@ function sln_ppc_guide_steps( $post_id = null ) {
 				'result' => 'You know exactly what Local Service Ads bring in.',
 			),
 		),
+		'seo-audit'             => array(
+			array( 'label' => 'Your Customers', 'icon' => 'users', 'visual' => 'audit-persona', 'points' => array( 'Your buyer persona', 'The searches they use', 'What they need to see' ), 'result' => 'Every finding judged against your real customer.' ),
+			array( 'label' => 'Your SEO So Far', 'icon' => 'line-chart', 'visual' => 'audit-seo-work', 'points' => array( 'Keywords targeted', 'Content added', 'Links built' ), 'result' => 'What\'s working, and what\'s wasted effort.' ),
+			array( 'label' => 'Pages and Layout', 'icon' => 'layout', 'visual' => 'audit-one-second', 'points' => array( 'Google titles and descriptions', 'The one-second test', 'A page for every service' ), 'result' => 'Pages that make people stay.' ),
+			array( 'label' => 'Buttons and Forms', 'icon' => 'target', 'visual' => 'landing-page', 'points' => array( 'Button wording and placement', 'Forms and click-to-call', 'Sales and booking pages' ), 'result' => 'More visits turned into leads.' ),
+			array( 'label' => 'Ad Landing Pages', 'icon' => 'megaphone', 'visual' => 'ad-preview', 'points' => array( 'Page matches the ad', 'One clear next step', 'Leads tracked' ), 'result' => 'Ad clicks that aren\'t wasted.' ),
+			array( 'label' => 'Trust (E-E-A-T)', 'icon' => 'shield-check', 'visual' => 'audit-trust', 'points' => array( 'Experience and credentials', 'Reviews and results', 'About and contact details' ), 'result' => 'A business people and Google believe.' ),
+		),
 		'seo-services'          => array(
 			array( 'label' => 'Research', 'icon' => 'search', 'visual' => 'seo-research', 'points' => array( 'Who buys from you and why', 'What they type into Google and AI search', 'One clear search per page' ), 'result' => 'A map of the searches worth winning.' ),
 			array( 'label' => 'Foundations', 'icon' => 'gauge', 'visual' => 'seo-technical', 'points' => array( 'Speed and mobile', 'Indexing and broken links', 'Structured data' ), 'result' => 'A site Google can read and trust.' ),
@@ -337,6 +345,16 @@ function sln_ppc_guide_steps( $post_id = null ) {
  * @return array<int, array{title: string, icon: string}>
  */
 function sln_ppc_why_cards() {
+	if ( 'seo-audit' === sln_seo_v2_slug() ) {
+		return array(
+			array( 'title' => 'Would They Click?', 'icon' => 'search' ),
+			array( 'title' => 'Would They Stay?', 'icon' => 'eye' ),
+			array( 'title' => 'Would They Find It?', 'icon' => 'layout' ),
+			array( 'title' => 'Would They Trust You?', 'icon' => 'shield-check' ),
+			array( 'title' => 'Would They Get in Touch?', 'icon' => 'phone' ),
+		);
+	}
+
 	if ( 'seo-services' === sln_seo_v2_slug() ) {
 		return array(
 			array( 'title' => 'Honest Promises', 'icon' => 'shield-check' ),
@@ -950,7 +968,7 @@ function sln_ppc_render_audit_form() {
 		return;
 	}
 
-	if ( in_array( sln_seo_v2_slug(), array( 'local-seo', 'seo-services' ), true ) ) {
+	if ( in_array( sln_seo_v2_slug(), array( 'local-seo', 'seo-services', 'seo-audit' ), true ) ) {
 		get_template_part( 'template-parts/ppc-google-ads/audit-form', null, sln_seo_v2_audit_form_args() );
 		return;
 	}
@@ -968,6 +986,28 @@ function sln_ppc_render_audit_form() {
  * @return array<string, mixed>
  */
 function sln_seo_v2_audit_form_args() {
+	// SEO Audit: free audit, PDF within one business day (work/seo/seo-audit/03-content.md §9).
+	if ( 'seo-audit' === sln_seo_v2_slug() ) {
+		return array(
+			'type'     => 'seo-audit',
+			'section'  => array(
+				'small_heading'    => __( 'Your Next Step', 'smart-leading-net' ),
+				'main_heading'     => __( 'Get Your', 'smart-leading-net' ),
+				'highlighted_text' => __( 'Free SEO Audit.', 'smart-leading-net' ),
+				'description'      => __( 'Send us your website. Your PDF arrives within one business day.', 'smart-leading-net' ),
+			),
+			'points'   => array(
+				__( 'Free, with no obligation', 'smart-leading-net' ),
+				__( 'Technical, Business Profile and backlink audits', 'smart-leading-net' ),
+				__( 'Checked the way your customers see your site', 'smart-leading-net' ),
+				__( 'PDF within one business day', 'smart-leading-net' ),
+				__( 'Clients in the USA and Australia', 'smart-leading-net' ),
+			),
+			'concerns' => sln_seo_v2_audit_concerns(),
+			'submit'   => __( 'Get My Free SEO Audit', 'smart-leading-net' ),
+		);
+	}
+
 	// SEO hub: free SEO proposal with a "which service" choice (work/seo/hub/03-content.md §16).
 	if ( 'seo-services' === sln_seo_v2_slug() ) {
 		return array(
@@ -1058,6 +1098,16 @@ function sln_seo_v2_related() {
  * @return array<int, array<string, mixed>>
  */
 function sln_ppc_hero_stats() {
+	// SEO Audit: owner, 3–4 Dec 2026 (free, PDF in one day, 3 audits, 10–15% more leads in 3 months).
+	if ( 'seo-audit' === sln_seo_v2_slug() ) {
+		return array(
+			array( 'icon' => 'shield-check', 'display_value' => 'Free', 'label' => 'No-obligation SEO audit', 'active' => true ),
+			array( 'icon' => 'zap', 'display_value' => '1 Day', 'label' => 'Your PDF, within one business day', 'active' => true ),
+			array( 'icon' => 'layers', 'display_value' => '3-in-1', 'label' => 'Technical, Business Profile and backlink audits', 'active' => true ),
+			array( 'icon' => 'trending-up', 'display_value' => '10–15%', 'label' => 'More leads our clients see within 3 months', 'active' => true ),
+		);
+	}
+
 	// SEO hub: owner-confirmed facts only (since 2018, 7 services, USA + Australia).
 	if ( 'seo-services' === sln_seo_v2_slug() ) {
 		return array(
@@ -1194,4 +1244,13 @@ function sln_seo_v2_seo_vs_ppc_args() {
 			'description'      => 'Both put you in front of people searching on Google. The difference is how fast they work and how long they last. Many of our clients run both: ads for leads now, SEO for leads that keep coming.',
 		),
 	);
+}
+
+/**
+ * "What's worrying you?" choices on the SEO Audit form.
+ *
+ * @return array<int, string>
+ */
+function sln_seo_v2_audit_concerns() {
+	return array( 'Not enough leads', 'Traffic dropped', 'New website', 'Second opinion on our agency', 'Something else' );
 }

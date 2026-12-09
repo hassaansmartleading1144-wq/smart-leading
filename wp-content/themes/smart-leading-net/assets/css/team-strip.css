@@ -1,0 +1,490 @@
+/**
+ * Smart Leading Net — reusable "Meet the team" section
+ * Markup: template-parts/team/strip.php · Logic: inc/team-page.php
+ * Light warm section, full-photo cards, orange panel wipes up on hover.
+ * Brand palette only.
+ */
+
+.sln-tstrip {
+	--ts-blue: var(--primary-color, #1f4e9e);
+	--ts-blue-2: #2f62e9;
+	--ts-orange: var(--secondary-color, #f36b32);
+	--ts-orange-deep: #d9541f;
+	--ts-orange-soft: #ffeee8;
+	--ts-ink: var(--heading-color, #222222);
+	--ts-text: #5f6470;
+	--ts-shade: #15171c;
+	--ts-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--ts-gap: 20px;
+	--ts-cols: 4;
+
+	position: relative;
+	padding: 104px 0 96px;
+	overflow: hidden;
+	/* Plain white, so it flows on from the section above; only the arc decorates it. */
+	background: #fff;
+	color: var(--ts-text);
+	isolation: isolate;
+}
+
+/* Thin glowing arc behind the heading. */
+.sln-tstrip__arc {
+	position: absolute;
+	top: 36px;
+	left: 50%;
+	z-index: -1;
+	width: min(980px, 120vw);
+	aspect-ratio: 1;
+	border: 1px solid rgba(243, 107, 50, 0.28);
+	border-radius: 50%;
+	box-shadow: inset 0 40px 80px -40px rgba(243, 107, 50, 0.16);
+	transform: translateX(-50%);
+	mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 46%);
+	pointer-events: none;
+}
+
+.sln-tstrip .sln-team-icon {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* ---------- Head ---------- */
+
+.sln-tstrip__head {
+	max-width: 760px;
+	margin: 0 auto 52px;
+	text-align: center;
+}
+
+.sln-tstrip .sln-tstrip__title {
+	margin: 0;
+	color: var(--ts-ink);
+	font-size: 46px;
+	font-weight: 700;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+}
+
+.sln-tstrip__accent {
+	display: block;
+	color: var(--ts-orange);
+	font-weight: 600;
+}
+
+.sln-tstrip .sln-tstrip__lede {
+	max-width: 60ch;
+	margin: 18px auto 0;
+	color: var(--ts-text);
+	font-size: 17px;
+	line-height: 1.6;
+}
+
+/* ---------- Rail ---------- */
+
+.sln-tstrip__rail {
+	position: relative;
+}
+
+.sln-tstrip__grid {
+	display: flex;
+	gap: var(--ts-gap);
+	margin: 0;
+	padding: 6px 0 10px;
+	overflow-x: auto;
+	list-style: none;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.sln-tstrip__grid::-webkit-scrollbar {
+	display: none;
+}
+
+.sln-tstrip__card {
+	flex: 0 0 calc((100% - (var(--ts-cols) - 1) * var(--ts-gap)) / var(--ts-cols));
+	scroll-snap-align: start;
+}
+
+/* Few people: centre them. */
+.sln-tstrip__grid:not(.is-scrollable) {
+	justify-content: center;
+}
+
+.sln-tstrip .sln-tstrip__link {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	border: 0;
+	border-radius: 18px;
+	background: radial-gradient(circle at 50% 34%, #f7f8fa 0%, #e9ecf0 55%, #d5d9e0 100%);
+	color: #fff;
+	text-decoration: none;
+	box-shadow: 0 24px 44px -30px rgba(21, 23, 28, 0.45);
+	transform: translateZ(0);
+	transition: box-shadow 0.4s var(--ts-ease), transform 0.4s var(--ts-ease);
+}
+
+.sln-tstrip .sln-tstrip__link:hover,
+.sln-tstrip .sln-tstrip__link:focus-visible {
+	color: #fff;
+	box-shadow: 0 34px 60px -30px rgba(243, 107, 50, 0.55);
+	transform: translateY(-6px);
+}
+
+.sln-tstrip__link:focus-visible {
+	outline: 3px solid var(--ts-orange);
+	outline-offset: 4px;
+}
+
+.sln-tstrip__media {
+	position: absolute;
+	inset: 0;
+}
+
+.sln-tstrip .sln-tstrip__media img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 16%;
+	transition: transform 0.8s var(--ts-ease);
+}
+
+.sln-tstrip__link:hover .sln-tstrip__media img {
+	transform: scale(1.06);
+}
+
+.sln-tstrip__initials {
+	display: grid;
+	place-items: center;
+	height: 100%;
+	padding-bottom: 60px;
+	color: #3a3f4b;
+	font-size: 64px;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+}
+
+/* Name over a soft fade at the bottom of the photo. */
+.sln-tstrip__caption {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 64px 20px 20px;
+	background: linear-gradient(180deg, transparent 0%, rgba(21, 23, 28, 0.62) 55%, rgba(21, 23, 28, 0.88) 100%);
+}
+
+.sln-tstrip__name {
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.sln-tstrip__role {
+	color: #ffd2c0;
+	font-size: 13.5px;
+	line-height: 1.35;
+}
+
+/* ---------- Hover panel ---------- */
+
+.sln-tstrip__panel {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	padding: 22px 20px 20px;
+	background:
+		radial-gradient(260px 220px at 100% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+		linear-gradient(165deg, var(--ts-orange) 0%, var(--ts-orange-deep) 100%);
+	clip-path: inset(100% 0 0 0);
+	transition: clip-path 0.6s var(--ts-ease);
+}
+
+.sln-tstrip__link:hover .sln-tstrip__panel,
+.sln-tstrip__link:focus-visible .sln-tstrip__panel {
+	clip-path: inset(0 0 0 0);
+}
+
+.sln-tstrip__panel > span {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity 0.4s var(--ts-ease), transform 0.4s var(--ts-ease);
+}
+
+.sln-tstrip__link:hover .sln-tstrip__panel > span,
+.sln-tstrip__link:focus-visible .sln-tstrip__panel > span {
+	opacity: 1;
+	transform: none;
+}
+
+.sln-tstrip__link:hover .sln-tstrip__panel > span:nth-child(2),
+.sln-tstrip__link:focus-visible .sln-tstrip__panel > span:nth-child(2) {
+	transition-delay: 0.1s;
+}
+
+.sln-tstrip__link:hover .sln-tstrip__panel > span:nth-child(3),
+.sln-tstrip__link:focus-visible .sln-tstrip__panel > span:nth-child(3) {
+	transition-delay: 0.18s;
+}
+
+.sln-tstrip__panel-top {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	margin-bottom: auto;
+}
+
+.sln-tstrip__panel-name {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.sln-tstrip__panel-role {
+	color: #fff3ee;
+	font-size: 14px;
+}
+
+.sln-tstrip__dept {
+	margin-top: 10px;
+	padding: 4px 11px;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ts-orange-deep);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.sln-tstrip__intro {
+	color: #fff;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.sln-tstrip__more {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid rgba(255, 255, 255, 0.35);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.sln-tstrip__more .sln-team-icon {
+	width: 16px;
+	height: 16px;
+	transition: transform 0.3s var(--ts-ease);
+}
+
+.sln-tstrip__link:hover .sln-tstrip__more .sln-team-icon {
+	transform: translateX(4px);
+}
+
+/* ---------- Arrows ---------- */
+
+.sln-tstrip__nav {
+	position: absolute;
+	top: 50%;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 14px;
+	border: 1px solid #f0e2dc;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--ts-ink);
+	cursor: pointer;
+	box-shadow: 0 10px 24px -12px rgba(21, 23, 28, 0.35);
+	transform: translateY(-50%);
+	transition: background 0.25s, border-color 0.25s, opacity 0.25s;
+}
+
+.sln-tstrip__nav[hidden] {
+	display: none;
+}
+
+.sln-tstrip__nav--prev {
+	left: -68px;
+}
+
+.sln-tstrip__nav--prev .sln-team-icon {
+	transform: rotate(180deg);
+}
+
+.sln-tstrip__nav--next {
+	right: -68px;
+}
+
+.sln-tstrip__nav:hover {
+	border-color: var(--ts-orange);
+	background: var(--ts-orange);
+	color: #fff;
+}
+
+.sln-tstrip__nav:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.sln-tstrip__nav:disabled:hover {
+	border-color: #f0e2dc;
+	background: #fff;
+	color: var(--ts-ink);
+}
+
+.sln-tstrip__nav:focus-visible {
+	outline: 3px solid var(--ts-orange);
+	outline-offset: 3px;
+}
+
+/* ---------- Foot ---------- */
+
+.sln-tstrip__foot {
+	margin-top: 40px;
+	text-align: center;
+}
+
+.sln-tstrip .sln-tstrip__all {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+	min-height: 50px;
+	padding: 12px 26px;
+	border: 1px solid var(--ts-ink);
+	border-radius: var(--button-radius, 6px);
+	color: var(--ts-ink);
+	font-size: 15.5px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ts-ease);
+}
+
+.sln-tstrip__all .sln-team-icon {
+	width: 18px;
+	height: 18px;
+	transition: transform 0.25s var(--ts-ease);
+}
+
+.sln-tstrip .sln-tstrip__all:hover {
+	border-color: var(--ts-orange);
+	background: var(--ts-orange);
+	color: #fff;
+	transform: translateY(-2px);
+}
+
+.sln-tstrip__all:hover .sln-team-icon {
+	transform: translateX(4px);
+}
+
+/* ---------- Entrance (team-strip.js adds .is-armed / .is-in) ---------- */
+
+.sln-tstrip.is-armed .sln-tstrip__card {
+	opacity: 0;
+	transform: translateY(32px);
+}
+
+.sln-tstrip.is-in .sln-tstrip__card {
+	animation: sln-tstrip-in 0.8s var(--ts-ease) both;
+	animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes sln-tstrip-in {
+	from {
+		opacity: 0;
+		transform: translateY(32px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1399px) {
+	.sln-tstrip__nav--prev {
+		left: -20px;
+	}
+
+	.sln-tstrip__nav--next {
+		right: -20px;
+	}
+}
+
+@media (max-width: 1199px) {
+	.sln-tstrip .sln-tstrip__title {
+		font-size: 38px;
+	}
+}
+
+@media (max-width: 991px) {
+	.sln-tstrip {
+		--ts-cols: 3;
+
+		padding: 80px 0 72px;
+	}
+}
+
+@media (max-width: 767px) {
+	.sln-tstrip {
+		--ts-gap: 14px;
+
+		padding: 60px 0 56px;
+	}
+
+	.sln-tstrip .sln-tstrip__title {
+		font-size: 30px;
+	}
+
+	.sln-tstrip .sln-tstrip__lede {
+		font-size: 16px;
+	}
+
+	.sln-tstrip__head {
+		margin-bottom: 32px;
+	}
+
+	.sln-tstrip__grid {
+		margin: 0 -24px;
+		padding: 6px 24px 10px;
+		scroll-padding-inline: 24px;
+	}
+
+	.sln-tstrip__grid:not(.is-scrollable) {
+		justify-content: flex-start;
+	}
+
+	.sln-tstrip__card {
+		flex-basis: 72%;
+	}
+
+	.sln-tstrip__nav {
+		display: none;
+	}
+
+	.sln-tstrip .sln-tstrip__all {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sln-tstrip *,
+	.sln-tstrip__card {
+		animation: none !important;
+		transition: none !important;
+	}
+}

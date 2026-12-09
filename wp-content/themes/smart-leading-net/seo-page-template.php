@@ -44,6 +44,7 @@ while ( have_posts() ) :
 		<?php get_template_part( 'template-parts/seo-services/related' ); ?>
 	<?php endif; ?>
 	<?php get_template_part( 'template-parts/seo-services/cta' ); ?>
+	<?php if ( function_exists( 'sln_team_strip' ) ) { sln_team_strip( array( 'dept' => 'seo' ) ); } ?>
 	<?php get_template_part( 'template-parts/seo-services/faq' ); ?>
 </main>
 

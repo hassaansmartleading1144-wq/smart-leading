@@ -520,6 +520,171 @@ function sln_seo_v2_definitions() {
 				)
 			),
 		),
+		// SEO Audit (work/seo/seo-audit/03-content.md v3, approved 4 Dec 2026).
+		// Only 9 sections, chosen for the page's job (owner): free audit request.
+		array(
+			'slug'       => 'seo-audit',
+			'title'      => 'SEO Audit Services',
+			'menu_order' => 2,
+			'meta'       => array_merge(
+				sln_ppc_subpage_hidden_sections(),
+				array(
+					'_sln_seo_title'       => 'Free SEO Audit Services Focused on Leads | Smart Leading',
+					'_sln_focus_keyword'   => 'seo audit services',
+					'_sln_seo_description' => 'Free SEO audit services that check your site the way your customers see it. Technical, Business Profile and backlink audits, as a PDF in one day.',
+					'_sln_service_type'    => 'SEO Audit',
+
+					SLN_PPC_HERO_META => array(
+						'small_heading'             => '',
+						'main_heading'              => 'SEO Audit Services That Look for',
+						'highlighted_text'          => 'Leads, Not Just Rankings.',
+						'description'               => 'Your reports say traffic is up. Your phone says otherwise. Our free SEO audit looks at your website the way your customers see it, finds why visits aren\'t turning into calls, and shows you what to fix first.',
+						'cta_note'                  => 'Free. No obligation. Your PDF within one business day.',
+						'primary_button_text'       => 'Get My Free SEO Audit',
+						'primary_button_url'        => $audit,
+						'secondary_button_text'     => 'See what we check',
+						'secondary_button_url'      => '#approach',
+						'search_label'              => 'What your customer sees first',
+						'search_result_ad_label'    => 'Your result',
+						'search_result_url'         => 'yourbusiness.com',
+						'search_result_title'       => 'The Service They Searched For · Your Business',
+						'search_result_description' => 'A clear promise, real reviews and a button to call or book.',
+						'dashboard_title'           => 'Your Free SEO Audit',
+						'chart_label'               => '',
+						'live_label'                => 'FREE',
+						'active'                    => true,
+					),
+					SLN_PPC_HERO_SEARCH_QUERIES_META => sln_ppc_subpage_rows(
+						array(
+							array( 'query' => 'why is my website not getting calls' ),
+							array( 'query' => 'kitchen remodel near me' ),
+							array( 'query' => 'dentist near me' ),
+							array( 'query' => 'solar installer quotes' ),
+						)
+					),
+					// No keyword marquee on this page.
+					SLN_PPC_KEYWORD_MARQUEE_META => array( array( 'keyword' => '', 'active' => false ) ),
+
+					SLN_PPC_REALITY_SECTION_META => array(
+						'small_heading'    => 'The Problem',
+						'main_heading'     => 'Great Reports.',
+						'highlighted_text' => 'So Where Are the Leads?',
+						'description'      => 'Rankings, impressions, traffic charts. Most SEO reports look busy. But if enquiries haven\'t moved, something between the search and the call is broken. These are the four breaks we find most.',
+						'bottom_note'      => 'Sound familiar? <b>Your free audit shows exactly where it breaks on your site.</b>',
+						'active'           => true,
+					),
+					SLN_PPC_REALITY_CHALLENGES_META => sln_ppc_subpage_rows(
+						array(
+							array( 'icon_text' => 'trending-up', 'stage' => 'Search', 'stage_icon' => 'search', 'title' => 'Traffic Up, Calls Flat', 'description' => 'You rank for searches people use to research, not to buy. Visits grow. Enquiries don\'t.' ),
+							array( 'icon_text' => 'eye-off', 'stage' => 'First Look', 'stage_icon' => 'eye', 'title' => 'Gone in One Second', 'description' => 'Your top section doesn\'t say what you do or give a clear next step, so visitors hit back.' ),
+							array( 'icon_text' => 'shield-check', 'stage' => 'Trust', 'stage_icon' => 'shield-check', 'title' => 'Not Enough to Trust', 'description' => 'A few thin pages and no proof of who you are. Customers pick the business that looks real.' ),
+							array( 'icon_text' => 'phone-off', 'stage' => 'Action', 'stage_icon' => 'phone', 'title' => 'Clicks That Go Nowhere', 'description' => 'Hidden buttons, long forms, ad pages that don\'t match the ad. You pay for visits that never become leads.' ),
+						)
+					),
+
+					SLN_PPC_APPROACH_SECTION_META => array(
+						'small_heading'    => 'What We Audit',
+						'main_heading'     => 'What Our',
+						'highlighted_text' => 'SEO Audit Covers.',
+						'description'      => '<b>What is an SEO audit?</b> It\'s a full check of how your business shows up in search and what happens when people land on your site. Ours covers six areas, and we can check every page.',
+						'active'           => true,
+					),
+					SLN_PPC_APPROACH_ITEMS_META => sln_ppc_subpage_rows(
+						array(
+							array( 'problem' => 'Your customers', 'solution' => 'We start with <b>who buys from you</b>, what they search for and what makes them choose one business over another.' ),
+							array( 'problem' => 'Your SEO so far', 'solution' => 'We review the SEO work already done and <b>whether it\'s bringing the right visitors</b>.' ),
+							array( 'problem' => 'Pages and layout', 'solution' => 'We open <b>each page the way a customer would</b>.' ),
+							array( 'problem' => 'Buttons and forms', 'solution' => 'We check every <b>call to action (CTA)</b> and every page meant to convert (<b>CRO pages</b>).' ),
+							array( 'problem' => 'Ad landing pages', 'solution' => 'We check the pages your <b>ads and campaigns</b> send people to.' ),
+							array( 'problem' => 'Trust (E-E-A-T)', 'solution' => 'We check whether your site <b>proves you\'re real and worth calling</b>.' ),
+						)
+					),
+
+					// "What is an SEO audit?" is answered in the guide intro and FAQ.
+					SLN_PPC_TRUTH_SECTION_META => array( 'active' => false ),
+
+					SLN_PPC_WHY_SECTION_META => array(
+						'small_heading'    => 'The Difference',
+						'main_heading'     => 'Most Audits Check Your Site.',
+						'highlighted_text' => 'We Check Your Customer.',
+						'description'      => 'Speed scores and keyword checks are part of every audit, ours included. But a fast page that doesn\'t convince anyone still doesn\'t bring leads. So we read your site the way your next customer will.',
+						'left_heading'     => 'Most Audits Ask',
+						'right_heading'    => 'We Also Ask',
+						'active'           => true,
+					),
+					SLN_PPC_WHY_COMPARISON_META => sln_ppc_subpage_rows(
+						array(
+							array( 'typical' => 'Is the keyword in your headings?', 'sls' => 'Does your Google title and description <b>match what the customer actually wants</b>?' ),
+							array( 'typical' => 'What\'s your page speed score?', 'sls' => 'In one second, does your top section <b>say what you do, with a button right there</b>?' ),
+							array( 'typical' => 'How many pages are indexed?', 'sls' => 'Is there <b>a clear page for every service and area</b> you sell?' ),
+							array( 'typical' => 'How many words is the page?', 'sls' => 'Does your site show <b>real experience, credentials, reviews and contact details</b>? (Google calls this E-E-A-T.)' ),
+							array( 'typical' => 'Are rankings going up?', 'sls' => 'Do your <b>buttons, forms, sales pages and ad landing pages</b> turn visits into leads?' ),
+						)
+					),
+					SLN_PPC_WHY_BADGES_META => array( array( 'active' => false ) ),
+
+					SLN_PPC_SERVICES_SECTION_META => array(
+						'small_heading'    => 'Your Report',
+						'main_heading'     => 'Your Free SEO Audit,',
+						'highlighted_text' => 'In Your Inbox Tomorrow.',
+						'description'      => 'Send us your website today. Within one business day you get one PDF with three complete audits, not a summary.',
+						'bottom_note'      => 'Plus our customer-first review of your pages, buttons, ad landing pages and trust signals. <b>Free, with no obligation.</b>',
+						'active'           => true,
+					),
+					SLN_PPC_SERVICES_ITEMS_META => sln_ppc_subpage_rows(
+						array(
+							array( 'icon_key' => 'data', 'icon_text' => '▤', 'icon_style' => 'blue', 'tag' => '', 'title' => 'Technical Audit', 'description' => 'Every page, from your home page down: page speed, how it loads on a phone, what Google can and can\'t index, and broken links.' ),
+							array( 'icon_key' => 'profile', 'icon_text' => '▣', 'icon_style' => 'blue', 'tag' => '', 'title' => 'Google Business Profile Audit', 'description' => 'Your Google listing, checked in full: categories, services, photos, reviews and how you show up on Google Maps.' ),
+							array( 'icon_key' => 'link', 'icon_text' => '∞', 'icon_style' => 'blue', 'tag' => '', 'title' => 'Backlink Audit', 'description' => 'Who links to your site, which links help, which could hurt, and where to earn better ones.' ),
+						)
+					),
+
+					SLN_PPC_PROCESS_SECTION_META => array(
+						'small_heading'    => 'After the Audit',
+						'main_heading'     => 'From Audit to',
+						'highlighted_text' => 'More Leads in 3 Months.',
+						'description'      => 'Your audit tells you what to fix. Fix it yourself, or let us do it in a 3-month package: SEO only, or all your digital marketing handled by one team.',
+						'bottom_note'      => '',
+						'goal_title'       => 'Destination: more leads from real people',
+						'goal_text'        => 'Our clients see 10–15% more leads within 3 months.',
+						'active'           => true,
+					),
+					SLN_PPC_PROCESS_STEPS_META => sln_ppc_subpage_rows(
+						array(
+							array( 'number' => '01', 'title' => 'Free SEO Audit', 'bullets' => array( 'Your customers and pages', 'Buttons and ad landing pages', 'Business Profile and backlinks' ), 'outcome' => 'Your PDF in one business day' ),
+							array( 'number' => '02', 'title' => 'Your Plan', 'bullets' => array( 'What to fix first', 'Why it matters', 'What it should bring' ), 'outcome' => 'A clear priority list' ),
+							array( 'number' => '03', 'title' => '3-Month Package', 'bullets' => array( 'SEO only', 'Or full digital marketing', 'Website development and PPC included' ), 'outcome' => 'The work done for you' ),
+							array( 'number' => '04', 'title' => 'Every Lead Tracked', 'bullets' => array( 'Calls and forms counted', 'Lead source in Lead Analytics', 'Monthly review' ), 'outcome' => 'Real leads, not just traffic' ),
+						)
+					),
+
+					SLN_PPC_MID_CTA_META             => array( 'active' => false ),
+					SLN_PPC_INDUSTRIES_SECTION_META  => array( 'active' => false ),
+
+					SLN_PPC_FAQ_SECTION_META => array(
+						'small_heading'    => 'Common Questions',
+						'main_heading'     => 'SEO Audit Questions,',
+						'highlighted_text' => 'Answered.',
+						'description'      => 'Straight answers before you send us your website.',
+						'active'           => true,
+					),
+					SLN_PPC_FAQ_ITEMS_META => sln_ppc_subpage_rows(
+						array(
+							array( 'question' => 'What is an SEO audit?', 'answer' => 'A full check of how your business shows up in search and what happens when people land on your site. Ours looks at your customers, your SEO so far, your pages, buttons, ad landing pages and trust signals, plus a technical, Google Business Profile and backlink audit.' ),
+							array( 'question' => 'Is your SEO audit really free?', 'answer' => 'Yes. The audit and the PDF are free, with no obligation to work with us.' ),
+							array( 'question' => 'How long does the audit take?', 'answer' => 'You get your PDF within one business day of sending us your website.' ),
+							array( 'question' => 'What\'s in the PDF?', 'answer' => 'A complete technical audit of every page, a complete Google Business Profile audit, a complete backlink audit, and our customer-first review of your pages, buttons and ad landing pages.' ),
+							array( 'question' => 'How is your audit different from other SEO audit services?', 'answer' => 'Most audits check page speed and keywords in headings. We check those too, then ask what your customer would ask: would I click, would I stay, would I trust this business, and would I get in touch?' ),
+							array( 'question' => 'Why is an SEO audit important?', 'answer' => 'Traffic can grow while leads stay flat. An audit shows where visitors drop off and what to change, so you fix the cause instead of guessing.' ),
+							array( 'question' => 'How often should you do an SEO audit?', 'answer' => 'At least once a year, and always after a redesign, a change of agency, or a drop in traffic or enquiries.' ),
+							array( 'question' => 'What happens after the audit?', 'answer' => 'Fix the issues yourself, or let us do it in a 3-month package: SEO only, or full digital marketing with website development and PPC. Our clients see 10–15% more leads within 3 months.' ),
+						)
+					),
+
+					SLN_PPC_FINAL_CTA_META => array( 'active' => false ),
+				)
+			),
+		),
 	);
 }
 

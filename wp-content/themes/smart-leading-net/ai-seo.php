@@ -21,6 +21,7 @@ while ( have_posts() ) :
 
 <main id="primary" class="site-main ai-seo-page" <?php post_class(); ?>>
 	<?php the_content(); sln_render_lead_analytics_section(); ?>
+	<?php if ( function_exists( 'sln_team_strip' ) ) { sln_team_strip( array( 'dept' => 'seo' ) ); } ?>
 </main>
 
 	<?php

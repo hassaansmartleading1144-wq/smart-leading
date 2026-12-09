@@ -730,6 +730,18 @@ while ( have_posts() ) :
 	</div>
 	<?php endif; ?>
 
+	<?php
+	if ( function_exists( 'sln_team_strip' ) ) {
+		$sln_cs_dept = sln_team_dept_for_case_study( $d );
+		sln_team_strip(
+			array(
+				'dept'  => $sln_cs_dept,
+				'title' => $sln_cs_dept ? '' : __( 'Meet the team|behind results like these', 'smart-leading-net' ),
+			)
+		);
+	}
+	?>
+
 	<?php if ( $related ) : ?>
 	<section class="sls-csd__related">
 		<div class="sls-csd__wrap">

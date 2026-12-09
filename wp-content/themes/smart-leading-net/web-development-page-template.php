@@ -33,6 +33,9 @@ while ( have_posts() ) :
 	sln_render_lead_analytics_section();
 	get_template_part( 'template-parts/web-development/pricing' );
 	get_template_part( 'template-parts/web-development/care-plans' );
+	if ( function_exists( 'sln_team_strip' ) ) {
+		sln_team_strip( array( 'dept' => 'web' ) );
+	}
 	get_template_part( 'template-parts/web-development/faq' );
 	get_template_part( 'template-parts/web-development/final-form' );
 	?>

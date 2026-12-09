@@ -17,7 +17,11 @@ get_template_part( 'template-parts/home/why' );
 get_template_part( 'template-parts/home/services' );
 get_template_part( 'template-parts/home/offer' );
 get_template_part( 'template-parts/home/lead-system' );
-get_template_part( 'template-parts/home/clients' );
+get_template_part( 'template-parts/home/trust' );
+get_template_part( 'template-parts/home/cases' );
+if ( function_exists( 'sln_team_strip' ) ) {
+	sln_team_strip();
+}
 get_template_part( 'template-parts/home/final-cta' );
 
 get_footer();

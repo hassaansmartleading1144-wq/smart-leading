@@ -90,5 +90,9 @@ $sln_slider = function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() &
 				</div>
 			<?php endif; ?>
 		<?php endif; ?>
+
+		<?php if ( sln_ppc_plain_text( $section['bottom_note'] ?? '' ) ) : ?>
+			<div class="sln-ppc-reality-note sln-ppc-services-note sln-ppc-reveal"><?php echo sln_ppc_format_content( $section['bottom_note'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<?php endif; ?>
 	</div>
 </section>

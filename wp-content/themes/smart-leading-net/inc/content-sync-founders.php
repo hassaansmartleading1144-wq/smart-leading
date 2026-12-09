@@ -1,11 +1,13 @@
 <?php
 /**
- * Founders page update for the live site (4 Dec 2026).
+ * Founders page update for the live site (4 Dec 2026, order changed 9 Dec 2026).
  *
  * Runs once, the first time an administrator opens WP-admin after the deploy:
  * - registers Aqib Khan's portrait (uploads/2026/10/aqib-khan-ceo-smart-leading-solutions.webp)
  *   and sets it on his profile if no photo is set yet;
- * - shows Farooq Saleh's profile before Aqib Khan's.
+ * - shows Aqib Khan's profile first, then Muhammad Farooq (owner, 9 Dec 2026).
+ *   The flag was renamed on 9 Dec so sites that already ran the 4 Dec version
+ *   (which put Farooq first) run it once more.
  *
  * Everything else on the page (bios, socials, courses) is left as it is on live.
  * Needs inc/content-sync.php (for sln_content_sync_attachment()).
@@ -17,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SLN_FOUNDERS_SYNC_FLAG', 'sln_content_sync_2026_12_04_founders' );
+define( 'SLN_FOUNDERS_SYNC_FLAG', 'sln_content_sync_2026_12_09_founders_order' );
 
 /**
  * Apply the founders update.
@@ -49,7 +51,7 @@ function sln_founders_sync_run() {
 			$founder['photo_id'] = $photo;
 			$log[]               = 'Aqib Khan photo set.';
 		}
-		if ( 'Farooq Saleh' === $founder['name'] ) {
+		if ( 'Aqib Khan' === $founder['name'] ) {
 			$first[] = $founder;
 		} else {
 			$rest[] = $founder;
