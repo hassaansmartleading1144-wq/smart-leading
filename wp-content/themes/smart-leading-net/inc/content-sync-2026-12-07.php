@@ -150,17 +150,22 @@ function sln_content_sync_1207_run() {
 		}
 	}
 
-	// 4. Founders: Muhammad Farooq's details, shown first.
+	// 4. Founders: Muhammad Farooq's details. Aqib Khan stays first (owner, 9 Dec 2026).
 	$founders = get_page_by_path( 'founders-behind', OBJECT, 'page' );
 	if ( $founders instanceof WP_Post && defined( 'SLN_FOUNDERS_META_KEY' ) && ! empty( $data['founders'] ) ) {
 		$live  = get_post_meta( $founders->ID, SLN_FOUNDERS_META_KEY, true );
 		$patch = $data['founders'];
 		if ( is_array( $live ) && ! empty( $live['founders'] ) ) {
-			$first = array();
-			$rest  = array();
+			$first   = array();
+			$rest    = array();
+			$updated = false;
 			foreach ( $live['founders'] as $founder ) {
 				if ( in_array( $founder['name'], (array) $patch['farooq']['match'], true ) ) {
-					$first[] = array_merge( $founder, $patch['farooq']['set'] );
+					$founder = array_merge( $founder, $patch['farooq']['set'] );
+					$updated = true;
+				}
+				if ( 'Aqib Khan' === $founder['name'] ) {
+					$first[] = $founder;
 				} else {
 					$rest[] = $founder;
 				}
@@ -170,7 +175,7 @@ function sln_content_sync_1207_run() {
 				$live['hero']['intro'] = $patch['hero_intro'];
 			}
 			update_post_meta( $founders->ID, SLN_FOUNDERS_META_KEY, wp_slash( $live ) );
-			$log[] = $first ? 'Founders page: Muhammad Farooq updated and shown first.' : 'Founders page: Farooq profile not found; only the intro changed.';
+			$log[] = $updated ? 'Founders page: Muhammad Farooq updated; Aqib Khan shown first.' : 'Founders page: Farooq profile not found; only the intro changed.';
 		}
 	}
 

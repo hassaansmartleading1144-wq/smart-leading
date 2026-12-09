@@ -84,6 +84,9 @@ if ( $sln_is_sub && function_exists( 'sln_ppc_hero_stats' ) ) {
 					sln_ppc_part_render_button( $hero['secondary_button_text'] ?? '', $hero['secondary_button_url'] ?? '#process', 'white', false );
 					?>
 				</div>
+				<?php if ( ! empty( $hero['cta_note'] ) ) : ?>
+					<p class="sln-ppc-hero-note"><?php echo sln_ppc_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $hero['cta_note'] ); ?></p>
+				<?php endif; ?>
 
 				<?php ob_start(); ?>
 				<?php if ( $first_query || ! empty( $hero['search_label'] ) ) : ?>
@@ -190,7 +193,7 @@ if ( $sln_is_sub && function_exists( 'sln_ppc_hero_stats' ) ) {
 				</div>
 				<?php if ( $sln_is_sub && function_exists( 'sln_ppc_hero_logos' ) ) : ?>
 					<div class="sln-ppc-logos">
-						<span class="sln-ppc-logos-label"><?php echo esc_html( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ? __( 'Platforms we track', 'smart-leading-net' ) : __( 'Platforms we run', 'smart-leading-net' ) ); ?></span>
+						<span class="sln-ppc-logos-label"><?php echo esc_html( function_exists( 'sln_seo_v2_slug' ) && '' !== sln_seo_v2_slug() ? ( 'seo-audit' === sln_seo_v2_slug() ? __( 'What we check', 'smart-leading-net' ) : __( 'Platforms we track', 'smart-leading-net' ) ) : __( 'Platforms we run', 'smart-leading-net' ) ); ?></span>
 						<div class="sln-ppc-logos-row">
 							<?php foreach ( sln_ppc_hero_logos() as $sln_li => $sln_logo ) : ?>
 								<span class="sln-ppc-logo" style="--i:<?php echo (int) $sln_li; ?>" title="<?php echo esc_attr( $sln_logo['name'] ); ?>">

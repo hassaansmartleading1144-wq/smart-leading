@@ -21,6 +21,7 @@ while ( have_posts() ) :
 
 <main id="primary" <?php post_class( 'site-main sls-locel-seo' ); ?>>
 	<?php the_content(); sln_render_lead_analytics_section(); ?>
+	<?php if ( function_exists( 'sln_team_strip' ) ) { sln_team_strip( array( 'dept' => 'seo' ) ); } ?>
 </main>
 
 	<?php

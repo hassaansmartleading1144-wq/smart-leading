@@ -1,0 +1,711 @@
+{
+ "updated": "2026-12-09",
+ "departments": [
+  {
+   "key": "seo",
+   "name": "SEO & AI Search",
+   "icon": "search",
+   "lead": "ahmer-butt",
+   "summary": "Gets your business found on Google, Google Maps and AI answers through local, technical and off-page SEO.",
+   "needs": [
+    "You don't show up on Google Maps in your area",
+    "Your rankings or organic traffic have dropped",
+    "You want to be mentioned in ChatGPT and Google's AI Overviews"
+   ],
+   "does": [
+    "Local SEO and Google Business Profile",
+    "Technical SEO, audits and structured data",
+    "Link building, outreach, Reddit and Quora",
+    "AEO and GEO for AI search"
+   ],
+   "services": [
+    {
+     "label": "SEO services",
+     "path": "/seo-services/"
+    },
+    {
+     "label": "Local SEO",
+     "path": "/seo-services/local-seo/"
+    },
+    {
+     "label": "Technical SEO",
+     "path": "/seo-services/technical-seo/"
+    },
+    {
+     "label": "Link building",
+     "path": "/seo-services/link-building/"
+    },
+    {
+     "label": "SEO audit",
+     "path": "/seo-services/seo-audit/"
+    },
+    {
+     "label": "Ecommerce SEO",
+     "path": "/seo-services/ecommerce-seo/"
+    },
+    {
+     "label": "International SEO",
+     "path": "/seo-services/international-seo/"
+    },
+    {
+     "label": "AI SEO",
+     "path": "/ai-seo-services/"
+    }
+   ]
+  },
+  {
+   "key": "web",
+   "name": "Web Development",
+   "icon": "code",
+   "lead": "saad-salman",
+   "summary": "Builds fast WordPress, Shopify and CMS websites and connects them to your CRM, automations and AI tools.",
+   "needs": [
+    "Your website is slow, outdated or hard to update",
+    "You're launching a Shopify store or a new WordPress site",
+    "You want form leads to go straight into your CRM"
+   ],
+   "does": [
+    "WordPress, Shopify and Webflow builds",
+    "CRM and GoHighLevel integrations",
+    "Zapier, Make and AI automations"
+   ],
+   "services": [
+    {
+     "label": "Web development",
+     "path": "/web-development-services/"
+    }
+   ]
+  },
+  {
+   "key": "ppc",
+   "name": "Paid Ads (PPC)",
+   "icon": "target",
+   "lead": "madina-tul-hassan",
+   "summary": "Runs Google and Meta ad campaigns built for lead generation, with every lead tracked.",
+   "needs": [
+    "You're paying for clicks that don't turn into calls",
+    "You want leads from Google or Meta ads quickly",
+    "You can't tell which ads bring in customers"
+   ],
+   "does": [
+    "Google Ads campaigns",
+    "Meta ads for leads",
+    "Lead tracking in GoHighLevel"
+   ],
+   "services": [
+    {
+     "label": "PPC services",
+     "path": "/ppc/"
+    },
+    {
+     "label": "Google Ads",
+     "path": "/ppc/google-ads-management/"
+    },
+    {
+     "label": "Local Service Ads",
+     "path": "/ppc/local-service-ads/"
+    },
+    {
+     "label": "Facebook & Instagram ads",
+     "path": "/ppc/facebook-ads-management/"
+    },
+    {
+     "label": "Ecommerce PPC",
+     "path": "/ppc/ecommerce-ppc/"
+    },
+    {
+     "label": "Free PPC audit",
+     "path": "/ppc/free-ppc-audit/"
+    }
+   ]
+  },
+  {
+   "key": "social",
+   "name": "Social Media",
+   "icon": "megaphone",
+   "lead": "awab-ahmed-khan",
+   "summary": "Grows your brand on social with a content plan, organic growth and performance campaigns.",
+   "needs": [
+    "Your social pages are quiet or posting is irregular",
+    "You want more reach and enquiries from Facebook and Instagram",
+    "You need a content plan your business can keep up with"
+   ],
+   "does": [
+    "Social media strategy",
+    "Content planning",
+    "Meta Ads Manager campaigns"
+   ],
+   "services": [
+    {
+     "label": "Digital marketing",
+     "path": "/digital-marketing-services/"
+    },
+    {
+     "label": "Facebook & Instagram ads",
+     "path": "/ppc/facebook-ads-management/"
+    }
+   ]
+  },
+  {
+   "key": "design",
+   "name": "Design & Creative",
+   "icon": "pen",
+   "lead": "subhan-butt",
+   "summary": "Creates your brand identity, ad creative, videos and motion graphics.",
+   "needs": [
+    "Your brand looks different on every channel",
+    "You need ad images or videos for Google and Meta",
+    "You want a logo, brand kit or motion graphics"
+   ],
+   "does": [
+    "Branding and graphic design",
+    "Ad creative for Google and Meta",
+    "Video editing and motion graphics"
+   ],
+   "services": []
+  }
+ ],
+ "members": [
+  {
+   "slug": "ahmer-butt",
+   "name": "Ahmer Butt",
+   "title": "SEO Team Lead",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2022",
+   "experience": "6",
+   "linkedin": "https://www.linkedin.com/in/ahmer-butt1999/",
+   "skills": [
+    "SEO strategy",
+    "Team leadership",
+    "Client communication",
+    "Project management"
+   ],
+   "tools": [
+    "Google Analytics",
+    "Google Search Console",
+    "Google Tag Manager",
+    "Microsoft Clarity",
+    "Ahrefs",
+    "Semrush",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [
+    {
+     "name": "Google Skillshop certification",
+     "url": "https://skillshop.credential.net/cbbb9451-624e-4f88-a493-97140fb95f75"
+    },
+    {
+     "name": "Semrush Academy certificate",
+     "url": "https://static.semrush.com/academy/certificates/2c60d4e82e/muhammad-ahmer-butt_2.pdf"
+    },
+    {
+     "name": "Coursera certificate",
+     "url": "https://www.coursera.org/account/accomplishments/certificate/SJM3RKK4EX2G"
+    }
+   ],
+   "bio": "Ahmer Butt leads the SEO team at Smart Leading Solutions. Ahmer oversees the team's day-to-day work, builds data-driven SEO strategies and manages client communication, with a focus on organic visibility, search performance and steady business growth.",
+   "hobbies": "Snooker, swimming, food",
+   "photo": "ahmer-butt.webp"
+  },
+  {
+   "slug": "rehman-ahmad",
+   "name": "Rehman Ahmad",
+   "title": "SEO Manager",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2023",
+   "experience": "3",
+   "linkedin": "https://www.linkedin.com/in/rehman-ahmad-24a211181/",
+   "skills": [
+    "SEO",
+    "AEO",
+    "GEO",
+    "Site audits",
+    "Structured data"
+   ],
+   "tools": [
+    "Google Analytics",
+    "Google Search Console",
+    "Google Tag Manager",
+    "Microsoft Clarity",
+    "Ahrefs",
+    "Semrush",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Rehman Ahmad is an SEO Manager at Smart Leading Solutions. Rehman's work ranges from large Shopify stores to local service websites competing on Google Maps, combining technical SEO with content strategy. Specialties include on-page SEO, site audits, structured data and Google Business Profile optimization across WordPress and Shopify.",
+   "hobbies": "Cricket",
+   "photo": ""
+  },
+  {
+   "slug": "munib-arif",
+   "name": "M. Munib Arif",
+   "title": "SEO Manager",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2023",
+   "experience": "3",
+   "linkedin": "https://www.linkedin.com/in/munib-arif-81b8501a0/",
+   "skills": [
+    "Local SEO",
+    "AEO",
+    "GEO",
+    "AI Overviews"
+   ],
+   "tools": [
+    "Google Analytics",
+    "Google Search Console",
+    "Google Tag Manager",
+    "Microsoft Clarity",
+    "Ahrefs",
+    "Semrush",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [
+    {
+     "name": "WP Academy certificate",
+     "url": "https://wpacademy.pk/verify/ru4-xd-207e1b72ba6e4d67/"
+    }
+   ],
+   "bio": "M. Munib Arif is an SEO Manager at Smart Leading Solutions who helps businesses improve visibility on Google Maps and grow revenue from organic search. Munib combines technical SEO, content planning and data-driven optimization to attract high-intent customers and qualified leads, and specializes in Local SEO on WordPress and Shopify.",
+   "hobbies": "Travel, long drives, cricket, cooking",
+   "photo": ""
+  },
+  {
+   "slug": "fahad-fraz",
+   "name": "Fahad Fraz",
+   "title": "SEO Manager",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2024",
+   "experience": "3.5",
+   "linkedin": "https://www.linkedin.com/in/fahad-fraz/",
+   "skills": [
+    "Local SEO",
+    "AEO",
+    "GEO",
+    "Project management"
+   ],
+   "tools": [
+    "Google Analytics",
+    "Google Search Console",
+    "Google Tag Manager",
+    "Microsoft Clarity",
+    "Ahrefs",
+    "Semrush",
+    "ChatGPT",
+    "Claude",
+    "Screaming Frog",
+    "Muse AI"
+   ],
+   "certs": [],
+   "bio": "Fahad Fraz is an SEO Manager at Smart Leading Solutions. Fahad combines technical SEO, content strategy and data-driven optimization to grow clients' visibility on Google Maps and their revenue from organic search, and manages SEO projects across WordPress and Shopify, including work alongside clients' own teams.",
+   "hobbies": "Ludo, cricket, reading",
+   "photo": ""
+  },
+  {
+   "slug": "sajjad-hussain",
+   "name": "Sajjad Hussain",
+   "title": "SEO Manager",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2025",
+   "experience": "4",
+   "linkedin": "https://www.linkedin.com/in/sajjad-hussain-seo/",
+   "skills": [
+    "SEO",
+    "AEO",
+    "GEO",
+    "AI Overviews"
+   ],
+   "tools": [
+    "Google Analytics",
+    "Google Search Console",
+    "Google Tag Manager",
+    "Microsoft Clarity",
+    "Ahrefs",
+    "Semrush",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Sajjad Hussain is an SEO Manager at Smart Leading Solutions with 4 years in SEO. Sajjad works on search engine optimization, answer engine optimization (AEO) and generative engine optimization (GEO), helping clients appear in Google results and AI Overviews.",
+   "hobbies": "",
+   "photo": ""
+  },
+  {
+   "slug": "muteeb-asim",
+   "name": "Muteeb Asim",
+   "title": "SEO Specialist",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2024",
+   "experience": "4",
+   "linkedin": "https://www.linkedin.com/in/muteeb-asim",
+   "skills": [
+    "Reddit & Quora",
+    "Outreach",
+    "Guest posting",
+    "Wikipedia"
+   ],
+   "tools": [
+    "ChatGPT",
+    "Claude",
+    "Google Search Console",
+    "Semrush",
+    "Gemini",
+    "Screaming Frog"
+   ],
+   "certs": [],
+   "bio": "Muteeb Asim is an SEO Specialist at Smart Leading Solutions focused on Reddit, Quora, outreach, guest posting and Wikipedia. Muteeb builds quality backlinks and brand mentions that strengthen clients' online visibility.",
+   "hobbies": "",
+   "photo": "muteeb-asim.webp"
+  },
+  {
+   "slug": "majid-ali",
+   "name": "Majid Ali",
+   "title": "SEO Specialist",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2025",
+   "experience": "3",
+   "linkedin": "https://www.linkedin.com/in/majid-ali-sk-0a1663239",
+   "skills": [
+    "Off-page SEO",
+    "Link building",
+    "Local SEO",
+    "Google Business Profile"
+   ],
+   "tools": [
+    "Semrush",
+    "Ahrefs",
+    "Google Search Console",
+    "Google Analytics",
+    "BrightLocal",
+    "Screaming Frog",
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+   ],
+   "certs": [],
+   "bio": "Majid Ali is an SEO Specialist at Smart Leading Solutions, focused on off-page and local SEO. Majid handles link building, competitor backlink analysis, outreach, guest posting and community engagement on Reddit and Quora, and optimizes Google Business Profiles and local citations to improve local search visibility.",
+   "hobbies": "Travel",
+   "photo": ""
+  },
+  {
+   "slug": "muhammad-hanzla",
+   "name": "Muhammad Hanzla",
+   "title": "SEO Executive",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2025",
+   "experience": "2.5",
+   "linkedin": "https://www.linkedin.com/in/muhammad-hanzla-seo/",
+   "skills": [
+    "Off-page SEO",
+    "Backlink outreach",
+    "Reddit & Quora",
+    "Competitor analysis"
+   ],
+   "tools": [
+    "Semrush",
+    "Ahrefs",
+    "Screaming Frog",
+    "Google Search Console",
+    "BrightLocal",
+    "Birdeye",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Muhammad Hanzla is an SEO Executive at Smart Leading Solutions who builds off-page SEO strategies. Hanzla's work covers link building, outreach and content optimization to improve rankings, website authority and organic traffic.",
+   "hobbies": "Cricket",
+   "photo": "muhammad-hanzla.webp"
+  },
+  {
+   "slug": "muhammad-husnain",
+   "name": "Muhammad Husnain",
+   "title": "SEO Executive",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2025",
+   "experience": "3",
+   "linkedin": "https://www.linkedin.com/in/muhammad-husnain07/",
+   "skills": [
+    "Link building",
+    "Outreach",
+    "Online reputation management"
+   ],
+   "tools": [
+    "Semrush",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Muse AI"
+   ],
+   "certs": [],
+   "bio": "Muhammad Husnain is an SEO Executive at Smart Leading Solutions. Husnain works on link building, outreach and online reputation management to improve rankings and grow clients' online visibility.",
+   "hobbies": "Cricket, football, badminton, travel",
+   "photo": "muhammad-husnain.webp"
+  },
+  {
+   "slug": "hammad-hassan",
+   "name": "Hammad Hassan",
+   "title": "SEO Executive",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2024",
+   "experience": "2",
+   "linkedin": "https://www.linkedin.com/in/hammad-hassan-567925408",
+   "skills": [
+    "Outreach",
+    "Wikipedia editing",
+    "Reddit & Quora"
+   ],
+   "tools": [
+    "Semrush",
+    "Google Search Console",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Cursor",
+    "Muse AI"
+   ],
+   "certs": [],
+   "bio": "Hammad Hassan is an SEO Executive and outreach specialist at Smart Leading Solutions. Hammad works across Reddit, Quora and Wikipedia, using community engagement to build brand awareness, organic traffic and online authority.",
+   "hobbies": "Cars",
+   "photo": ""
+  },
+  {
+   "slug": "rehan-manzoor",
+   "name": "Rehan Manzoor",
+   "title": "SEO Executive",
+   "dept": "seo",
+   "location": "Lahore, Pakistan",
+   "joined": "2025",
+   "experience": "1.5",
+   "linkedin": "https://www.linkedin.com/in/rehan-manzoor-95b428208/",
+   "skills": [
+    "SEO",
+    "AEO",
+    "GEO",
+    "Outreach"
+   ],
+   "tools": [
+    "Semrush",
+    "Ahrefs",
+    "Screaming Frog",
+    "Google Search Console",
+    "BrightLocal",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Rehan Manzoor is an SEO Executive at Smart Leading Solutions, working on SEO, answer engine optimization (AEO), generative engine optimization (GEO) and outreach.",
+   "hobbies": "",
+   "photo": ""
+  },
+  {
+   "slug": "saad-salman",
+   "name": "Saad Salman",
+   "title": "Senior Web Developer",
+   "dept": "web",
+   "location": "Lahore, Pakistan",
+   "joined": "2023",
+   "experience": "6",
+   "linkedin": "https://www.linkedin.com/in/isaadsalman7/",
+   "skills": [
+    "Shopify",
+    "WordPress",
+    "CRM integration",
+    "AI integration"
+   ],
+   "tools": [
+    "VS Code",
+    "GitHub",
+    "Vercel",
+    "Netlify",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Saad Salman is a Senior Web Developer at Smart Leading Solutions with 6 years of experience. Saad builds Shopify and WordPress websites and connects them to CRM and AI tools, turning brands' ideas into websites that stand out.",
+   "hobbies": "Fitness, travel, cooking",
+   "photo": ""
+  },
+  {
+   "slug": "hassaan-khan",
+   "name": "Hassaan Khan",
+   "title": "Web Developer",
+   "dept": "web",
+   "location": "Lahore, Pakistan",
+   "joined": "2021",
+   "experience": "5",
+   "linkedin": "https://www.linkedin.com/in/hassaan-khan-5571b4229/",
+   "skills": [
+    "WordPress",
+    "Shopify",
+    "CRM",
+    "Integrations"
+   ],
+   "tools": [
+    "VS Code",
+    "GitHub",
+    "WooCommerce",
+    "GoHighLevel",
+    "Make",
+    "Zapier",
+    "Tilda",
+    "Wix"
+   ],
+   "certs": [],
+   "bio": "Hassaan Khan is a Web Developer at Smart Leading Solutions with 5 years of experience in WordPress, Shopify, CRM and web integrations. Hassaan enjoys solving technical problems, finding practical solutions and delivering high-quality work.",
+   "hobbies": "Cricket, football",
+   "photo": "hassaan-khan.webp"
+  },
+  {
+   "slug": "hm-hamza",
+   "name": "H.M. Hamza",
+   "title": "Web Developer",
+   "dept": "web",
+   "location": "Lahore, Pakistan",
+   "joined": "2025",
+   "experience": "4",
+   "linkedin": "https://www.linkedin.com/in/h-m-hamza/",
+   "skills": [
+    "Shopify",
+    "WordPress",
+    "CRM integration",
+    "AI integration"
+   ],
+   "tools": [
+    "VS Code",
+    "WooCommerce",
+    "Elementor",
+    "GoHighLevel",
+    "Zapier",
+    "Make",
+    "Figma",
+    "Cloudflare"
+   ],
+   "certs": [],
+   "bio": "H.M. Hamza is a Web Developer at Smart Leading Solutions who builds creative websites and smart automations. Hamza works across Shopify, WordPress, WooCommerce and GoHighLevel, with API and webhook integrations through Zapier and Make.",
+   "hobbies": "Cars, bike and car modifications, road trips, cricket",
+   "photo": "hm-hamza.webp"
+  },
+  {
+   "slug": "ramzan-akram",
+   "name": "Ramzan Akram",
+   "title": "CMS Developer",
+   "dept": "web",
+   "location": "Lahore, Pakistan",
+   "joined": "2026",
+   "experience": "6",
+   "linkedin": "https://www.linkedin.com/in/ramzanakram258/",
+   "skills": [
+    "WordPress",
+    "Shopify",
+    "Webflow",
+    "AI automation"
+   ],
+   "tools": [
+    "GitHub",
+    "GoHighLevel",
+    "HubSpot",
+    "Wix",
+    "Notion",
+    "Odoo",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Ramzan Akram is a CMS Developer at Smart Leading Solutions with 6 years of experience. Ramzan builds high-performing websites on WordPress, Shopify, Webflow, Wix and HubSpot, and sets up AI automations for businesses.",
+   "hobbies": "AI automations, basketball",
+   "photo": "ramzan-akram.webp"
+  },
+  {
+   "slug": "madina-tul-hassan",
+   "name": "Madina Tul Hassan",
+   "title": "Digital Marketing Manager",
+   "dept": "ppc",
+   "location": "Lahore, Pakistan",
+   "joined": "2022",
+   "experience": "4",
+   "linkedin": "https://www.linkedin.com/in/hassan-madina/",
+   "skills": [
+    "Paid marketing",
+    "Lead generation",
+    "Growth strategy"
+   ],
+   "tools": [
+    "Google Ads Editor",
+    "Meta Business Suite",
+    "GoHighLevel",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Madina Tul Hassan is a Digital Marketing Manager at Smart Leading Solutions. Madina runs data-driven paid campaigns for lead generation and keeps client communication clear, turning business goals into measurable growth.",
+   "hobbies": "Travel, reading, writing",
+   "photo": ""
+  },
+  {
+   "slug": "awab-ahmed-khan",
+   "name": "Awab Ahmed Khan",
+   "title": "Social Media Marketing Expert",
+   "dept": "social",
+   "location": "Lahore, Pakistan",
+   "joined": "2026",
+   "experience": "4",
+   "linkedin": "https://www.linkedin.com/in/awab-ahmed-khan-b9795536a",
+   "skills": [
+    "Social media marketing",
+    "Performance marketing",
+    "Organic growth",
+    "Content strategy"
+   ],
+   "tools": [
+    "Meta Business Suite",
+    "Meta Ads Manager",
+    "Higgsfield AI",
+    "ChatGPT",
+    "Claude"
+   ],
+   "certs": [],
+   "bio": "Awab Ahmed Khan is the Social Media Marketing Expert at Smart Leading Solutions. Awab grows brands' social presence and sales with data-driven social strategies, creative content and performance-focused ad campaigns.",
+   "hobbies": "Badminton, bodybuilding",
+   "photo": "awab-ahmed-khan.webp"
+  },
+  {
+   "slug": "subhan-butt",
+   "name": "Subhan Butt",
+   "title": "Design Head",
+   "dept": "design",
+   "location": "Lahore, Pakistan",
+   "joined": "2023",
+   "experience": "3",
+   "linkedin": "https://www.linkedin.com/in/subhan-butt-b313aa288/",
+   "skills": [
+    "Graphic design",
+    "Branding",
+    "Video editing",
+    "Motion graphics"
+   ],
+   "tools": [
+    "Adobe Illustrator",
+    "Adobe Photoshop",
+    "Adobe After Effects",
+    "Figma",
+    "CapCut",
+    "Higgsfield AI"
+   ],
+   "certs": [],
+   "bio": "Subhan Butt heads design at Smart Leading Solutions. Subhan helps brands build strong visual identities through graphic design, branding, video editing and motion graphics that capture attention.",
+   "hobbies": "Snooker, cricket, travel",
+   "photo": ""
+  }
+ ]
+}

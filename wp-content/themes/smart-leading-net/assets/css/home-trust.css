@@ -1,0 +1,165 @@
+/**
+ * Homepage trust strip — two rows of client logos moving in opposite directions.
+ * Markup: template-parts/home/trust.php
+ */
+
+.home-trust {
+	--ht-gap: 20px;
+	--ht-tile-w: 200px;
+	--ht-tile-h: 92px;
+
+	padding: var(--section-spacing, 100px) 0;
+	overflow: hidden;
+	background: var(--light-blue-2, #f4f7ff);
+}
+
+.home-trust__head {
+	max-width: 760px;
+	margin: 0 auto 48px;
+	text-align: center;
+}
+
+.home-trust__head .home-eyebrow {
+	justify-content: center;
+}
+
+.home-trust .home-trust__title {
+	margin: 0;
+}
+
+.home-trust__lede {
+	max-width: 56ch;
+	margin: 16px auto 0;
+	color: #5f6470;
+	font-size: 17px;
+	line-height: 1.6;
+}
+
+/* ---------- Rows ---------- */
+
+.home-trust__rows {
+	display: grid;
+	gap: var(--ht-gap);
+	mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+.home-trust__row {
+	overflow: hidden;
+}
+
+.home-trust__track {
+	display: flex;
+	width: max-content;
+	animation: home-trust-scroll 48s linear infinite;
+}
+
+.home-trust__row--right .home-trust__track {
+	animation-duration: 54s;
+	animation-direction: reverse;
+}
+
+.home-trust__row:hover .home-trust__track {
+	animation-play-state: paused;
+}
+
+@keyframes home-trust-scroll {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.home-trust__set {
+	display: flex;
+	gap: var(--ht-gap);
+	margin: 0;
+	padding: 0 var(--ht-gap) 0 0;
+	list-style: none;
+}
+
+.home-trust__logo {
+	display: grid;
+	flex: 0 0 var(--ht-tile-w);
+	place-items: center;
+	height: var(--ht-tile-h);
+	padding: 16px 24px;
+	border: 1px solid #e2eeff;
+	border-radius: 16px;
+	background: #fff;
+	transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-trust__logo:hover {
+	border-color: rgba(243, 107, 50, 0.4);
+	box-shadow: 0 16px 30px -20px rgba(15, 29, 99, 0.35);
+	transform: translateY(-3px);
+}
+
+.home-trust .home-trust__logo img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 56px;
+	object-fit: contain;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991px) {
+	.home-trust {
+		padding: var(--section-spacing-tablet, 80px) 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.home-trust {
+		--ht-gap: 12px;
+		--ht-tile-w: 150px;
+		--ht-tile-h: 72px;
+
+		padding: var(--section-spacing-mobile, 60px) 0;
+	}
+
+	.home-trust__head {
+		margin-bottom: 32px;
+	}
+
+	.home-trust__lede {
+		font-size: 16px;
+	}
+
+	.home-trust__logo {
+		padding: 12px 16px;
+	}
+
+	.home-trust .home-trust__logo img {
+		max-height: 44px;
+	}
+}
+
+/* No motion: one static, wrapped grid of logos. */
+@media (prefers-reduced-motion: reduce) {
+	.home-trust__rows {
+		mask-image: none;
+	}
+
+	.home-trust__row {
+		overflow: visible;
+	}
+
+	.home-trust__track {
+		width: auto;
+		justify-content: center;
+		animation: none;
+	}
+
+	.home-trust__set {
+		flex-wrap: wrap;
+		justify-content: center;
+		padding: 0 24px;
+	}
+
+	.home-trust__set[aria-hidden="true"] {
+		display: none;
+	}
+}

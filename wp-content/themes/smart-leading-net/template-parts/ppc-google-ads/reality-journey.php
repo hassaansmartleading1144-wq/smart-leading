@@ -27,7 +27,7 @@ if ( ! sln_ppc_row_is_active( $section ) || empty( $challenges ) ) {
 $total = count( $challenges );
 ?>
 
-<section id="reality" class="sln-ppc-section sln-jrny" aria-labelledby="sln-ppc-reality-heading">
+<section id="reality" class="sln-ppc-section sln-jrny sln-jrny--<?php echo (int) $total; ?>" aria-labelledby="sln-ppc-reality-heading">
 	<span class="sln-jrny-glow" aria-hidden="true"></span>
 	<div class="sls-container">
 		<?php sln_ppc_part_render_heading( $section, 'sln-ppc-reality-heading', true, 'azure' ); ?>

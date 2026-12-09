@@ -523,13 +523,64 @@ function sln_ppc_audit_form_handler() {
 	$audit_type   = isset( $_POST['audit_type'] ) ? sanitize_key( wp_unslash( $_POST['audit_type'] ) ) : '';
 	$is_local_seo = 'local-seo' === $audit_type;
 	$is_seo       = 'seo' === $audit_type;
+	$is_seo_audit = 'seo-audit' === $audit_type;
 
-	if ( ! $platforms && ! $is_local_seo && ! $is_seo ) {
+	if ( ! $platforms && ! $is_local_seo && ! $is_seo && ! $is_seo_audit ) {
 		wp_send_json( array( 'success' => false, 'message' => __( 'Please choose at least one platform to audit.', 'smart-leading-net' ) ), 400 );
 	}
 
 	if ( ! function_exists( 'sln_ghl_upsert_contact' ) ) {
 		wp_send_json( array( 'success' => false, 'message' => __( 'Something went wrong. Please try again or contact us directly.', 'smart-leading-net' ) ), 500 );
+	}
+
+	// SEO Audit page: free SEO audit, PDF within one business day (owner, 3–4 Dec 2026).
+	if ( $is_seo_audit ) {
+		if ( '' === trim( $website ) ) {
+			wp_send_json( array( 'success' => false, 'message' => __( 'Please enter your website so we can audit it.', 'smart-leading-net' ) ), 400 );
+		}
+
+		$business = isset( $_POST['business'] ) ? sanitize_text_field( wp_unslash( $_POST['business'] ) ) : '';
+		$concern  = isset( $_POST['concern'] ) ? sanitize_text_field( wp_unslash( $_POST['concern'] ) ) : '';
+		$concern  = function_exists( 'sln_seo_v2_audit_concerns' ) && in_array( $concern, sln_seo_v2_audit_concerns(), true ) ? $concern : '';
+		$tags     = array( 'Website Lead', 'SEO Audit', 'Free SEO Audit' );
+
+		if ( '' !== $concern ) {
+			$tags[] = 'Concern: ' . $concern;
+		}
+
+		$result = sln_ghl_upsert_contact(
+			array(
+				'name'    => $name,
+				'email'   => $email,
+				'phone'   => $phone,
+				'website' => function_exists( 'sln_ghl_normalize_website' ) ? sln_ghl_normalize_website( $website ) : $website,
+				'source'  => 'Smart Leading SEO Audit Page',
+				'tags'    => $tags,
+				'note'    => sprintf(
+					"Free SEO audit request (PDF within one business day).\nBusiness: %s\nConcern: %s\nPhone: %s\nMessage: %s",
+					'' !== $business ? $business : 'not given',
+					'' !== $concern ? $concern : 'not given',
+					'' !== $phone ? $phone : 'not given',
+					'' !== $message ? $message : '-'
+				),
+			)
+		);
+
+		if ( is_wp_error( $result ) ) {
+			if ( function_exists( 'sln_ghl_log' ) ) {
+				sln_ghl_log( 'SEO audit submission failed', array( 'event' => 'seo_audit_failure', 'email' => $email, 'error_code' => $result->get_error_code() ) );
+			}
+			wp_send_json( array( 'success' => false, 'message' => __( 'Something went wrong. Please try again or contact us directly.', 'smart-leading-net' ) ), 500 );
+		}
+
+		wp_send_json(
+			array(
+				'success'   => true,
+				'title'     => __( 'Audit Requested!', 'smart-leading-net' ),
+				'message'   => __( 'Thanks! Your free SEO audit is on its way.', 'smart-leading-net' ),
+				'message_2' => __( 'Look for your PDF within one business day.', 'smart-leading-net' ),
+			)
+		);
 	}
 
 	// SEO hub: free SEO proposal request (work/seo/hub/03-content.md §16).

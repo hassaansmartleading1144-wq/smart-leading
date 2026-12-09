@@ -13,7 +13,7 @@ require_once __DIR__ . '/_helpers.php';
 
 $sln_args = isset( $args ) && is_array( $args ) ? $args : array();
 $sln_type = (string) ( $sln_args['type'] ?? 'ppc' );
-$sln_seo  = in_array( $sln_type, array( 'local-seo', 'seo' ), true );
+$sln_seo  = in_array( $sln_type, array( 'local-seo', 'seo', 'seo-audit' ), true );
 $section  = $sln_args['section'] ?? array(
 	'small_heading'    => __( 'Request Your Audit', 'smart-leading-net' ),
 	'main_heading'     => __( 'Get Your', 'smart-leading-net' ),
@@ -50,13 +50,22 @@ $submit   = $sln_args['submit'] ?? __( 'Request My Free Audit', 'smart-leading-n
 					</div>
 					<div class="sln-audform-row">
 						<label><span><?php esc_html_e( 'Phone', 'smart-leading-net' ); ?></span><input type="tel" name="phone" autocomplete="tel"></label>
-						<label><span><?php esc_html_e( 'Website', 'smart-leading-net' ); ?></span><input type="url" name="website" autocomplete="url" placeholder="yourbusiness.com"></label>
+						<label><span><?php esc_html_e( 'Website', 'smart-leading-net' ); ?><?php echo 'seo-audit' === $sln_type ? ' *' : ''; ?></span><input type="url" name="website" autocomplete="url" placeholder="yourbusiness.com"<?php echo 'seo-audit' === $sln_type ? ' required' : ''; ?>></label>
 					</div>
 
 					<?php if ( $sln_seo ) : ?>
 					<div class="sln-audform-row">
 						<label><span><?php esc_html_e( 'Business name', 'smart-leading-net' ); ?></span><input type="text" name="business" autocomplete="organization"></label>
-						<?php if ( 'seo' === $sln_type ) : ?>
+						<?php if ( 'seo-audit' === $sln_type ) : ?>
+							<label><span><?php esc_html_e( "What's worrying you?", 'smart-leading-net' ); ?></span>
+								<select name="concern">
+									<option value=""><?php esc_html_e( 'Choose one (optional)', 'smart-leading-net' ); ?></option>
+									<?php foreach ( (array) ( $sln_args['concerns'] ?? array() ) as $sln_concern ) : ?>
+										<option><?php echo esc_html( $sln_concern ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</label>
+						<?php elseif ( 'seo' === $sln_type ) : ?>
 							<label><span><?php esc_html_e( 'Which service?', 'smart-leading-net' ); ?></span>
 								<select name="service">
 									<option value=""><?php esc_html_e( 'Not sure yet', 'smart-leading-net' ); ?></option>

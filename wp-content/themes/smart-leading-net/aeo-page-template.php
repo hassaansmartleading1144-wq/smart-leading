@@ -30,6 +30,9 @@ while ( have_posts() ) :
 	get_template_part( 'template-parts/aeo/industries' );
 	get_template_part( 'template-parts/aeo/results' );
 	sln_render_lead_analytics_section();
+	if ( function_exists( 'sln_team_strip' ) ) {
+		sln_team_strip( array( 'dept' => 'seo' ) );
+	}
 	get_template_part( 'template-parts/aeo/faq' );
 	get_template_part( 'template-parts/aeo/final-cta' );
 	?>

@@ -7804,3 +7804,56 @@
 .sln-svp-wrap[data-index="0"] .sln-svp-thumb {
 	transform: none;
 }
+
+/* ==========================================================================
+   SEO Audit page (work/seo/seo-audit/03-content.md)
+   ========================================================================== */
+/* Hero: small reassurance line under the buttons. */
+.sln-ppc-hero-note {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 0;
+	font-size: 15px;
+	color: color-mix(in srgb, var(--white) 80%, transparent);
+}
+
+.sln-ppc-hero-note .sln-ppc-icon {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	color: #3ddc97;
+}
+
+/* Problem journey with 4 stages: 2 × 2 so titles stay on one line. */
+@media (min-width: 768px) {
+	.sln-jrny--4 .sln-jrny-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* "Your report" note under the 3 PDF cards. */
+.sln-ppc-services-note {
+	margin-top: 28px;
+}
+
+/* One-second test illustration. */
+.sln-ppc-gv-timer {
+	display: grid;
+	place-items: center;
+	align-content: center;
+	gap: 6px;
+	padding: 10px;
+	border: 2px dashed var(--secondary-color);
+	border-radius: 12px;
+	text-align: center;
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--heading-color);
+}
+
+.sln-ppc-gv-timer b {
+	font-size: 26px;
+	line-height: 1;
+	color: var(--secondary-color);
+}

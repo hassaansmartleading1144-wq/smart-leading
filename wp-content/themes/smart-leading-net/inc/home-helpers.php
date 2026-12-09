@@ -194,6 +194,16 @@ function sln_enqueue_home_assets() {
 		true
 	);
 
+	// Client logo strip (template-parts/home/trust.php).
+	$trust_css = SLN_THEME_DIR . '/assets/css/home-trust.css';
+	wp_enqueue_style( 'sln-home-trust', SLN_THEME_URI . '/assets/css/home-trust.css', array( 'sln-home' ), file_exists( $trust_css ) ? (string) filemtime( $trust_css ) : SLN_THEME_VERSION );
+
+	// Case studies (template-parts/home/cases.php).
+	$cases_css = SLN_THEME_DIR . '/assets/css/home-cases.css';
+	$cases_js  = SLN_THEME_DIR . '/assets/js/home-cases.js';
+	wp_enqueue_style( 'sln-home-cases', SLN_THEME_URI . '/assets/css/home-cases.css', array( 'sln-home' ), file_exists( $cases_css ) ? (string) filemtime( $cases_css ) : SLN_THEME_VERSION );
+	wp_enqueue_script( 'sln-home-cases', SLN_THEME_URI . '/assets/js/home-cases.js', array(), file_exists( $cases_js ) ? (string) filemtime( $cases_js ) : SLN_THEME_VERSION, true );
+
 	$unused = array(
 		'sln-accomplishments',
 		'sln-businesses-choose',
@@ -218,3 +228,76 @@ add_action( 'wp_enqueue_scripts', 'sln_enqueue_home_assets', 100 );
  * drawn in HTML/CSS), so don't preload that image.
  */
 remove_action( 'wp_head', 'sln_preload_lcp_image', 1 );
+
+
+/**
+ * Case studies for the homepage stack: newest first, one per client.
+ *
+ * @param int $limit Max case studies.
+ * @return array<int, array<string, mixed>>
+ */
+function sln_home_case_studies( $limit = 4 ) {
+	if ( ! function_exists( 'sln_get_case_study_data' ) || ! defined( 'SLN_CASE_STUDY_POST_TYPE' ) ) {
+		return array();
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'      => SLN_CASE_STUDY_POST_TYPE,
+			'post_status'    => 'publish',
+			'posts_per_page' => 12,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	$out  = array();
+	$seen = array();
+
+	foreach ( $posts as $post ) {
+		$d    = sln_get_case_study_data( $post->ID );
+		$logo = (int) get_post_thumbnail_id( $post );
+		$key  = $logo ? 'logo-' . $logo : 'post-' . $post->ID;
+
+		// Two case studies for the same client: keep the newest.
+		if ( isset( $seen[ $key ] ) || ! $d['hero_image'] ) {
+			continue;
+		}
+		$seen[ $key ] = true;
+
+		$metrics = array();
+		foreach ( (array) $d['results'] as $row ) {
+			if ( empty( $row['after'] ) || empty( $row['label'] ) ) {
+				continue;
+			}
+			$metrics[] = array(
+				'value'  => (string) $row['after'],
+				'before' => (string) ( $row['before'] ?? '' ),
+				// "Google-driven leads (about 5 before)" -> "Google-driven leads".
+				'label'  => trim( preg_replace( '/\s*\([^)]*\)\s*$/', '', (string) $row['label'] ) ),
+			);
+			if ( 3 === count( $metrics ) ) {
+				break;
+			}
+		}
+
+		$out[] = array(
+			'url'      => get_permalink( $post ),
+			'name'     => get_the_title( $post ),
+			'headline' => $d['headline'] ? $d['headline'] : get_the_title( $post ),
+			'industry' => (string) $d['industry'],
+			'location' => (string) $d['location'],
+			'services' => function_exists( 'sln_case_study_service_labels' ) ? sln_case_study_service_labels( $d ) : array(),
+			'logo'     => $logo ? (string) wp_get_attachment_image_url( $logo, 'medium' ) : '',
+			'shot'     => (string) wp_get_attachment_image_url( (int) $d['hero_image'], 'medium_large' ),
+			'domain'   => $d['website'] ? preg_replace( '#^www\.#', '', (string) wp_parse_url( $d['website'], PHP_URL_HOST ) ) : '',
+			'metrics'  => $metrics,
+		);
+
+		if ( count( $out ) >= $limit ) {
+			break;
+		}
+	}
+
+	return $out;
+}
