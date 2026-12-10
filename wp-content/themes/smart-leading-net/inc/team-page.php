@@ -84,6 +84,50 @@ function sln_team_sitemap_exclude( $args, $post_type ) {
 add_filter( 'wp_sitemaps_posts_query_args', 'sln_team_sitemap_exclude', 10, 2 );
 
 /**
+ * While the team is hidden, remove its pages (Our Team and every profile)
+ * from the live site: they go to Pages → Trash. Runs on admin_init, so the
+ * first admin visit after a deploy cleans up; after that there is nothing
+ * left to find. The local site (localhost) keeps its pages for later work.
+ *
+ * The seed flags are cleared too, so setting SLN_TEAM_PUBLIC back to true
+ * creates the pages again from scratch.
+ */
+function sln_team_remove_hidden_pages() {
+	if ( sln_team_is_public() || wp_doing_ajax() || ! current_user_can( 'delete_pages' ) ) {
+		return;
+	}
+
+	$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( 'localhost' === $host || '127.0.0.1' === $host || preg_match( '/\.(test|local|localhost)$/', $host ) ) {
+		return;
+	}
+
+	$hub = get_page_by_path( SLN_TEAM_SLUG, OBJECT, 'page' );
+	if ( ! $hub instanceof WP_Post || 'trash' === $hub->post_status ) {
+		return;
+	}
+
+	$children = get_posts(
+		array(
+			'post_type'      => 'page',
+			'post_parent'    => $hub->ID,
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+		)
+	);
+
+	foreach ( $children as $child_id ) {
+		wp_trash_post( $child_id );
+	}
+	wp_trash_post( $hub->ID );
+
+	delete_option( 'sln_team_page_seeded_1' );
+	delete_option( 'sln_team_member_pages' );
+}
+add_action( 'admin_init', 'sln_team_remove_hidden_pages', 5 );
+
+/**
  * Decoded team data (departments + members).
  *
  * @return array{departments: array<int, array>, members: array<int, array>}
@@ -718,7 +762,7 @@ function sln_team_profile_schema( $member ) {
  * Create the Our Team page once (published) for an administrator in WP-admin.
  */
 function sln_team_seed_page() {
-	if ( wp_doing_ajax() || ! current_user_can( 'publish_pages' ) || get_option( 'sln_team_page_seeded_1' ) ) {
+	if ( ! sln_team_is_public() || wp_doing_ajax() || ! current_user_can( 'publish_pages' ) || get_option( 'sln_team_page_seeded_1' ) ) {
 		return;
 	}
 
@@ -751,7 +795,7 @@ add_action( 'admin_init', 'sln_team_seed_page' );
  * have one yet. Runs again only when the member list changes.
  */
 function sln_team_seed_member_pages() {
-	if ( wp_doing_ajax() || ! current_user_can( 'publish_pages' ) ) {
+	if ( ! sln_team_is_public() || wp_doing_ajax() || ! current_user_can( 'publish_pages' ) ) {
 		return;
 	}
 
