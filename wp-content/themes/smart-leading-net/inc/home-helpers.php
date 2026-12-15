@@ -233,10 +233,11 @@ remove_action( 'wp_head', 'sln_preload_lcp_image', 1 );
 /**
  * Case studies for the homepage stack: newest first, one per client.
  *
- * @param int $limit Max case studies.
+ * @param int    $limit   Max case studies.
+ * @param string $service Optional service key ("web"): only case studies that include it.
  * @return array<int, array<string, mixed>>
  */
-function sln_home_case_studies( $limit = 4 ) {
+function sln_home_case_studies( $limit = 4, $service = '' ) {
 	if ( ! function_exists( 'sln_get_case_study_data' ) || ! defined( 'SLN_CASE_STUDY_POST_TYPE' ) ) {
 		return array();
 	}
@@ -258,6 +259,10 @@ function sln_home_case_studies( $limit = 4 ) {
 		$d    = sln_get_case_study_data( $post->ID );
 		$logo = (int) get_post_thumbnail_id( $post );
 		$key  = $logo ? 'logo-' . $logo : 'post-' . $post->ID;
+
+		if ( $service && ! in_array( $service, (array) $d['services'], true ) ) {
+			continue;
+		}
 
 		// Two case studies for the same client: keep the newest.
 		if ( isset( $seen[ $key ] ) || ! $d['hero_image'] ) {
@@ -300,4 +305,56 @@ function sln_home_case_studies( $limit = 4 ) {
 	}
 
 	return $out;
+}
+
+/**
+ * Client logos for the trust strips (homepage, Web Development page).
+ *
+ * @return array<int, array<string, string>>
+ */
+function sln_client_logos() {
+	$logos = function_exists( 'sln_get_credibility_logos' ) ? sln_get_credibility_logos() : array();
+
+	// Not shown on the homepage (still listed in the Credibility settings for the Portfolio page).
+	$hidden_files = array( 'smile4ever-logo2.webp', 'cb_logo.webp', 'MIC-Logo_.webp', 'glowup-dentistry.webp' );
+	$logos        = array_values(
+		array_filter(
+			$logos,
+			static function ( $logo ) use ( $hidden_files ) {
+				return ! in_array( $logo['file'] ?? '', $hidden_files, true );
+			}
+		)
+	);
+
+	// Project and case study clients missing from the Credibility list.
+	$extra_logos = array(
+		array( 'url' => content_url( 'uploads/2026/12/usa-marble-and-granite-logo.webp' ), 'alt' => 'USA Marble and Granite' ),
+		array( 'url' => content_url( 'uploads/2026/10/kitchen-cabinet-design.webp' ), 'alt' => 'Kitchen Cabinet Design' ),
+		array( 'url' => SLN_THEME_URI . '/assets/images/clients/icon-kitchen-bath.webp', 'alt' => 'Icon Kitchen & Bath' ),
+	);
+	foreach ( $extra_logos as $k => $extra ) {
+		// Spread the additions through the rows instead of bunching them at the end.
+		array_splice( $logos, min( count( $logos ), 3 + $k * 8 ), 0, array( $extra ) );
+	}
+
+	if ( ! $logos ) {
+		return array();
+	}
+
+	// Readable names from file-based alt text ("Badger Granite Logo" -> "Badger Granite").
+	foreach ( $logos as &$logo ) {
+		$logo['alt'] = trim( preg_replace( '/\s+(logo\d*|log|ogo)\s*$/i', '', (string) $logo['alt'] ) );
+		$fixes       = array(
+			'Badger Cabinest'     => 'Badger Cabinets',
+			'Cabinetsmke'         => 'Cabinets MKE',
+			'NoveMed Urgent'      => 'NovaMed Urgent Care',
+			'Novemed Womens Care' => 'NovaMed Women\'s Care',
+			'Sams'                => 'Sam\'s Flooring',
+			'South Shore'         => 'South Shore Dentistry',
+		);
+		$logo['alt'] = $fixes[ $logo['alt'] ] ?? $logo['alt'];
+	}
+	unset( $logo );
+
+	return $logos;
 }

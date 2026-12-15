@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-	define( 'SLN_THEME_VERSION', '1.8.17' );
+	define( 'SLN_THEME_VERSION', '1.8.41' );
 define( 'SLN_THEME_DIR', get_template_directory() );
 define( 'SLN_THEME_URI', get_template_directory_uri() );
 // Google Business Profile listing, linked from the business address.
@@ -765,6 +765,17 @@ function sln_enqueue_web_development_page_assets() {
 		array( 'sln-main', 'sln-buttons' ),
 		SLN_THEME_VERSION
 	);
+
+	wp_enqueue_style(
+		'sln-web-development-sections',
+		SLN_THEME_URI . '/assets/css/web-development-sections.css',
+		array( 'sln-web-development-page', 'sln-home-cases' ),
+		SLN_THEME_VERSION
+	);
+
+	// Case studies use the homepage fan (template-parts/home/cases.php).
+	wp_enqueue_style( 'sln-home-cases', SLN_THEME_URI . '/assets/css/home-cases.css', array( 'sln-main' ), SLN_THEME_VERSION );
+	wp_enqueue_script( 'sln-home-cases', SLN_THEME_URI . '/assets/js/home-cases.js', array(), SLN_THEME_VERSION, true );
 
 	wp_enqueue_script(
 		'sln-web-development-page',

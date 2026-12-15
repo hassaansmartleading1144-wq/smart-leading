@@ -90,6 +90,10 @@ function sln_wd_fallback_icon( $key = 'generic' ) {
 		'card'         => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M7 15h4"/></svg>',
 		'folder'       => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 015.5 5.5h4l2 2h7a2 2 0 012 2v7a2 2 0 01-2 2h-13a2 2 0 01-2-2v-9z"/></svg>',
 		'clock'        => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+		'refresh'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>',
+		'move'         => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="7" height="14" rx="1.5"/><rect x="14.5" y="5" width="7" height="14" rx="1.5"/><path d="M9.5 12h5M12.5 9.5 15 12l-2.5 2.5"/></svg>',
+		'wrench'       => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-4-4-1.6 1.6a2 2 0 1 1-2.8-2.8L6.2 14.2l-1.3-1.3a4 4 0 0 0 5-5L11 9l3.7-2.7z"/></svg>',
+		'browser'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9 6.5h.01"/><path d="M8 13h8M8 16h5"/></svg>',
 	);
 
 	return $icons[ $key ] ?? $icons['generic'];
@@ -217,4 +221,68 @@ function sln_is_web_development_services_page() {
  */
 function sln_is_web_development_page() {
 	return sln_is_web_development_services_page();
+}
+
+
+/**
+ * Facts from a linked case study: screenshot, live website and platform.
+ *
+ * @param string $url Relative or absolute case study URL.
+ * @return array{post_id:int,image_id:int,website:string,platform:string,pair:array<int,int>}
+ */
+function sln_wd_case_info( $url ) {
+	$info = array(
+		'post_id'  => 0,
+		'image_id' => 0,
+		'website'  => '',
+		'platform' => '',
+		'pair'     => array(),
+	);
+	$url  = trim( (string) $url );
+	if ( '' === $url ) {
+		return $info;
+	}
+
+	$post_id = url_to_postid( home_url( $url ) );
+	if ( ! $post_id ) {
+		$post_id = url_to_postid( $url );
+	}
+	if ( ! $post_id ) {
+		return $info;
+	}
+
+	$data             = get_post_meta( $post_id, '_sln_case_study', true );
+	$data             = is_array( $data ) ? $data : array();
+	$info['post_id']  = $post_id;
+	$info['image_id'] = absint( $data['hero_image'] ?? 0 );
+	if ( ! $info['image_id'] ) {
+		$info['image_id'] = (int) get_post_thumbnail_id( $post_id );
+	}
+	$info['website']  = is_string( $data['website'] ?? null ) ? $data['website'] : '';
+	$info['platform'] = is_string( $data['web_platform'] ?? null ) ? $data['web_platform'] : '';
+
+	// First before/after pair in the case study's evidence (part of a page, not the whole homepage).
+	foreach ( (array) ( $data['evidence'] ?? array() ) as $row ) {
+		if ( ! empty( $row['before'] ) && ! empty( $row['after'] ) ) {
+			$info['pair'] = array( absint( $row['before'] ), absint( $row['after'] ) );
+			break;
+		}
+	}
+
+	return $info;
+}
+
+/**
+ * Brand logo URL from assets/images/tools/ (Simple Icons, CC0), or '' when the file is missing.
+ *
+ * @param string $slug Logo file name without extension.
+ * @return string
+ */
+function sln_wd_tool_logo_url( $slug ) {
+	$slug = sanitize_file_name( (string) $slug );
+	if ( '' === $slug || ! is_readable( trailingslashit( SLN_THEME_DIR ) . 'assets/images/tools/' . $slug . '.svg' ) ) {
+		return '';
+	}
+
+	return trailingslashit( SLN_THEME_URI ) . 'assets/images/tools/' . $slug . '.svg';
 }
