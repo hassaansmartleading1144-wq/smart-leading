@@ -97,20 +97,23 @@
 			});
 
 			button.addEventListener('keydown', function (event) {
-				var index = items.indexOf(item);
+				// Arrow keys move within the open topic only.
+				var group = item.parentNode;
+				var groupItems = items.filter(function (el) { return el.parentNode === group; });
+				var index = groupItems.indexOf(item);
 				var next = null;
 				if (event.key === 'ArrowDown') {
 					event.preventDefault();
-					next = items[Math.min(index + 1, items.length - 1)];
+					next = groupItems[Math.min(index + 1, groupItems.length - 1)];
 				} else if (event.key === 'ArrowUp') {
 					event.preventDefault();
-					next = items[Math.max(index - 1, 0)];
+					next = groupItems[Math.max(index - 1, 0)];
 				} else if (event.key === 'Home') {
 					event.preventDefault();
-					next = items[0];
+					next = groupItems[0];
 				} else if (event.key === 'End') {
 					event.preventDefault();
-					next = items[items.length - 1];
+					next = groupItems[groupItems.length - 1];
 				}
 				if (next) {
 					var nextButton = next.querySelector('.wd-faq__button');
@@ -124,7 +127,7 @@
 
 	function initForm() {
 		var form = document.getElementById('wd-page-form');
-		var card = form ? form.closest('.wd-contact__form') : null;
+		var card = form ? form.closest('.wd-quote') : null;
 		if (!form || !card) {
 			return;
 		}
@@ -135,7 +138,7 @@
 		var defaultLabel = submitText ? submitText.textContent : '';
 		var messageEl = form.querySelector('.wd-form__message');
 		var successBox = card.querySelector('.wd-form__success');
-		var note = card.querySelector('.wd-contact__form-note');
+		var note = card.querySelector('.wd-quote__note');
 		var isSubmitting = false;
 
 		function hideMessage() {
@@ -195,10 +198,9 @@
 
 			var nameInput = form.querySelector('[name="name"]');
 			var emailInput = form.querySelector('[name="email"]');
-			var messageInput = form.querySelector('[name="message"]');
+			var needInput = form.querySelector('[name="need"]:checked');
 			var name = nameInput ? nameInput.value.trim() : '';
 			var email = emailInput ? emailInput.value.trim() : '';
-			var message = messageInput ? messageInput.value.trim() : '';
 
 			if (!name) {
 				showError('Please enter your name.');
@@ -214,11 +216,9 @@
 				}
 				return;
 			}
-			if (!message) {
-				showError('Please tell us a bit about your project.');
-				if (messageInput) {
-					messageInput.focus();
-				}
+			if (!needInput) {
+				showError('Please choose what you need.');
+				form.querySelector('[name="need"]').focus();
 				return;
 			}
 
@@ -236,11 +236,7 @@
 			body.append('nonce', config.nonce);
 			body.append('name', name);
 			body.append('email', email);
-			body.append('website', (form.querySelector('[name="website"]') || {}).value || '');
-			body.append('country', (form.querySelector('[name="country"]') || {}).value || '');
-			body.append('need', (form.querySelector('[name="need"]') || {}).value || '');
-			body.append('budget', (form.querySelector('[name="budget"]') || {}).value || '');
-			body.append('message', message);
+			body.append('need', needInput.value);
 
 			fetch(config.ajaxUrl, {
 				method: 'POST',
@@ -285,10 +281,267 @@
 		});
 	}
 
+	// Process: once the steps are on screen, a "current step" moves 1 → 9 and repeats.
+	function initProcessSteps() {
+		var grid = page.querySelector('[data-wd-process]');
+		if (!grid || !motionOk) {
+			return;
+		}
+
+		var steps = Array.prototype.slice.call(grid.querySelectorAll('.wd-process__step'));
+		var cols = Array.prototype.slice.call(grid.querySelectorAll('.wd-process__col'));
+		var index = -1;
+		var timer = null;
+
+		if (!steps.length) {
+			return;
+		}
+
+		function tick() {
+			if (document.hidden) {
+				return;
+			}
+			index = (index + 1) % steps.length;
+			steps.forEach(function (el, i) {
+				el.classList.toggle('is-current', i === index);
+			});
+			cols.forEach(function (col) {
+				col.classList.toggle('has-current', col.contains(steps[index]));
+			});
+		}
+
+		function begin() {
+			if (timer) {
+				return;
+			}
+			// Let the steps finish playing in first.
+			window.setTimeout(function () {
+				tick();
+				timer = window.setInterval(tick, 1800);
+			}, 1600);
+		}
+
+		if (!('IntersectionObserver' in window)) {
+			begin();
+			return;
+		}
+
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					begin();
+					observer.disconnect();
+				}
+			});
+		}, { threshold: 0.3 });
+		observer.observe(grid);
+	}
+
+	// FAQ topic tabs (Planning / Building & care): click or arrow keys.
+	function initFaqTabs() {
+		var tabs = Array.prototype.slice.call(page.querySelectorAll('[data-wd-faq-tab]'));
+		if (tabs.length < 2) {
+			return;
+		}
+
+		function select(tab, focus) {
+			tabs.forEach(function (t) {
+				var on = t === tab;
+				var panel = document.getElementById(t.getAttribute('aria-controls'));
+				t.classList.toggle('is-active', on);
+				t.setAttribute('aria-selected', on ? 'true' : 'false');
+				t.setAttribute('tabindex', on ? '0' : '-1');
+				if (panel) {
+					panel.hidden = !on;
+					panel.classList.toggle('is-active', on);
+				}
+			});
+			if (focus) {
+				tab.focus();
+			}
+		}
+
+		tabs.forEach(function (tab, i) {
+			tab.addEventListener('click', function () {
+				select(tab, false);
+			});
+			tab.addEventListener('keydown', function (event) {
+				var next = null;
+				if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+					next = tabs[(i + 1) % tabs.length];
+				} else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+					next = tabs[(i - 1 + tabs.length) % tabs.length];
+				}
+				if (next) {
+					event.preventDefault();
+					select(next, true);
+				}
+			});
+		});
+	}
+
+	// Platform finder: pick a need, see the suggested platform, light up its card.
+	function initFinder() {
+		var finder = page.querySelector('[data-wd-finder]');
+		if (!finder) {
+			return;
+		}
+		var needs = Array.prototype.slice.call(finder.querySelectorAll('.wd-finder__need'));
+		var results = finder.querySelectorAll('.wd-finder__result');
+		var cards = page.querySelectorAll('.wd-platforms__card');
+		var live = finder.querySelector('[data-wd-finder-live]');
+		var section = finder.closest('.wd-platforms');
+		var current = 0;
+		var timer = null;
+
+		function show(index) {
+			current = index;
+			var match = needs[index].getAttribute('data-match').split(' ');
+			needs.forEach(function (need, i) {
+				need.classList.toggle('is-active', i === index);
+				need.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+				results[i].classList.toggle('is-active', i === index);
+			});
+			cards.forEach(function (card) {
+				var own = card.getAttribute('data-platform').split(' ');
+				card.classList.toggle('is-match', own.some(function (slug) {
+					return match.indexOf(slug) !== -1;
+				}));
+			});
+		}
+
+		// The demo runs until the visitor touches the section, then stays theirs.
+		var taken = false;
+		function stop() {
+			window.clearInterval(timer);
+			timer = null;
+		}
+		function take() {
+			taken = true;
+			stop();
+		}
+
+		needs.forEach(function (need, i) {
+			need.addEventListener('click', function () {
+				take();
+				show(i);
+				live.textContent = results[i].querySelector('.wd-finder__label').textContent + ' ' +
+					results[i].querySelector('.wd-finder__answer').textContent + '. ' +
+					results[i].querySelector('.wd-finder__why').textContent;
+			});
+		});
+		section.addEventListener('pointerover', take);
+		section.addEventListener('focusin', take);
+		show(0);
+
+		if (motionOk && 'IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				stop();
+				if (entries[entries.length - 1].isIntersecting && !taken) {
+					timer = window.setInterval(function () {
+						show((current + 1) % needs.length);
+					}, 3500);
+				}
+			}, { threshold: 0.4 }).observe(finder);
+		}
+	}
+
+	// "What a good website needs": light up the matching part of the drawing.
+	function initAnatomy() {
+		var stage = page.querySelector('[data-wd-anatomy]');
+		if (!stage) {
+			return;
+		}
+		var needs = Array.prototype.slice.call(stage.querySelectorAll('[data-need]'));
+		var parts = stage.querySelectorAll('[data-part]');
+		var timer = null;
+		var taken = false;
+
+		function light(key) {
+			needs.forEach(function (need) {
+				need.classList.toggle('is-active', need.getAttribute('data-need') === key);
+			});
+			parts.forEach(function (part) {
+				part.classList.toggle('is-lit', part.getAttribute('data-part') === key);
+			});
+		}
+
+		function take(key) {
+			taken = true;
+			window.clearInterval(timer);
+			light(key);
+		}
+
+		needs.forEach(function (need) {
+			['pointerenter', 'click'].forEach(function (type) {
+				need.addEventListener(type, function () {
+					take(need.getAttribute('data-need'));
+				});
+			});
+		});
+		parts.forEach(function (part) {
+			part.addEventListener('pointerenter', function () {
+				take(part.getAttribute('data-part'));
+			});
+		});
+		light(needs[0].getAttribute('data-need'));
+
+		// One guided tour through the needs, then it rests.
+		if (motionOk && 'IntersectionObserver' in window) {
+			var i = 0;
+			var seen = new IntersectionObserver(function (entries) {
+				if (!entries[entries.length - 1].isIntersecting || taken) {
+					return;
+				}
+				seen.disconnect();
+				timer = window.setInterval(function () {
+					i += 1;
+					light(needs[i % needs.length].getAttribute('data-need'));
+					if (i >= needs.length) {
+						window.clearInterval(timer);
+					}
+				}, 2200);
+			}, { threshold: 0.35 });
+			seen.observe(stage);
+		}
+	}
+
+	// Quote buttons jump to the form in the hero and put the cursor in it.
+	function initQuoteLinks() {
+		var card = document.getElementById('wd-contact');
+		if (!card) {
+			return;
+		}
+		var name = card.querySelector('[name="name"]');
+		page.querySelectorAll('a[href="#wd-contact"]').forEach(function (link) {
+			link.addEventListener('click', function (event) {
+				event.preventDefault();
+				if (link.closest('.wd-care')) {
+					var care = card.querySelector('[name="need"][value="Ongoing care"]');
+					if (care) {
+						care.checked = true;
+					}
+				}
+				window.scrollTo({
+					top: Math.max(0, card.getBoundingClientRect().top + window.pageYOffset - 120),
+					behavior: motionOk ? 'smooth' : 'auto',
+				});
+				if (name) {
+					name.focus({ preventScroll: true });
+				}
+			});
+		});
+	}
+
 	function init() {
 		initAnimate();
+		initFinder();
+		initAnatomy();
+		initFaqTabs();
+		initProcessSteps();
 		initFaq();
 		initForm();
+		initQuoteLinks();
 	}
 
 	if (document.readyState === 'loading') {

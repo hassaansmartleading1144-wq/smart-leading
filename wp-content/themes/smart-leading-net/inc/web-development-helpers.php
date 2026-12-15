@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'SLN_WD_TEMPLATE', 'web-development-page-template.php' );
+
+// The page was rewritten in December 2026. Content saved in wp-admin before that
+// (old prices, stats and section order) is ignored until the page is saved again.
+define( 'SLN_WD_COPY_META', '_sln_wd_copy' );
+define( 'SLN_WD_COPY_VERSION', '2026-12' );
 define( 'SLN_WD_HERO_META', '_sln_wd_hero' );
 define( 'SLN_WD_STATS_META', '_sln_wd_stats' );
 define( 'SLN_WD_PLATFORMS_SECTION_META', '_sln_wd_platforms_section' );
@@ -75,7 +80,7 @@ function sln_wd_uses_template( $post_id = null ) {
 }
 
 /**
- * Read stored meta or defaults when never saved.
+ * Read stored meta, or defaults when never saved since the December 2026 rewrite.
  *
  * @param int    $post_id  Post ID.
  * @param string $meta_key Meta key.
@@ -83,7 +88,7 @@ function sln_wd_uses_template( $post_id = null ) {
  * @return mixed
  */
 function sln_wd_get_meta_or_default( $post_id, $meta_key, $default ) {
-	if ( ! metadata_exists( 'post', $post_id, $meta_key ) ) {
+	if ( SLN_WD_COPY_VERSION !== get_post_meta( $post_id, SLN_WD_COPY_META, true ) || ! metadata_exists( 'post', $post_id, $meta_key ) ) {
 		return $default;
 	}
 
@@ -221,11 +226,11 @@ function sln_wd_filter_active_process_stages( $stages, $defaults = array() ) {
  */
 function sln_wd_default_need_options() {
 	return array(
-		__( 'new website', 'smart-leading-net' ),
-		__( 'online store', 'smart-leading-net' ),
-		__( 'redesign', 'smart-leading-net' ),
-		__( 'ongoing care', 'smart-leading-net' ),
-		__( 'advice', 'smart-leading-net' ),
+		__( 'New website', 'smart-leading-net' ),
+		__( 'Online store', 'smart-leading-net' ),
+		__( 'Redesign', 'smart-leading-net' ),
+		__( 'Ongoing care', 'smart-leading-net' ),
+		__( 'Advice', 'smart-leading-net' ),
 	);
 }
 
@@ -267,27 +272,27 @@ function sln_wd_default_countries() {
  */
 function sln_wd_default_hero() {
 	return array(
-		'trust_badge'           => __( 'Trusted Agency', 'smart-leading-net' ),
-		'certified_text'        => __( 'Certified Team', 'smart-leading-net' ),
-		'main_heading'          => __( 'A website that', 'smart-leading-net' ),
-		'highlighted_text'      => __( 'works as hard as you do', 'smart-leading-net' ),
-		'description'           => __( 'We design, build, and look after websites that bring you customers — clear to use, quick to load, and easy on your budget. Whether you need a brand-new site, a fresh new look for an old one, or a steady hand keeping your current site in great shape, we handle every part for you.', 'smart-leading-net' ),
-		'primary_button_text'   => __( 'Get my free website quote', 'smart-leading-net' ),
+		'trust_badge'           => __( 'Web Development Services', 'smart-leading-net' ),
+		'certified_text'        => '',
+		'main_heading'          => __( 'We build websites that', 'smart-leading-net' ),
+		'highlighted_text'      => __( 'turn visitors into customers', 'smart-leading-net' ),
+		'description'           => __( 'We design, build and look after fast, mobile-friendly websites that bring you customers. From a brand-new site to a redesign or an online store, our web development services are built around your customers and tracked, so you see every call, form and booking your website brings in.', 'smart-leading-net' ),
+		'primary_button_text'   => __( 'Get My Free Website Quote', 'smart-leading-net' ),
 		'primary_button_url'    => '#wd-contact',
-		'secondary_button_text' => __( 'See case studies', 'smart-leading-net' ),
+		'secondary_button_text' => __( 'See Our Work', 'smart-leading-net' ),
 		'secondary_button_url'  => '#wd-cases',
 		'hero_image_id'         => 0,
-		'float_stat_1_label'    => __( 'Websites built', 'smart-leading-net' ),
-		'float_stat_1_value'    => '120+',
-		'float_stat_2_label'    => __( 'To go live', 'smart-leading-net' ),
-		'float_stat_2_value'    => __( '~4 wk', 'smart-leading-net' ),
-		'float_stat_3_label'    => __( 'Happy clients', 'smart-leading-net' ),
-		'float_stat_3_value'    => '98%',
-		'float_stat_4_label'    => __( 'Website performance loads in', 'smart-leading-net' ),
-		'float_stat_4_value'    => '1.8s',
-		'float_stat_5_label'    => __( 'Performance score', 'smart-leading-net' ),
-		'float_stat_5_value'    => '98 / 100',
-		'rating_line'           => __( '4.9 average client rating · 120+ websites launched · Fixed quotes, no surprises · You own everything we build', 'smart-leading-net' ),
+		'float_stat_1_label'    => __( 'Built on', 'smart-leading-net' ),
+		'float_stat_1_value'    => __( 'WordPress', 'smart-leading-net' ),
+		'float_stat_2_label'    => __( 'Online stores', 'smart-leading-net' ),
+		'float_stat_2_value'    => __( 'Shopify', 'smart-leading-net' ),
+		'float_stat_3_label'    => __( 'Leads tracked', 'smart-leading-net' ),
+		'float_stat_3_value'    => __( 'Every form', 'smart-leading-net' ),
+		'float_stat_4_label'    => __( 'Designed for', 'smart-leading-net' ),
+		'float_stat_4_value'    => __( 'Mobile first', 'smart-leading-net' ),
+		'float_stat_5_label'    => __( 'Set up for', 'smart-leading-net' ),
+		'float_stat_5_value'    => __( 'Google', 'smart-leading-net' ),
+		'rating_line'           => '',
 		'active'                => true,
 	);
 }
@@ -371,35 +376,11 @@ function sln_wd_default_stats() {
 	return array(
 		array(
 			'prefix'  => '',
-			'value'   => '120',
-			'suffix'  => '+',
-			'label'   => __( 'Websites built and launched', 'smart-leading-net' ),
-			'icon_id' => 0,
-			'active'  => true,
-		),
-		array(
-			'prefix'  => '',
-			'value'   => '92',
-			'suffix'  => '%',
-			'label'   => __( 'Of clients stay with us year after year', 'smart-leading-net' ),
-			'icon_id' => 0,
-			'active'  => true,
-		),
-		array(
-			'prefix'  => '~',
-			'value'   => '4',
+			'value'   => '',
 			'suffix'  => '',
-			'label'   => __( 'Weeks from start to a live website', 'smart-leading-net' ),
+			'label'   => '',
 			'icon_id' => 0,
-			'active'  => true,
-		),
-		array(
-			'prefix'  => '',
-			'value'   => '1',
-			'suffix'  => '',
-			'label'   => __( 'Dedicated person looking after your project', 'smart-leading-net' ),
-			'icon_id' => 0,
-			'active'  => true,
+			'active'  => false,
 		),
 	);
 }
@@ -430,12 +411,65 @@ function sln_get_wd_stats( $post_id = null ) {
  */
 function sln_wd_default_platforms_section() {
 	return array(
-		'small_heading'    => __( 'Built on', 'smart-leading-net' ),
-		'main_heading'     => __( 'Whichever Platform', 'smart-leading-net' ),
-		'highlighted_text' => __( 'Fits your Business', 'smart-leading-net' ),
-		'description'      => __( 'Not every business needs the same kind of website. We pick — or you choose — the right platform for your goals, then build and look after it properly.', 'smart-leading-net' ),
-		'bottom_note'      => __( 'The right platform. Chosen for your goals. Built for results.', 'smart-leading-net' ),
+		'small_heading'    => '',
+		'main_heading'     => __( 'Which platform', 'smart-leading-net' ),
+		'highlighted_text' => __( 'fits your business?', 'smart-leading-net' ),
+		'description'      => __( 'Not every business needs the same kind of website. Choose what matters most to you and see the platform we would usually recommend.', 'smart-leading-net' ),
+		'bottom_note'      => '',
 		'active'           => true,
+	);
+}
+
+/**
+ * Platform finder: what the visitor needs => the platform we usually suggest.
+ * `match` holds logo slugs (or "move" for migrations) of the cards to highlight.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function sln_wd_platform_finder() {
+	return array(
+		array(
+			'icon'   => 'calendar',
+			'need'   => __( 'Get calls and bookings', 'smart-leading-net' ),
+			'match'  => array( 'wordpress' ),
+			'answer' => __( 'WordPress', 'smart-leading-net' ),
+			'why'    => __( 'Room for every service page, form and booking tool you need, and your team can edit it.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'   => 'cart',
+			'need'   => __( 'Sell products online', 'smart-leading-net' ),
+			'match'  => array( 'shopify', 'woocommerce' ),
+			'answer' => __( 'Shopify or WooCommerce', 'smart-leading-net' ),
+			'why'    => __( 'Shopify if you want it simple to run. WooCommerce if your website is already on WordPress.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'   => 'pen',
+			'need'   => __( 'Stand out with design', 'smart-leading-net' ),
+			'match'  => array( 'webflow' ),
+			'answer' => __( 'Webflow', 'smart-leading-net' ),
+			'why'    => __( 'A good choice when the look and movement of the site matter as much as the words.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'   => 'browser',
+			'need'   => __( 'Keep it small and simple', 'smart-leading-net' ),
+			'match'  => array( 'squarespace', 'wix' ),
+			'answer' => __( 'Squarespace or Wix', 'smart-leading-net' ),
+			'why'    => __( 'Enough for a few pages and a contact form, and easy to manage yourself.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'   => 'puzzle',
+			'need'   => __( 'Build something custom', 'smart-leading-net' ),
+			'match'  => array( 'react' ),
+			'answer' => __( 'Custom code', 'smart-leading-net' ),
+			'why'    => __( 'For portals, calculators and features that ready-made platforms cannot do well.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'   => 'move',
+			'need'   => __( 'Move my current website', 'smart-leading-net' ),
+			'match'  => array( 'move' ),
+			'answer' => __( 'A planned migration', 'smart-leading-net' ),
+			'why'    => __( 'We look at what you have now, then help you choose where it should live next.', 'smart-leading-net' ),
+		),
 	);
 }
 
@@ -448,42 +482,56 @@ function sln_wd_default_platforms() {
 	return array(
 		array(
 			'title'       => __( 'WordPress', 'smart-leading-net' ),
-			'description' => __( 'Flexible, content-friendly sites you can easily update yourself.', 'smart-leading-net' ),
+			'description' => __( 'Flexible business websites your team can update easily. The best fit for most service businesses.', 'smart-leading-net' ),
+			'logos'       => 'wordpress',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Webflow', 'smart-leading-net' ),
-			'description' => __( 'Fast, highly-designed marketing sites with pixel-perfect visuals.', 'smart-leading-net' ),
+			'title'       => __( 'WooCommerce', 'smart-leading-net' ),
+			'description' => __( 'An online store inside your WordPress website, with full control over products and checkout.', 'smart-leading-net' ),
+			'logos'       => 'woocommerce',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Shopify', 'smart-leading-net' ),
-			'description' => __( 'Full-featured online stores built to sell, scale, and convert.', 'smart-leading-net' ),
+			'description' => __( 'Online stores built to sell, with a reliable checkout and simple product management.', 'smart-leading-net' ),
+			'logos'       => 'shopify',
+			'icon_id'     => 0,
+			'url'         => '',
+			'active'      => true,
+		),
+		array(
+			'title'       => __( 'Webflow', 'smart-leading-net' ),
+			'description' => __( 'Design-led marketing websites with smooth animation and pixel-perfect layouts.', 'smart-leading-net' ),
+			'logos'       => 'webflow',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Squarespace & Wix', 'smart-leading-net' ),
-			'description' => __( 'Simple, affordable sites for smaller budgets and quick launches.', 'smart-leading-net' ),
+			'description' => __( 'Simple, quick-to-launch websites for smaller businesses and new brands.', 'smart-leading-net' ),
+			'logos'       => 'squarespace,wix',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Custom coded (HTML/React)', 'smart-leading-net' ),
-			'description' => __( 'Fully bespoke, no platform limits, built for speed.', 'smart-leading-net' ),
+			'description' => __( 'Fully custom websites and features, with no platform limits.', 'smart-leading-net' ),
+			'logos'       => 'react',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Website & eCommerce migrations', 'smart-leading-net' ),
-			'description' => __( 'Moving an existing store or site over without losing your Google ranking.', 'smart-leading-net' ),
+			'title'       => __( 'Website & store migrations', 'smart-leading-net' ),
+			'description' => __( 'Moving your site or store to a new platform without losing content or Google rankings.', 'smart-leading-net' ),
+			'logos'       => '',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
@@ -539,7 +587,7 @@ function sln_wd_default_extras_section() {
 	return array(
 		'heading'     => __( 'Helpful extras, whenever you need them', 'smart-leading-net' ),
 		'description' => '',
-		'active'      => true,
+		'active'      => false,
 	);
 }
 
@@ -551,36 +599,36 @@ function sln_wd_default_extras_section() {
 function sln_wd_default_extras() {
 	return array(
 		array(
-			'title'       => __( 'Tracking and analytics', 'smart-leading-net' ),
-			'description' => __( 'See which pages and ads actually bring in calls and enquiries, so you spend your budget where it works.', 'smart-leading-net' ),
+			'title'       => __( 'Lead tracking and analytics', 'smart-leading-net' ),
+			'description' => __( 'See which pages and ads bring in calls and enquiries, so you spend where it works.', 'smart-leading-net' ),
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Mobile app support', 'smart-leading-net' ),
-			'description' => __( 'Build a simple mobile app for your customers.', 'smart-leading-net' ),
+			'title'       => __( 'Mobile apps', 'smart-leading-net' ),
+			'description' => __( 'A simple app for your customers that works alongside your website.', 'smart-leading-net' ),
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Reporting', 'smart-leading-net' ),
-			'description' => __( 'Clear, plain-English reports so you always know what\'s working on your site.', 'smart-leading-net' ),
+			'description' => __( 'Plain-English reports so you always know what your website is doing.', 'smart-leading-net' ),
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Personalised website content', 'smart-leading-net' ),
-			'description' => __( 'Show different visitors different messages — tailored to who\'s viewing your site.', 'smart-leading-net' ),
+			'title'       => __( 'Personalised content', 'smart-leading-net' ),
+			'description' => __( 'Show different visitors the message that fits them best.', 'smart-leading-net' ),
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Integrations and automation', 'smart-leading-net' ),
-			'description' => __( 'Connect your website to the other tools you already use, so information flows automatically.', 'smart-leading-net' ),
+			'description' => __( 'Connect your website to your CRM, booking tool and email, so information flows automatically.', 'smart-leading-net' ),
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
@@ -634,10 +682,10 @@ function sln_get_wd_extras( $post_id = null ) {
  */
 function sln_wd_default_matters_section() {
 	return array(
-		'small_heading'    => __( 'Why It Matters', 'smart-leading-net' ),
-		'main_heading'     => __( 'Your website is your', 'smart-leading-net' ),
-		'highlighted_text' => __( 'hardest-working employee', 'smart-leading-net' ),
-		'description'      => __( 'For most customers, your website is the first impression they get of your business — and it never takes a day off. A good website is easy to find, loads quickly, looks great on a phone, and makes it simple for visitors to get in touch or buy. A tired, slow, or confusing website does the opposite: it quietly turns customers away before you ever hear from them.', 'smart-leading-net' ) . "\n\n" . __( 'We build websites that earn their keep — sites that look professional, build trust, and turn visitors into real enquiries and sales.', 'smart-leading-net' ),
+		'small_heading'    => '',
+		'main_heading'     => __( 'Web development services', 'smart-leading-net' ),
+		'highlighted_text' => __( 'built around your customers', 'smart-leading-net' ),
+		'description'      => __( 'Web development services cover everything needed to plan, design, build and run a website: how it looks (web design), how it works (web development), and the care that keeps it fast and safe after launch. Our website design and development services handle all three under one team.', 'smart-leading-net' ) . "\n\n" . __( 'For most customers, your website is the first impression of your business. This is what we build into every one.', 'smart-leading-net' ),
 		'image_id'         => 0,
 		'active'           => true,
 	);
@@ -651,26 +699,44 @@ function sln_wd_default_matters_section() {
 function sln_wd_default_matters_cards() {
 	return array(
 		array(
-			'title'       => __( 'Easy to Find', 'smart-leading-net' ),
-			'description' => __( 'Optimised so customers can find you first.', 'smart-leading-net' ),
+			'title'       => __( 'Easy to find', 'smart-leading-net' ),
+			'description' => __( 'Clear titles, headings and page structure, so Google and AI search tools can understand every page.', 'smart-leading-net' ),
+			'part'        => 'search',
 			'icon_id'     => 0,
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Fast Loading', 'smart-leading-net' ),
-			'description' => __( 'Speed-optimised for a better experience.', 'smart-leading-net' ),
+			'title'       => __( 'Fast to load', 'smart-leading-net' ),
+			'description' => __( 'Light images and clean code, so pages open quickly on any phone or connection.', 'smart-leading-net' ),
+			'part'        => 'speed',
 			'icon_id'     => 0,
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Mobile Friendly', 'smart-leading-net' ),
-			'description' => __( 'Looks and works perfectly on any device.', 'smart-leading-net' ),
+			'title'       => __( 'Rankings protected', 'smart-leading-net' ),
+			'description' => __( 'In a redesign, old links are redirected to the new pages, which helps you keep the rankings you have earned.', 'smart-leading-net' ),
+			'part'        => 'redirect',
 			'icon_id'     => 0,
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Built to Convert', 'smart-leading-net' ),
-			'description' => __( 'Designed to turn visitors into enquiries and sales.', 'smart-leading-net' ),
+			'title'       => __( 'Easy on a phone', 'smart-leading-net' ),
+			'description' => __( 'Text people can read and buttons they can tap, on every screen size.', 'smart-leading-net' ),
+			'part'        => 'phone',
+			'icon_id'     => 0,
+			'active'      => true,
+		),
+		array(
+			'title'       => __( 'Simple to act on', 'smart-leading-net' ),
+			'description' => __( 'Call, book and quote buttons where people look.', 'smart-leading-net' ),
+			'part'        => 'action',
+			'icon_id'     => 0,
+			'active'      => true,
+		),
+		array(
+			'title'       => __( 'Leads you can see', 'smart-leading-net' ),
+			'description' => __( 'Forms, calls and bookings are linked to Lead Analytics, so you know what your website brings in.', 'smart-leading-net' ),
+			'part'        => 'track',
 			'icon_id'     => 0,
 			'active'      => true,
 		),
@@ -723,10 +789,10 @@ function sln_get_wd_matters_cards( $post_id = null ) {
  */
 function sln_wd_default_process_section() {
 	return array(
-		'small_heading'    => __( 'How It Works', 'smart-leading-net' ),
-		'main_heading'     => __( 'From first chat to live website', 'smart-leading-net' ),
-		'highlighted_text' => __( '— no surprises', 'smart-leading-net' ),
-		'description'      => __( 'You always know what\'s happening, what we need from you, and when. Here\'s the journey:', 'smart-leading-net' ),
+		'small_heading'    => '',
+		'main_heading'     => __( 'From first chat', 'smart-leading-net' ),
+		'highlighted_text' => __( 'to live website', 'smart-leading-net' ),
+		'description'      => __( 'You always know what\'s happening, what we need from you and what comes next.', 'smart-leading-net' ),
 		'active'           => true,
 	);
 }
@@ -744,20 +810,20 @@ function sln_wd_default_process_stages() {
 			'steps'  => array(
 				array(
 					'number'      => '1',
-					'title'       => __( 'A free, no-pressure chat', 'smart-leading-net' ),
-					'description' => __( 'We talk through your goals, customers, and budget, and give honest advice.', 'smart-leading-net' ),
+					'title'       => __( 'A friendly first chat', 'smart-leading-net' ),
+					'description' => __( 'We talk through your goals, customers and budget, and give honest advice.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 				array(
 					'number'      => '2',
-					'title'       => __( 'A clear quote within 24 hours', 'smart-leading-net' ),
-					'description' => __( 'You get a fixed price, timeline, and no hidden fees.', 'smart-leading-net' ),
+					'title'       => __( 'We look at what you have', 'smart-leading-net' ),
+					'description' => __( 'We review your current website and competitors to see what to keep and fix.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 				array(
 					'number'      => '3',
-					'title'       => __( 'You meet your project manager', 'smart-leading-net' ),
-					'description' => __( 'One friendly point of contact guides you throughout.', 'smart-leading-net' ),
+					'title'       => __( 'Your plan and quote', 'smart-leading-net' ),
+					'description' => __( 'You get a page plan, the right platform and a quote for your project.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 			),
@@ -770,19 +836,19 @@ function sln_wd_default_process_stages() {
 				array(
 					'number'      => '4',
 					'title'       => __( 'We design it first', 'smart-leading-net' ),
-					'description' => __( 'You approve the look before any build begins.', 'smart-leading-net' ),
+					'description' => __( 'You approve the look before the build begins.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 				array(
 					'number'      => '5',
 					'title'       => __( 'We build it', 'smart-leading-net' ),
-					'description' => __( 'We build on a private preview version and keep you updated.', 'smart-leading-net' ),
+					'description' => __( 'We build on a private preview and keep you updated.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 				array(
 					'number'      => '6',
-					'title'       => __( 'You test everything', 'smart-leading-net' ),
-					'description' => __( 'You check every page, form, and device before launch.', 'smart-leading-net' ),
+					'title'       => __( 'We connect your leads', 'smart-leading-net' ),
+					'description' => __( 'Forms, calls and bookings are linked to Lead Analytics.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 			),
@@ -790,24 +856,24 @@ function sln_wd_default_process_stages() {
 		),
 		array(
 			'number' => '03',
-			'title'  => __( 'Launch & Support', 'smart-leading-net' ),
+			'title'  => __( 'Launch & Grow', 'smart-leading-net' ),
 			'steps'  => array(
 				array(
 					'number'      => '7',
-					'title'       => __( 'We make your changes', 'smart-leading-net' ),
-					'description' => __( 'Revisions are included, so we get every detail right.', 'smart-leading-net' ),
+					'title'       => __( 'You test everything', 'smart-leading-net' ),
+					'description' => __( 'You check every page, form and device before launch.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 				array(
 					'number'      => '8',
-					'title'       => __( 'We launch it for you', 'smart-leading-net' ),
-					'description' => __( 'We handle hosting, domain, security, and keep old links working.', 'smart-leading-net' ),
+					'title'       => __( 'We launch it', 'smart-leading-net' ),
+					'description' => __( 'We handle hosting, domain, security and redirects so old links keep working.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 				array(
 					'number'      => '9',
-					'title'       => __( '30 days of free support', 'smart-leading-net' ),
-					'description' => __( 'We stay close after launch while you settle into your new site.', 'smart-leading-net' ),
+					'title'       => __( 'We keep improving', 'smart-leading-net' ),
+					'description' => __( 'You see which pages bring leads, and we help you improve what works.', 'smart-leading-net' ),
 					'active'      => true,
 				),
 			),
@@ -863,7 +929,7 @@ function sln_get_wd_process_stages( $post_id = null ) {
 function sln_wd_default_promises_section() {
 	return array(
 		'heading' => __( 'Our promise', 'smart-leading-net' ),
-		'active'  => true,
+		'active'  => false,
 	);
 }
 
@@ -1006,15 +1072,72 @@ function sln_get_wd_promises( $post_id = null ) {
  */
 function sln_wd_default_services_section() {
 	return array(
-		'small_heading' => __( 'What We Do', 'smart-leading-net' ),
-		'main_heading'  => __( 'One team for the whole journey', 'smart-leading-net' ),
-		'description'   => __( 'From the first idea to launch day and every day after, we cover every part of your website so you don\'t have to juggle different providers. Here\'s how we help:', 'smart-leading-net' ),
-		'active'        => true,
+		'small_heading'    => '',
+		'main_heading'     => __( 'Website development services', 'smart-leading-net' ),
+		'highlighted_text' => __( 'from first idea to long after launch', 'smart-leading-net' ),
+		'description'      => __( 'One team builds your website, improves it and looks after it, so you don\'t have to juggle different providers.', 'smart-leading-net' ),
+		'active'           => true,
 	);
 }
 
 /**
- * Default service cards.
+ * Service groups, in the order a website lives: build it, improve it, look after it.
+ *
+ * @return array<string, string>
+ */
+function sln_wd_service_groups() {
+	return array(
+		'build'   => __( 'Build something new', 'smart-leading-net' ),
+		'improve' => __( 'Improve what you have', 'smart-leading-net' ),
+		'care'    => __( 'Keep it running', 'smart-leading-net' ),
+	);
+}
+
+/**
+ * Group and icon for a service row. Rows saved in wp-admin keep only their text,
+ * so both are matched from the title there.
+ *
+ * @param array<string, mixed> $service Service row.
+ * @return array{group:string,icon:string}
+ */
+function sln_wd_service_meta( $service ) {
+	if ( ! empty( $service['group'] ) && ! empty( $service['icon'] ) ) {
+		return array(
+			'group' => (string) $service['group'],
+			'icon'  => (string) $service['icon'],
+		);
+	}
+
+	$map   = array(
+		'redesign' => array( 'improve', 'refresh' ),
+		'move'     => array( 'improve', 'move' ),
+		'migrat'   => array( 'improve', 'move' ),
+		'integrat' => array( 'improve', 'integrate' ),
+		'care'     => array( 'care', 'wrench' ),
+		'secur'    => array( 'care', 'shield-check' ),
+		'update'   => array( 'care', 'pen' ),
+		'store'    => array( 'build', 'cart' ),
+		'landing'  => array( 'build', 'convert' ),
+		'app'      => array( 'build', 'mobile' ),
+	);
+	$title = strtolower( (string) ( $service['title'] ?? '' ) );
+	foreach ( $map as $needle => $meta ) {
+		if ( false !== strpos( $title, $needle ) ) {
+			return array(
+				'group' => $meta[0],
+				'icon'  => $meta[1],
+			);
+		}
+	}
+
+	return array(
+		'group' => 'build',
+		'icon'  => 'browser',
+	);
+}
+
+/**
+ * Default service rows.
  *
  * @return array<int, array<string, mixed>>
  */
@@ -1022,56 +1145,92 @@ function sln_wd_default_services() {
 	return array(
 		array(
 			'title'       => __( 'Brand-new websites', 'smart-leading-net' ),
-			'description' => __( 'Custom websites built from scratch around your brand, customers, and goals.', 'smart-leading-net' ),
+			'description' => __( 'Custom websites built around your brand, services and customers.', 'smart-leading-net' ),
+			'group'       => 'build',
+			'icon'        => 'browser',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Online stores', 'smart-leading-net' ),
-			'description' => __( 'Smooth shopping experiences with clear product pages, secure checkout, and recovery tools.', 'smart-leading-net' ),
+			'description' => __( 'Clear product pages, a smooth checkout and tools to manage orders.', 'smart-leading-net' ),
+			'group'       => 'build',
+			'icon'        => 'cart',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Easy to update', 'smart-leading-net' ),
-			'description' => __( 'We set up simple editing tools so you can change text, images, and prices yourself.', 'smart-leading-net' ),
+			'title'       => __( 'Landing pages', 'smart-leading-net' ),
+			'description' => __( 'Focused pages that turn ad clicks into calls and forms, built with our PPC team.', 'smart-leading-net' ),
+			'group'       => 'build',
+			'icon'        => 'convert',
+			'icon_id'     => 0,
+			'url'         => '/ppc/',
+			'link_text'   => __( 'See our PPC services', 'smart-leading-net' ),
+			'active'      => true,
+		),
+		array(
+			'title'       => __( 'Mobile apps', 'smart-leading-net' ),
+			'description' => __( 'A simple app for your customers that works alongside your website.', 'smart-leading-net' ),
+			'group'       => 'build',
+			'icon'        => 'mobile',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Refresh & redesign', 'smart-leading-net' ),
-			'description' => __( 'We modernise dated websites and improve speed, usability, and conversions while protecting SEO value.', 'smart-leading-net' ),
+			'title'       => __( 'Redesigns', 'smart-leading-net' ),
+			'description' => __( 'We modernise dated websites and improve speed and enquiries while protecting your Google rankings.', 'smart-leading-net' ),
+			'group'       => 'improve',
+			'icon'        => 'refresh',
+			'icon_id'     => 0,
+			'url'         => '/seo-services/',
+			'link_text'   => __( 'See our SEO services', 'smart-leading-net' ),
+			'active'      => true,
+		),
+		array(
+			'title'       => __( 'Platform moves', 'smart-leading-net' ),
+			'description' => __( 'We move your site from Wix, Squarespace or an old build without losing content or rankings.', 'smart-leading-net' ),
+			'group'       => 'improve',
+			'icon'        => 'move',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Campaign pages', 'smart-leading-net' ),
-			'description' => __( 'Focused landing pages built to turn ad traffic into enquiries and sales.', 'smart-leading-net' ),
-			'icon_id'     => 0,
-			'url'         => '',
-			'active'      => true,
-		),
-		array(
-			'title'       => __( 'Works on every device', 'smart-leading-net' ),
-			'description' => __( 'Responsive layouts that look right on phones, tablets, laptops, and desktops.', 'smart-leading-net' ),
+			'title'       => __( 'Integrations and automation', 'smart-leading-net' ),
+			'description' => __( 'Connect your website to your CRM, booking tool and email, so information flows automatically.', 'smart-leading-net' ),
+			'group'       => 'improve',
+			'icon'        => 'integrate',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
 			'title'       => __( 'Ongoing website care', 'smart-leading-net' ),
-			'description' => __( 'Backups, updates, quick fixes, and regular checks to keep your site fast and online.', 'smart-leading-net' ),
+			'description' => __( 'Backups, updates, fixes and small changes to keep your site fast and online.', 'smart-leading-net' ),
+			'group'       => 'care',
+			'icon'        => 'wrench',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
 		),
 		array(
-			'title'       => __( 'Security & protection', 'smart-leading-net' ),
-			'description' => __( 'Protection for your website and customer data, with trust-building security signals.', 'smart-leading-net' ),
+			'title'       => __( 'Security and protection', 'smart-leading-net' ),
+			'description' => __( 'SSL and security checks to protect your site and your customers\' data.', 'smart-leading-net' ),
+			'group'       => 'care',
+			'icon'        => 'shield-check',
+			'icon_id'     => 0,
+			'url'         => '',
+			'active'      => true,
+		),
+		array(
+			'title'       => __( 'Easy to update', 'smart-leading-net' ),
+			'description' => __( 'Simple editing so you can change text, images and products yourself.', 'smart-leading-net' ),
+			'group'       => 'care',
+			'icon'        => 'pen',
 			'icon_id'     => 0,
 			'url'         => '',
 			'active'      => true,
@@ -1125,15 +1284,40 @@ function sln_get_wd_services( $post_id = null ) {
  */
 function sln_wd_default_compare_section() {
 	return array(
-		'small_heading'    => __( 'Why Choose Us', 'smart-leading-net' ),
-		'main_heading'     => __( 'The same quality — a better', 'smart-leading-net' ),
-		'highlighted_text' => __( 'experience and a fairer price', 'smart-leading-net' ),
-		'description'      => __( 'Here\'s how working with us compares to building a website in-house or hiring a typical agency or freelancer.', 'smart-leading-net' ),
+		'small_heading'    => '',
+		'main_heading'     => __( 'A web development company', 'smart-leading-net' ),
+		'highlighted_text' => __( 'that tracks leads', 'smart-leading-net' ),
+		'description'      => __( 'Here\'s how working with us compares to doing it in-house or hiring a typical agency or freelancer.', 'smart-leading-net' ),
 		'col_features'     => __( 'Features', 'smart-leading-net' ),
 		'col_sl'           => __( 'Smart Leading', 'smart-leading-net' ),
 		'col_inhouse'      => __( 'Doing it in-house', 'smart-leading-net' ),
 		'col_agency'       => __( 'Typical agency', 'smart-leading-net' ),
 		'active'           => true,
+	);
+}
+
+/**
+ * Reasons to choose us. They replaced the comparison table (owner, 15 Dec 2026).
+ *
+ * @return array<int, array<string, string>>
+ */
+function sln_wd_why_reasons() {
+	return array(
+		array(
+			'icon'  => 'chart',
+			'title' => __( 'You see where every lead comes from', 'smart-leading-net' ),
+			'text'  => __( 'Calls, forms and bookings are tracked in Lead Analytics, by page and by source.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'  => 'personal',
+			'title' => __( 'One team for your website, SEO and ads', 'smart-leading-net' ),
+			'text'  => __( 'You have one point of contact, with no separate providers to manage.', 'smart-leading-net' ),
+		),
+		array(
+			'icon'  => 'pen',
+			'title' => __( 'You approve the design before we build', 'smart-leading-net' ),
+			'text'  => __( 'You see how your website will look first, and we build it once you are happy.', 'smart-leading-net' ),
+		),
 	);
 }
 
@@ -1145,73 +1329,59 @@ function sln_wd_default_compare_section() {
 function sln_wd_default_compare_rows() {
 	return array(
 		array(
-			'feature'       => __( 'A clear, fixed price up front', 'smart-leading-net' ),
-			'smart_leading' => __( 'Always', 'smart-leading-net' ),
-			'in_house'      => '— —',
-			'agency'        => '— ' . __( 'Often vague', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
-			'feature'       => __( 'Finished in weeks, not months', 'smart-leading-net' ),
-			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
-			'in_house'      => '− ' . __( 'Varies', 'smart-leading-net' ),
-			'agency'        => '— ' . __( 'Unpredictable', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
 			'feature'       => __( 'You see the design before we build', 'smart-leading-net' ),
 			'smart_leading' => __( 'Always', 'smart-leading-net' ),
-			'in_house'      => '− ' . __( 'Sometimes', 'smart-leading-net' ),
-			'agency'        => '− ' . __( 'Sometimes', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
-			'feature'       => __( 'You own everything we create', 'smart-leading-net' ),
-			'smart_leading' => __( 'On final payment', 'smart-leading-net' ),
-			'in_house'      => __( 'Yes', 'smart-leading-net' ),
-			'agency'        => '− ' . __( 'Often unclear', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
-			'feature'       => __( 'Pay in stages, not all upfront', 'smart-leading-net' ),
-			'smart_leading' => __( 'Always', 'smart-leading-net' ),
-			'in_house'      => 'n/a',
-			'agency'        => '− ' . __( 'Varies', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
-			'feature'       => __( 'One person looking after your project', 'smart-leading-net' ),
-			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
-			'in_house'      => '− ' . __( 'Stretched thin', 'smart-leading-net' ),
-			'agency'        => '− ' . __( 'Often none', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
-			'feature'       => __( 'We work around your hours', 'smart-leading-net' ),
-			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
-			'in_house'      => __( 'Yes', 'smart-leading-net' ),
-			'agency'        => '— ' . __( 'No guarantee', 'smart-leading-net' ),
-			'active'        => true,
-		),
-		array(
-			'feature'       => __( 'Security set up from day one', 'smart-leading-net' ),
-			'smart_leading' => __( 'Always', 'smart-leading-net' ),
-			'in_house'      => '— ' . __( 'Sometimes', 'smart-leading-net' ),
-			'agency'        => '— ' . __( 'Extra cost', 'smart-leading-net' ),
+			'in_house'      => __( 'Sometimes', 'smart-leading-net' ),
+			'agency'        => __( 'Sometimes', 'smart-leading-net' ),
 			'active'        => true,
 		),
 		array(
 			'feature'       => __( 'Built to be found on Google', 'smart-leading-net' ),
 			'smart_leading' => __( 'Always', 'smart-leading-net' ),
-			'in_house'      => '— ' . __( 'Sometimes', 'smart-leading-net' ),
-			'agency'        => '— ' . __( 'Extra cost', 'smart-leading-net' ),
+			'in_house'      => __( 'Sometimes', 'smart-leading-net' ),
+			'agency'        => __( 'Extra cost', 'smart-leading-net' ),
 			'active'        => true,
 		),
 		array(
-			'feature'       => __( 'Free support after launch', 'smart-leading-net' ),
-			'smart_leading' => __( '30 days', 'smart-leading-net' ),
-			'in_house'      => 'n/a',
-			'agency'        => '— ' . __( 'Rarely', 'smart-leading-net' ),
+			'feature'       => __( 'Leads tracked by page and source', 'smart-leading-net' ),
+			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
+			'in_house'      => __( 'Rarely', 'smart-leading-net' ),
+			'agency'        => __( 'Rarely', 'smart-leading-net' ),
+			'active'        => true,
+		),
+		array(
+			'feature'       => __( 'Works with any platform', 'smart-leading-net' ),
+			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
+			'in_house'      => __( 'Limited to your skills', 'smart-leading-net' ),
+			'agency'        => __( 'Usually one platform', 'smart-leading-net' ),
+			'active'        => true,
+		),
+		array(
+			'feature'       => __( 'SEO and PPC team under one roof', 'smart-leading-net' ),
+			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
+			'in_house'      => __( 'No', 'smart-leading-net' ),
+			'agency'        => __( 'Separate providers', 'smart-leading-net' ),
+			'active'        => true,
+		),
+		array(
+			'feature'       => __( 'Security set up from day one', 'smart-leading-net' ),
+			'smart_leading' => __( 'Always', 'smart-leading-net' ),
+			'in_house'      => __( 'Sometimes', 'smart-leading-net' ),
+			'agency'        => __( 'Extra cost', 'smart-leading-net' ),
+			'active'        => true,
+		),
+		array(
+			'feature'       => __( 'One point of contact', 'smart-leading-net' ),
+			'smart_leading' => __( 'Yes', 'smart-leading-net' ),
+			'in_house'      => __( 'Stretched thin', 'smart-leading-net' ),
+			'agency'        => __( 'Often none', 'smart-leading-net' ),
+			'active'        => true,
+		),
+		array(
+			'feature'       => __( 'Help after launch', 'smart-leading-net' ),
+			'smart_leading' => __( 'Care plans', 'smart-leading-net' ),
+			'in_house'      => __( 'Varies', 'smart-leading-net' ),
+			'agency'        => __( 'Rarely', 'smart-leading-net' ),
 			'active'        => true,
 		),
 	);
@@ -1263,7 +1433,7 @@ function sln_get_wd_compare_rows( $post_id = null ) {
  */
 function sln_wd_default_benefits_section() {
 	return array(
-		'active' => true,
+		'active' => false,
 	);
 }
 
@@ -1347,10 +1517,11 @@ function sln_get_wd_benefits( $post_id = null ) {
  */
 function sln_wd_default_cases_section() {
 	return array(
-		'small_heading' => __( 'Our Work — Case Studies', 'smart-leading-net' ),
-		'main_heading'  => __( 'A few of the businesses we\'ve helped.', 'smart-leading-net' ),
-		'description'   => '',
-		'active'        => true,
+		'small_heading'    => '',
+		'main_heading'     => __( 'Websites that brought', 'smart-leading-net' ),
+		'highlighted_text' => __( 'real bookings', 'smart-leading-net' ),
+		'description'      => '',
+		'active'           => true,
 	);
 }
 
@@ -1362,30 +1533,21 @@ function sln_wd_default_cases_section() {
 function sln_wd_default_cases() {
 	return array(
 		array(
-			'client_name'        => __( 'USA Marble & Granite', 'smart-leading-net' ),
-			'industry'           => __( 'Home remodeling', 'smart-leading-net' ),
-			'metric_value'       => '64%',
-			'metric_description' => __( 'more enquiry requests after an outdated, slow site became their best source of new leads.', 'smart-leading-net' ),
-			'image_id'           => 0,
-			'project_url'        => '',
-			'active'             => true,
-		),
-		array(
-			'client_name'        => __( 'Dän Bakery & Cafe', 'smart-leading-net' ),
-			'industry'           => __( 'Local bakery & café', 'smart-leading-net' ),
-			'metric_value'       => '47%',
-			'metric_description' => __( 'more online visibility and bookings after we gave a much-loved local brand a website to match, ready for new locations.', 'smart-leading-net' ),
-			'image_id'           => 0,
-			'project_url'        => '',
-			'active'             => true,
-		),
-		array(
 			'client_name'        => __( 'NovaMed Urgent Care', 'smart-leading-net' ),
 			'industry'           => __( 'Urgent care clinic', 'smart-leading-net' ),
-			'metric_value'       => '56%',
-			'metric_description' => __( 'more appointments booked online after a booking-driven business stopped losing enquiries.', 'smart-leading-net' ),
+			'metric_value'       => '+658%',
+			'metric_description' => __( 'more clicks to book a visit (766 → 5,809, 2026 vs 2025) after a website rebuilt around patients.', 'smart-leading-net' ),
 			'image_id'           => 0,
-			'project_url'        => '',
+			'project_url'        => '/case-studies/novamed-urgent-care-website-design/',
+			'active'             => true,
+		),
+		array(
+			'client_name'        => __( 'Arynova Aesthetics', 'smart-leading-net' ),
+			'industry'           => __( 'Skin care clinic', 'smart-leading-net' ),
+			'metric_value'       => '+91%',
+			'metric_description' => __( 'more people tapped to call (33 → 63, 2026 vs 2025) after a new website and local SEO.', 'smart-leading-net' ),
+			'image_id'           => 0,
+			'project_url'        => '/case-studies/arynova-aesthetics/',
 			'active'             => true,
 		),
 	);
@@ -1441,7 +1603,7 @@ function sln_wd_default_pricing_section() {
 		'main_heading'     => __( 'Clear prices.', 'smart-leading-net' ),
 		'highlighted_text' => __( 'No pushy sales calls.', 'smart-leading-net' ),
 		'description'      => __( 'We tell you what things cost up front, because we\'re confident in the value. Pick the starting point that fits — we\'ll tailor the final quote to you.', 'smart-leading-net' ),
-		'active'           => true,
+		'active'           => false,
 	);
 }
 
@@ -1566,8 +1728,8 @@ function sln_get_wd_pricing_plans( $post_id = null ) {
 function sln_wd_default_care_section() {
 	return array(
 		'small_heading' => __( 'Website Care Plans', 'smart-leading-net' ),
-		'main_heading'  => __( 'We look after it, so you don\'t have to', 'smart-leading-net' ),
-		'description'   => __( 'A website needs a little regular attention to stay fast, safe, and working — much like a car needs servicing. Choose the level of care that suits you.', 'smart-leading-net' ),
+		'main_heading'  => __( 'Website maintenance, so you don\'t have to', 'smart-leading-net' ),
+		'description'   => __( 'A website needs regular care to stay fast, safe and working, much like a car needs servicing. Choose the level of help that suits you.', 'smart-leading-net' ),
 		'active'        => true,
 	);
 }
@@ -1581,45 +1743,43 @@ function sln_wd_default_care_plans() {
 	return array(
 		array(
 			'name'        => __( 'Essential Care', 'smart-leading-net' ),
-			'price'       => __( '$79/month', 'smart-leading-net' ),
-			'description' => __( 'Regular backups, security checks, and software updates, plus quick help if something goes wrong. Peace of mind that your site is protected.', 'smart-leading-net' ),
+			'price'       => '',
+			'description' => __( 'Backups, updates and security checks that keep your site protected.', 'smart-leading-net' ),
 			'features'    => array(
 				__( 'Regular backups', 'smart-leading-net' ),
 				__( 'Security checks and software updates', 'smart-leading-net' ),
-				__( 'Quick help if something goes wrong', 'smart-leading-net' ),
-				__( 'Peace of mind that your site is protected', 'smart-leading-net' ),
+				__( 'Help if something goes wrong', 'smart-leading-net' ),
 			),
-			'button_text' => __( 'Book Care', 'smart-leading-net' ),
+			'button_text' => __( 'Ask About Care Plans', 'smart-leading-net' ),
 			'button_url'  => '#wd-contact',
 			'is_popular'  => false,
 			'active'      => true,
 		),
 		array(
 			'name'        => __( 'Plus Care', 'smart-leading-net' ),
-			'price'       => __( '$149/month', 'smart-leading-net' ),
-			'description' => __( 'Everything in Essential, plus a set number of hours each month for changes and improvements, and priority help if your site ever goes down.', 'smart-leading-net' ),
+			'price'       => '',
+			'description' => __( 'Everything in Essential, plus monthly time for changes and priority help.', 'smart-leading-net' ),
 			'features'    => array(
 				__( 'Everything in Essential Care', 'smart-leading-net' ),
-				__( 'Monthly hours for changes and improvements', 'smart-leading-net' ),
+				__( 'Monthly time for changes and improvements', 'smart-leading-net' ),
 				__( 'Priority help if your site goes down', 'smart-leading-net' ),
 			),
-			'button_text' => __( 'Book Care', 'smart-leading-net' ),
+			'button_text' => __( 'Ask About Care Plans', 'smart-leading-net' ),
 			'button_url'  => '#wd-contact',
 			'is_popular'  => true,
 			'active'      => true,
 		),
 		array(
 			'name'        => __( 'Complete Care', 'smart-leading-net' ),
-			'price'       => __( '$249/month', 'smart-leading-net' ),
-			'description' => __( 'Everything in Plus, plus round-the-clock monitoring, regular check-ups, a monthly report on how your site is performing, and a monthly call with your project manager.', 'smart-leading-net' ),
+			'price'       => '',
+			'description' => __( 'Everything in Plus, plus monitoring and a monthly look at how your site performs.', 'smart-leading-net' ),
 			'features'    => array(
 				__( 'Everything in Plus Care', 'smart-leading-net' ),
 				__( 'Round-the-clock monitoring', 'smart-leading-net' ),
-				__( 'Regular check-ups', 'smart-leading-net' ),
 				__( 'Monthly performance report', 'smart-leading-net' ),
 				__( 'Monthly call with your project manager', 'smart-leading-net' ),
 			),
-			'button_text' => __( 'Book Care', 'smart-leading-net' ),
+			'button_text' => __( 'Ask About Care Plans', 'smart-leading-net' ),
 			'button_url'  => '#wd-contact',
 			'is_popular'  => false,
 			'active'      => true,
@@ -1674,9 +1834,9 @@ function sln_get_wd_care_plans( $post_id = null ) {
 function sln_wd_default_faq_section() {
 	return array(
 		'small_heading'    => __( 'Common Questions', 'smart-leading-net' ),
-		'main_heading'     => __( 'We\'ve answered the questions', 'smart-leading-net' ),
-		'highlighted_text' => __( 'we hear most', 'smart-leading-net' ),
-		'description'      => __( 'Straight answers to common questions about websites, pricing, timelines, and how we work.', 'smart-leading-net' ),
+		'main_heading'     => __( 'Web development FAQs,', 'smart-leading-net' ),
+		'highlighted_text' => __( 'answered', 'smart-leading-net' ),
+		'description'      => __( 'Straight answers to common questions about websites, platforms and how we work.', 'smart-leading-net' ),
 		'active'           => true,
 	);
 }
@@ -1689,53 +1849,53 @@ function sln_wd_default_faq_section() {
 function sln_wd_default_faq_items() {
 	return array(
 		array(
-			'question' => __( 'What\'s the difference between web design and web development?', 'smart-leading-net' ),
-			'answer'   => __( 'Think of it like building a house. Design is what it looks like — the colours, layout, and style. Development is what makes it actually work — the buttons, forms, and pages all doing their job. We handle both, so you get a site that looks great and works perfectly.', 'smart-leading-net' ),
-			'active'   => true,
-		),
-		array(
 			'question' => __( 'How much does a website cost?', 'smart-leading-net' ),
-			'answer'   => __( 'Our starter websites begin from $1,200+ for a simple 5–8 page site, with larger custom sites from $2,800+ and online stores from $3,500+. Every project gets a fixed quote within 24 hours — no vague estimates or surprise add-ons at the end.', 'smart-leading-net' ),
+			'answer'   => __( 'It depends on the number of pages, the features you need and the platform. After a short call about your goals, we send a quote for your project.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 		array(
-			'question' => __( 'How long does it take?', 'smart-leading-net' ),
-			'answer'   => __( 'Most websites go live in 3–6 weeks depending on size and complexity. A starter site typically takes 2–3 weeks, larger custom sites 3–5 weeks, and online stores 4–6 weeks. You always get a clear timeline in your quote before any work begins.', 'smart-leading-net' ),
+			'question' => __( 'How long does it take to build a website?', 'smart-leading-net' ),
+			'answer'   => __( 'A small business site is quicker than a large store or custom build. You get a timeline with your quote, and we keep you updated at every step.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 		array(
-			'question' => __( 'Will I own my website?', 'smart-leading-net' ),
-			'answer'   => __( 'Yes. Once your final payment is made, you own all files, content, and assets we create for you. We never hold your site hostage — you can take it anywhere, anytime.', 'smart-leading-net' ),
+			'question' => __( 'What\'s the difference between web design and web development?', 'smart-leading-net' ),
+			'answer'   => __( 'Design is how your site looks: colours, layout and style. Development is what makes it work: pages, forms, booking and checkout. We handle both, so they work together.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 		array(
-			'question' => __( 'Do I really need ongoing "website care"?', 'smart-leading-net' ),
-			'answer'   => __( 'We strongly recommend it. Websites need regular updates, backups, and security checks to stay fast and safe — much like a car needs servicing. Our care plans start at $79/month and handle all of that for you, so you never worry about downtime or missed updates.', 'smart-leading-net' ),
+			'question' => __( 'Which platform should I choose?', 'smart-leading-net' ),
+			'answer'   => __( 'WordPress suits most service businesses, Shopify and WooCommerce suit online stores, and custom code suits special features. We recommend one based on your goals and budget.', 'smart-leading-net' ),
+			'active'   => true,
+		),
+		array(
+			'question' => __( 'Do you build mobile apps too?', 'smart-leading-net' ),
+			'answer'   => __( 'Yes. We can build a simple app for your customers that works alongside your website.', 'smart-leading-net' ),
+			'active'   => true,
+		),
+		array(
+			'question' => __( 'Can you redesign my site without hurting my Google rankings?', 'smart-leading-net' ),
+			'answer'   => __( 'Yes. We keep or redirect every URL, carry over titles and content, and check Search Console after launch.', 'smart-leading-net' ),
+			'active'   => true,
+		),
+		array(
+			'question' => __( 'Can you move my site from Wix or Squarespace?', 'smart-leading-net' ),
+			'answer'   => __( 'Yes. We move your pages, content and images, and redirect old links so you keep your rankings.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 		array(
 			'question' => __( 'Will my site work on phones?', 'smart-leading-net' ),
-			'answer'   => __( 'Absolutely. Every site we build is fully responsive — it looks and works perfectly on phones, tablets, laptops, and desktops. Mobile-friendly design is built in from day one, not added as an afterthought.', 'smart-leading-net' ),
+			'answer'   => __( 'Yes. Every site is designed for phones first, then tablets and desktops.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 		array(
-			'question' => __( 'What does "website security" actually mean for me?', 'smart-leading-net' ),
-			'answer'   => __( 'It means your site and your customers\' data are protected from hackers, malware, and downtime. We set up SSL certificates, security plugins, regular backups, and monitoring from launch day — so you and your visitors can trust your site.', 'smart-leading-net' ),
+			'question' => __( 'Do I need ongoing website care?', 'smart-leading-net' ),
+			'answer'   => __( 'We recommend it. Websites need updates, backups and security checks to stay fast and safe. Our care plans handle that for you.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 		array(
-			'question' => __( 'What is an "accessible" website, and do I need one?', 'smart-leading-net' ),
-			'answer'   => __( 'An accessible website is one that people with disabilities can use easily — clear text, proper contrast, keyboard navigation, and screen-reader support. It\'s good practice, often a legal requirement in many industries, and it means you don\'t turn away potential customers.', 'smart-leading-net' ),
-			'active'   => true,
-		),
-		array(
-			'question' => __( 'Can you redesign my current site without hurting my Google ranking?', 'smart-leading-net' ),
-			'answer'   => __( 'Yes. We follow SEO-safe redesign practices — preserving your existing URLs, redirects, meta data, and content structure so your Google rankings are protected throughout the rebuild. Many clients see improved rankings after launch because the new site is faster and better structured.', 'smart-leading-net' ),
-			'active'   => true,
-		),
-		array(
-			'question' => __( 'What happens if my website goes down or gets hacked?', 'smart-leading-net' ),
-			'answer'   => __( 'If you\'re on a care plan, we respond quickly — restoring from backup, fixing the issue, and getting you back online. Complete Care clients get round-the-clock monitoring so we often catch problems before you notice. Even without a care plan, we\'re available to help on an hourly basis.', 'smart-leading-net' ),
+			'question' => __( 'What does "website security" mean for me?', 'smart-leading-net' ),
+			'answer'   => __( 'Your site and your customers\' data are protected with SSL, updates, backups and monitoring.', 'smart-leading-net' ),
 			'active'   => true,
 		),
 	);
@@ -1790,30 +1950,26 @@ function sln_wd_default_final() {
 		'small_heading'       => __( 'Contact Us', 'smart-leading-net' ),
 		'main_heading'        => __( 'Ready for a website', 'smart-leading-net' ),
 		'highlighted_text'    => __( 'that works?', 'smart-leading-net' ),
-		'description'         => __( 'Tell us about your project. No commitment and no pressure — just honest advice and a clear, tailored quote within one business day.', 'smart-leading-net' ),
+		'description'         => __( 'Tell us about your project. No pressure, just honest advice and a quote that fits what you need.', 'smart-leading-net' ),
 		'benefits'            => array(
 			array(
-				'text'   => __( 'A clear quote within 24 hours', 'smart-leading-net' ),
+				'text'   => __( 'Honest advice on the right platform', 'smart-leading-net' ),
 				'active' => true,
 			),
 			array(
-				'text'   => __( 'A written agreement before any work begins', 'smart-leading-net' ),
+				'text'   => __( 'We review your current website first', 'smart-leading-net' ),
 				'active' => true,
 			),
 			array(
-				'text'   => __( 'Pay in stages — never one big lump sum upfront', 'smart-leading-net' ),
+				'text'   => __( 'Built to bring leads, tracked in Lead Analytics', 'smart-leading-net' ),
 				'active' => true,
 			),
 			array(
-				'text'   => __( 'We reply during your business hours', 'smart-leading-net' ),
-				'active' => true,
-			),
-			array(
-				'text'   => __( 'You own your website and files once it\'s paid for', 'smart-leading-net' ),
+				'text'   => __( 'One point of contact for your project', 'smart-leading-net' ),
 				'active' => true,
 			),
 		),
-		'form_heading'        => __( 'Send us your project', 'smart-leading-net' ),
+		'form_heading'        => __( 'Tell us about your project', 'smart-leading-net' ),
 		'name_label'          => __( 'Your name', 'smart-leading-net' ),
 		'name_placeholder'    => __( 'Enter your name', 'smart-leading-net' ),
 		'email_label'         => __( 'Email', 'smart-leading-net' ),
@@ -1822,14 +1978,14 @@ function sln_wd_default_final() {
 		'website_placeholder' => __( 'https://yourwebsite.com', 'smart-leading-net' ),
 		'country_label'       => __( 'Country', 'smart-leading-net' ),
 		'country_placeholder' => __( 'Select your country', 'smart-leading-net' ),
-		'need_label'          => __( 'What you need', 'smart-leading-net' ),
+		'need_label'          => __( 'What do you need?', 'smart-leading-net' ),
 		'need_options'        => sln_wd_default_need_options(),
 		'budget_label'        => __( 'Budget range', 'smart-leading-net' ),
 		'budget_options'      => sln_wd_default_budget_options(),
 		'message_label'       => __( 'A few words about your project', 'smart-leading-net' ),
 		'message_placeholder' => __( 'Tell us about your goals, features, and any other details...', 'smart-leading-net' ),
-		'submit_text'         => __( 'Send my free quote', 'smart-leading-net' ),
-		'form_note'           => __( 'No spam. No commitment. We reply within 24 hours.', 'smart-leading-net' ),
+		'submit_text'         => __( 'Get My Free Website Quote', 'smart-leading-net' ),
+		'form_note'           => '',
 		'thank_you_url'       => '/thank-you/',
 		'countries'           => sln_wd_default_countries(),
 		'active'              => true,

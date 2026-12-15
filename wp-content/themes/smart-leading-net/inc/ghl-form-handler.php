@@ -472,11 +472,12 @@ function sln_wd_form_submit_handler() {
 		);
 	}
 
-	if ( '' === trim( $message ) ) {
+	// The short hero form asks what they need; a longer form may send a message instead.
+	if ( '' === trim( $message ) && '' === trim( $need ) ) {
 		wp_send_json(
 			array(
 				'success' => false,
-				'message' => __( 'Please tell us a few words about your project.', 'smart-leading-net' ),
+				'message' => __( 'Please choose what you need.', 'smart-leading-net' ),
 			),
 			400
 		);

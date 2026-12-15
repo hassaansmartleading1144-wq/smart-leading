@@ -28,9 +28,31 @@ if ( ! sln_wd_row_is_active( $section ) || empty( $extras ) ) {
 			<?php endif; ?>
 
 			<ul class="wd-extras__grid">
-				<?php foreach ( $extras as $extra ) : ?>
-					<li class="wd-extras__item">
-						<span class="wd-extras__bullet" aria-hidden="true">+</span>
+				<?php
+				$extra_icons = array(
+					'track'     => 'chart',
+					'analytic'  => 'chart',
+					'mobile'    => 'mobile',
+					'app'       => 'mobile',
+					'report'    => 'report',
+					'personal'  => 'personal',
+					'integrat'  => 'integrate',
+					'automat'   => 'integrate',
+				);
+				?>
+				<?php foreach ( $extras as $extra_index => $extra ) : ?>
+					<?php
+					$extra_key   = 'generic';
+					$extra_title = strtolower( (string) ( $extra['title'] ?? '' ) );
+					foreach ( $extra_icons as $needle => $icon ) {
+						if ( false !== strpos( $extra_title, $needle ) ) {
+							$extra_key = $icon;
+							break;
+						}
+					}
+					?>
+					<li class="wd-extras__item" style="--wd-i: <?php echo esc_attr( (string) $extra_index ); ?>">
+						<span class="wd-extras__bullet wd-extras__icon" aria-hidden="true"><?php sln_wd_render_icon( absint( $extra['icon_id'] ?? 0 ), $extra_key ); ?></span>
 						<div>
 							<?php if ( ! empty( $extra['title'] ) ) : ?>
 								<h3 class="wd-extras__item-title"><?php echo esc_html( $extra['title'] ); ?></h3>

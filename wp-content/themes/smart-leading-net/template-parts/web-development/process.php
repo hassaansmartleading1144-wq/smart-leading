@@ -39,14 +39,14 @@ if ( ! sln_wd_row_is_active( $section ) || empty( $stages ) ) {
 		<div class="wd-process__grid" data-wd-process>
 			<?php foreach ( $stages as $index => $stage ) : ?>
 				<?php $steps = is_array( $stage['steps'] ?? null ) ? $stage['steps'] : array(); ?>
-				<article class="wd-process__col wd-animate">
+				<article class="wd-process__col wd-animate" style="--wd-col: <?php echo esc_attr( (string) $index ); ?>">
 					<div class="wd-process__col-head">
 						<div class="wd-process__stage"><?php echo esc_html( $stage['number'] ?? '' ); ?> <?php echo esc_html( $stage['title'] ?? '' ); ?></div>
 					</div>
 					<?php if ( ! empty( $steps ) ) : ?>
 						<ol class="wd-process__steps">
-							<?php foreach ( $steps as $step ) : ?>
-								<li class="wd-process__step">
+							<?php foreach ( $steps as $step_index => $step ) : ?>
+								<li class="wd-process__step" style="--wd-i: <?php echo esc_attr( (string) $step_index ); ?>">
 									<span class="wd-process__step-num"><?php echo esc_html( $step['number'] ?? '' ); ?></span>
 									<div>
 										<strong class="wd-process__step-title"><?php echo esc_html( $step['title'] ?? '' ); ?></strong>

@@ -3,6 +3,8 @@
  * Homepage case studies — a fanned row of project cards. Hover (or focus)
  * a card to see its headline number, the project name and what grew.
  * Data: sln_home_case_studies() (inc/home-helpers.php).
+ * Also used by the Web Development page, which passes its own cases and heading
+ * ($args: cases, heading, accent, id).
  * Styles: assets/css/home-cases.css · Motion: assets/js/home-cases.js
  *
  * @package Smart_Leading_Net
@@ -12,7 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$cases = function_exists( 'sln_home_case_studies' ) ? sln_home_case_studies( 5 ) : array();
+$cases   = $args['cases'] ?? ( function_exists( 'sln_home_case_studies' ) ? sln_home_case_studies( 5 ) : array() );
+$heading = $args['heading'] ?? __( 'Real businesses.', 'smart-leading-net' );
+$accent  = $args['accent'] ?? __( 'Real numbers.', 'smart-leading-net' );
 
 if ( ! $cases ) {
 	return;
@@ -24,16 +28,18 @@ $total   = count( $cases );
 $middle  = ( $total - 1 ) / 2;
 ?>
 
-<section class="home-cases" aria-labelledby="home-cases-heading">
+<section class="home-cases"<?php echo empty( $args['id'] ) ? '' : ' id="' . esc_attr( $args['id'] ) . '"'; ?> aria-labelledby="home-cases-heading">
 	<div class="home-cases__band" aria-hidden="true"></div>
 
 	<div class="sls-container">
 		<div class="home-cases__head">
 			<div data-home-reveal>
-				<p class="home-eyebrow home-eyebrow--light"><?php esc_html_e( 'Case studies', 'smart-leading-net' ); ?></p>
+				<?php if ( empty( $args['heading'] ) ) : ?>
+					<p class="home-eyebrow home-eyebrow--light"><?php esc_html_e( 'Case studies', 'smart-leading-net' ); ?></p>
+				<?php endif; ?>
 				<h2 id="home-cases-heading" class="home-section-head__title home-cases__title">
-					<?php esc_html_e( 'Real businesses.', 'smart-leading-net' ); ?>
-					<span class="home-cases__accent"><?php esc_html_e( 'Real numbers.', 'smart-leading-net' ); ?></span>
+					<?php echo esc_html( $heading ); ?>
+					<span class="home-cases__accent"><?php echo esc_html( $accent ); ?></span>
 				</h2>
 			</div>
 			<a class="home-cases__all" href="<?php echo esc_url( $hub_url ); ?>" data-home-reveal style="--reveal-delay: 120ms">

@@ -14,48 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$logos = function_exists( 'sln_get_credibility_logos' ) ? sln_get_credibility_logos() : array();
-
-// Not shown on the homepage (still listed in the Credibility settings for the Portfolio page).
-$hidden_files = array( 'smile4ever-logo2.webp', 'cb_logo.webp', 'MIC-Logo_.webp', 'glowup-dentistry.webp' );
-$logos        = array_values(
-	array_filter(
-		$logos,
-		static function ( $logo ) use ( $hidden_files ) {
-			return ! in_array( $logo['file'] ?? '', $hidden_files, true );
-		}
-	)
-);
-
-// Project and case study clients missing from the Credibility list.
-$extra_logos = array(
-	array( 'url' => content_url( 'uploads/2026/12/usa-marble-and-granite-logo.webp' ), 'alt' => 'USA Marble and Granite' ),
-	array( 'url' => content_url( 'uploads/2026/10/kitchen-cabinet-design.webp' ), 'alt' => 'Kitchen Cabinet Design' ),
-	array( 'url' => SLN_THEME_URI . '/assets/images/clients/icon-kitchen-bath.webp', 'alt' => 'Icon Kitchen & Bath' ),
-);
-foreach ( $extra_logos as $k => $extra ) {
-	// Spread the additions through the rows instead of bunching them at the end.
-	array_splice( $logos, min( count( $logos ), 3 + $k * 8 ), 0, array( $extra ) );
-}
+$logos = function_exists( 'sln_client_logos' ) ? sln_client_logos() : array();
 
 if ( ! $logos ) {
 	return;
 }
-
-// Readable names from file-based alt text ("Badger Granite Logo" -> "Badger Granite").
-foreach ( $logos as &$logo ) {
-	$logo['alt'] = trim( preg_replace( '/\s+(logo\d*|log|ogo)\s*$/i', '', (string) $logo['alt'] ) );
-	$fixes       = array(
-		'Badger Cabinest'     => 'Badger Cabinets',
-		'Cabinetsmke'         => 'Cabinets MKE',
-		'NoveMed Urgent'      => 'NovaMed Urgent Care',
-		'Novemed Womens Care' => 'NovaMed Women\'s Care',
-		'Sams'                => 'Sam\'s Flooring',
-		'South Shore'         => 'South Shore Dentistry',
-	);
-	$logo['alt'] = $fixes[ $logo['alt'] ] ?? $logo['alt'];
-}
-unset( $logo );
 
 $half = (int) ceil( count( $logos ) / 2 );
 $rows = array_filter( array( array_slice( $logos, 0, $half ), array_slice( $logos, $half ) ) );

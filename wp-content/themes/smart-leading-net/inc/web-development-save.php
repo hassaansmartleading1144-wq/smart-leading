@@ -202,6 +202,9 @@ function sln_wd_save_meta( $post_id, $post ) {
 	sln_wd_save_care_meta( $post_id );
 	sln_wd_save_faq_meta( $post_id );
 	sln_wd_save_final_meta( $post_id );
+
+	// What is saved from now on is the new copy, so show it.
+	update_post_meta( $post_id, SLN_WD_COPY_META, SLN_WD_COPY_VERSION );
 }
 
 /**
