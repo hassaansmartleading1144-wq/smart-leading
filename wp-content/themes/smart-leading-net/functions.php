@@ -147,6 +147,7 @@ require SLN_THEME_DIR . '/inc/home-pages-seed.php';
 require SLN_THEME_DIR . '/inc/content-sync.php';
 require SLN_THEME_DIR . '/inc/content-sync-founders.php';
 require SLN_THEME_DIR . '/inc/content-sync-2026-12-07.php';
+require SLN_THEME_DIR . '/inc/content-sync-2026-12-16.php';
 require SLN_THEME_DIR . '/inc/seo-meta-sync.php';
 require SLN_THEME_DIR . '/inc/mega-menu.php';
 
