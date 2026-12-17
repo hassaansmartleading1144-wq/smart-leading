@@ -1,0 +1,715 @@
+{
+    "note": "Catazilo landing page + policy sections, 17 Dec 2026. Applied by inc/content-sync-2026-12-17.php.",
+    "images": [
+        {
+            "local_id": 685,
+            "file": "2026/12/catazilo-logo.webp",
+            "title": "Catazilo logo",
+            "alt": "Catazilo logo",
+            "mime": "image/webp",
+            "meta": {
+                "width": 640,
+                "height": 234,
+                "file": "2026/12/catazilo-logo.webp",
+                "filesize": 24924,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-logo-300x110.webp",
+                        "width": 300,
+                        "height": 110,
+                        "mime-type": "image/webp",
+                        "filesize": 5752
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-logo-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 3074
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 686,
+            "file": "2026/12/catazilo-icon.webp",
+            "title": "Catazilo icon",
+            "alt": "Catazilo icon",
+            "mime": "image/webp",
+            "meta": {
+                "width": 256,
+                "height": 256,
+                "file": "2026/12/catazilo-icon.webp",
+                "filesize": 11758,
+                "sizes": {
+                    "thumbnail": {
+                        "file": "catazilo-icon-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 3744
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 687,
+            "file": "2026/12/catazilo-front-catalog.webp",
+            "title": "Catazilo frontend product catalog",
+            "alt": "Catazilo product catalog on a WordPress site with brand, category, tag and color filters beside product cards with Get a quote buttons",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1600,
+                "height": 823,
+                "file": "2026/12/catazilo-front-catalog.webp",
+                "filesize": 32438,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-front-catalog-300x154.webp",
+                        "width": 300,
+                        "height": 154,
+                        "mime-type": "image/webp",
+                        "filesize": 4032
+                    },
+                    "large": {
+                        "file": "catazilo-front-catalog-1024x527.webp",
+                        "width": 1024,
+                        "height": 527,
+                        "mime-type": "image/webp",
+                        "filesize": 19556
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-front-catalog-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 1934
+                    },
+                    "medium_large": {
+                        "file": "catazilo-front-catalog-768x395.webp",
+                        "width": 768,
+                        "height": 395,
+                        "mime-type": "image/webp",
+                        "filesize": 13600
+                    },
+                    "1536x1536": {
+                        "file": "catazilo-front-catalog-1536x790.webp",
+                        "width": 1536,
+                        "height": 790,
+                        "mime-type": "image/webp",
+                        "filesize": 32702
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-front-catalog-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 21950
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-front-catalog-800x412.webp",
+                        "width": 800,
+                        "height": 412,
+                        "mime-type": "image/webp",
+                        "filesize": 14786
+                    },
+                    "catazilo_gallery": {
+                        "file": "catazilo-front-catalog-1200x617.webp",
+                        "width": 1200,
+                        "height": 617,
+                        "mime-type": "image/webp",
+                        "filesize": 24360
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 688,
+            "file": "2026/12/catazilo-front-product.webp",
+            "title": "Catazilo single product page",
+            "alt": "Catazilo single product page showing a gallery, attributes, SKU, brand and Get a quote and Check availability buttons",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1600,
+                "height": 823,
+                "file": "2026/12/catazilo-front-product.webp",
+                "filesize": 20170,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-front-product-300x154.webp",
+                        "width": 300,
+                        "height": 154,
+                        "mime-type": "image/webp",
+                        "filesize": 2274
+                    },
+                    "large": {
+                        "file": "catazilo-front-product-1024x527.webp",
+                        "width": 1024,
+                        "height": 527,
+                        "mime-type": "image/webp",
+                        "filesize": 12620
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-front-product-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 1564
+                    },
+                    "medium_large": {
+                        "file": "catazilo-front-product-768x395.webp",
+                        "width": 768,
+                        "height": 395,
+                        "mime-type": "image/webp",
+                        "filesize": 8460
+                    },
+                    "1536x1536": {
+                        "file": "catazilo-front-product-1536x790.webp",
+                        "width": 1536,
+                        "height": 790,
+                        "mime-type": "image/webp",
+                        "filesize": 20556
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-front-product-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 13512
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-front-product-800x412.webp",
+                        "width": 800,
+                        "height": 412,
+                        "mime-type": "image/webp",
+                        "filesize": 9272
+                    },
+                    "catazilo_gallery": {
+                        "file": "catazilo-front-product-1200x617.webp",
+                        "width": 1200,
+                        "height": 617,
+                        "mime-type": "image/webp",
+                        "filesize": 15316
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 689,
+            "file": "2026/12/catazilo-admin-dashboard.webp",
+            "title": "Catazilo admin dashboard",
+            "alt": "Catazilo settings dashboard in WordPress admin showing product, category, brand, tag and attribute counts",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1600,
+                "height": 900,
+                "file": "2026/12/catazilo-admin-dashboard.webp",
+                "filesize": 53714,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-admin-dashboard-300x169.webp",
+                        "width": 300,
+                        "height": 169,
+                        "mime-type": "image/webp",
+                        "filesize": 6028
+                    },
+                    "large": {
+                        "file": "catazilo-admin-dashboard-1024x576.webp",
+                        "width": 1024,
+                        "height": 576,
+                        "mime-type": "image/webp",
+                        "filesize": 31708
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-admin-dashboard-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 2262
+                    },
+                    "medium_large": {
+                        "file": "catazilo-admin-dashboard-768x432.webp",
+                        "width": 768,
+                        "height": 432,
+                        "mime-type": "image/webp",
+                        "filesize": 21392
+                    },
+                    "1536x1536": {
+                        "file": "catazilo-admin-dashboard-1536x864.webp",
+                        "width": 1536,
+                        "height": 864,
+                        "mime-type": "image/webp",
+                        "filesize": 53530
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-admin-dashboard-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 31428
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-admin-dashboard-800x450.webp",
+                        "width": 800,
+                        "height": 450,
+                        "mime-type": "image/webp",
+                        "filesize": 23782
+                    },
+                    "catazilo_gallery": {
+                        "file": "catazilo-admin-dashboard-1200x675.webp",
+                        "width": 1200,
+                        "height": 675,
+                        "mime-type": "image/webp",
+                        "filesize": 39984
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 690,
+            "file": "2026/12/catazilo-admin-products.webp",
+            "title": "Catazilo products list",
+            "alt": "Catazilo All Products screen in WordPress admin with image, SKU, tags, brands and categories columns",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1600,
+                "height": 900,
+                "file": "2026/12/catazilo-admin-products.webp",
+                "filesize": 51698,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-admin-products-300x169.webp",
+                        "width": 300,
+                        "height": 169,
+                        "mime-type": "image/webp",
+                        "filesize": 5574
+                    },
+                    "large": {
+                        "file": "catazilo-admin-products-1024x576.webp",
+                        "width": 1024,
+                        "height": 576,
+                        "mime-type": "image/webp",
+                        "filesize": 30376
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-admin-products-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 2154
+                    },
+                    "medium_large": {
+                        "file": "catazilo-admin-products-768x432.webp",
+                        "width": 768,
+                        "height": 432,
+                        "mime-type": "image/webp",
+                        "filesize": 21028
+                    },
+                    "1536x1536": {
+                        "file": "catazilo-admin-products-1536x864.webp",
+                        "width": 1536,
+                        "height": 864,
+                        "mime-type": "image/webp",
+                        "filesize": 52286
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-admin-products-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 29174
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-admin-products-800x450.webp",
+                        "width": 800,
+                        "height": 450,
+                        "mime-type": "image/webp",
+                        "filesize": 22950
+                    },
+                    "catazilo_gallery": {
+                        "file": "catazilo-admin-products-1200x675.webp",
+                        "width": 1200,
+                        "height": 675,
+                        "mime-type": "image/webp",
+                        "filesize": 39074
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 691,
+            "file": "2026/12/catazilo-admin-card-designs.webp",
+            "title": "Catazilo product card designs",
+            "alt": "Catazilo catalog settings with four product card designs: Minimal, Modern Commerce, Editorial and Showcase",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1600,
+                "height": 900,
+                "file": "2026/12/catazilo-admin-card-designs.webp",
+                "filesize": 56890,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-admin-card-designs-300x169.webp",
+                        "width": 300,
+                        "height": 169,
+                        "mime-type": "image/webp",
+                        "filesize": 6772
+                    },
+                    "large": {
+                        "file": "catazilo-admin-card-designs-1024x576.webp",
+                        "width": 1024,
+                        "height": 576,
+                        "mime-type": "image/webp",
+                        "filesize": 34200
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-admin-card-designs-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 2880
+                    },
+                    "medium_large": {
+                        "file": "catazilo-admin-card-designs-768x432.webp",
+                        "width": 768,
+                        "height": 432,
+                        "mime-type": "image/webp",
+                        "filesize": 24494
+                    },
+                    "1536x1536": {
+                        "file": "catazilo-admin-card-designs-1536x864.webp",
+                        "width": 1536,
+                        "height": 864,
+                        "mime-type": "image/webp",
+                        "filesize": 57812
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-admin-card-designs-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 37864
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-admin-card-designs-800x450.webp",
+                        "width": 800,
+                        "height": 450,
+                        "mime-type": "image/webp",
+                        "filesize": 26010
+                    },
+                    "catazilo_gallery": {
+                        "file": "catazilo-admin-card-designs-1200x675.webp",
+                        "width": 1200,
+                        "height": 675,
+                        "mime-type": "image/webp",
+                        "filesize": 43210
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 692,
+            "file": "2026/12/catazilo-admin-import.webp",
+            "title": "Catazilo CSV import and export",
+            "alt": "Catazilo Import / Export screen with CSV export, a five-step import and a demo CSV download",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1600,
+                "height": 900,
+                "file": "2026/12/catazilo-admin-import.webp",
+                "filesize": 54688,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-admin-import-300x169.webp",
+                        "width": 300,
+                        "height": 169,
+                        "mime-type": "image/webp",
+                        "filesize": 5420
+                    },
+                    "large": {
+                        "file": "catazilo-admin-import-1024x576.webp",
+                        "width": 1024,
+                        "height": 576,
+                        "mime-type": "image/webp",
+                        "filesize": 31716
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-admin-import-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 2296
+                    },
+                    "medium_large": {
+                        "file": "catazilo-admin-import-768x432.webp",
+                        "width": 768,
+                        "height": 432,
+                        "mime-type": "image/webp",
+                        "filesize": 21378
+                    },
+                    "1536x1536": {
+                        "file": "catazilo-admin-import-1536x864.webp",
+                        "width": 1536,
+                        "height": 864,
+                        "mime-type": "image/webp",
+                        "filesize": 54060
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-admin-import-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 35692
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-admin-import-800x450.webp",
+                        "width": 800,
+                        "height": 450,
+                        "mime-type": "image/webp",
+                        "filesize": 23688
+                    },
+                    "catazilo_gallery": {
+                        "file": "catazilo-admin-import-1200x675.webp",
+                        "width": 1200,
+                        "height": 675,
+                        "mime-type": "image/webp",
+                        "filesize": 39766
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        },
+        {
+            "local_id": 696,
+            "file": "2026/12/catazilo-og.webp",
+            "title": "Catazilo social sharing image",
+            "alt": "Catazilo: product catalogs for WordPress, no WooCommerce",
+            "mime": "image/webp",
+            "meta": {
+                "width": 1200,
+                "height": 630,
+                "file": "2026/12/catazilo-og.webp",
+                "filesize": 33804,
+                "sizes": {
+                    "medium": {
+                        "file": "catazilo-og-300x158.webp",
+                        "width": 300,
+                        "height": 158,
+                        "mime-type": "image/webp",
+                        "filesize": 6270
+                    },
+                    "large": {
+                        "file": "catazilo-og-1024x538.webp",
+                        "width": 1024,
+                        "height": 538,
+                        "mime-type": "image/webp",
+                        "filesize": 27552
+                    },
+                    "thumbnail": {
+                        "file": "catazilo-og-150x150.webp",
+                        "width": 150,
+                        "height": 150,
+                        "mime-type": "image/webp",
+                        "filesize": 2776
+                    },
+                    "medium_large": {
+                        "file": "catazilo-og-768x403.webp",
+                        "width": 768,
+                        "height": 403,
+                        "mime-type": "image/webp",
+                        "filesize": 19748
+                    },
+                    "sln-blog-featured": {
+                        "file": "catazilo-og-1200x520.webp",
+                        "width": 1200,
+                        "height": 520,
+                        "mime-type": "image/webp",
+                        "filesize": 35374
+                    },
+                    "catazilo_card": {
+                        "file": "catazilo-og-800x420.webp",
+                        "width": 800,
+                        "height": 420,
+                        "mime-type": "image/webp",
+                        "filesize": 20620
+                    }
+                },
+                "image_meta": {
+                    "aperture": "0",
+                    "credit": "",
+                    "camera": "",
+                    "caption": "",
+                    "created_timestamp": "0",
+                    "copyright": "",
+                    "focal_length": "0",
+                    "iso": "0",
+                    "shutter_speed": "0",
+                    "title": "",
+                    "orientation": "0",
+                    "keywords": [],
+                    "alt": ""
+                }
+            }
+        }
+    ],
+    "pages": [
+        {
+            "path": "plugins",
+            "slug": "plugins",
+            "parent": "",
+            "title": "Plugins",
+            "template": "default",
+            "content": ""
+        },
+        {
+            "path": "plugins/catazilo",
+            "slug": "catazilo",
+            "parent": "plugins",
+            "title": "Catazilo – Product Catalog Manager",
+            "template": "plugin-page-template.php",
+            "excerpt": "Create beautiful WordPress product catalogs with Catazilo. Features include advanced filters, product galleries, customizable layouts, and quote requests.",
+            "content": "<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-hero\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-hero\"><!-- wp:columns {\"className\":\"pl-hero__grid\"} -->\n<div class=\"wp-block-columns pl-hero__grid\"><!-- wp:column {\"className\":\"pl-hero__copy\"} -->\n<div class=\"wp-block-column pl-hero__copy\"><!-- wp:image {\"id\":685,\"width\":\"220px\",\"sizeSlug\":\"full\",\"linkDestination\":\"none\",\"className\":\"pl-hero__logo\"} -->\n<figure class=\"wp-block-image size-full is-resized pl-hero__logo\"><img src=\"/wp-content/uploads/2026/12/catazilo-logo.webp\" alt=\"Catazilo logo\" class=\"wp-image-685\" style=\"width:220px\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:heading {\"level\":1,\"className\":\"pl-hero__name\"} -->\n<h1 class=\"wp-block-heading pl-hero__name\">Catazilo – Product Catalog Manager</h1>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"className\":\"pl-hero__title\"} -->\n<p class=\"pl-hero__title\">Build Beautiful Product Catalogs Without <mark>WooCommerce</mark></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph {\"className\":\"pl-hero__lede\"} -->\n<p class=\"pl-hero__lede\">Showcase and manage your products with customizable layouts, advanced filtering, image galleries, and quote-focused customer interactions.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons {\"className\":\"pl-actions\"} -->\n<div class=\"wp-block-buttons pl-actions\"><!-- wp:button {\"className\":\"pl-btn pl-btn--primary pl-ico-download\"} -->\n<div class=\"wp-block-button pl-btn pl-btn--primary pl-ico-download\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/plugins/catazilo/\">Download Free</a></div>\n<!-- /wp:button -->\n\n<!-- wp:button {\"className\":\"pl-btn pl-btn--ghost pl-ico-arrow-down\"} -->\n<div class=\"wp-block-button pl-btn pl-btn--ghost pl-ico-arrow-down\"><a class=\"wp-block-button__link wp-element-button\" href=\"#features\">Explore Features</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n<!-- wp:list {\"className\":\"pl-chips\"} -->\n<ul class=\"wp-block-list pl-chips\"><!-- wp:list-item -->\n<li>Free on WordPress.org</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>No cart, checkout or payments</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>WordPress 6.4+ · PHP 8.0+</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {\"className\":\"pl-hero__visual\"} -->\n<div class=\"wp-block-column pl-hero__visual\"><!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":687,\"sizeSlug\":\"full\",\"linkDestination\":\"none\",\"className\":\"pl-frame pl-hero__shot\"} -->\n<figure class=\"wp-block-image size-full pl-frame pl-hero__shot\"><img src=\"/wp-content/uploads/2026/12/catazilo-front-catalog.webp\" alt=\"Catazilo product catalog on a WordPress site, with brand, category, tag and color filters beside product cards that each have a Get a quote button\" class=\"wp-image-687\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":688,\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"pl-frame pl-hero__float\"} -->\n<figure class=\"wp-block-image size-large pl-frame pl-hero__float\"><img src=\"/wp-content/uploads/2026/12/catazilo-front-product-1024x527.webp\" alt=\"Catazilo single product page with a gallery, a color attribute, SKU and brand, and Get a quote and Check availability buttons\" class=\"wp-image-688\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph {\"className\":\"pl-hero__badge pl-ico-quote\"} -->\n<p class=\"pl-hero__badge pl-ico-quote\">Quote buttons instead of a cart</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-why\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-why\"><!-- wp:group {\"className\":\"pl-head\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-head\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">Why choose Catazilo?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">A Smarter Way to Showcase Your Products</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Not every business sells through a shopping cart. If your customers ask for a quote, visit a showroom or buy through dealers, a full online store adds prices, checkout and payment steps you don’t need. Catazilo gives you a professional product catalog inside WordPress, with filters, galleries and quote buttons, and leaves the sales conversation to you.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-stack\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-stack\"><!-- wp:group {\"className\":\"pl-stack__card pl-stack__card--blue pl-ico-box\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-stack__card pl-stack__card--blue pl-ico-box\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Easy product management</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Add products with a description, a featured image, a sortable gallery and an optional SKU. Sort them into categories, brands and tags, or bring in a whole range at once from a CSV file.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-stack__card pl-stack__card--orange pl-ico-palette\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-stack__card pl-stack__card--orange pl-ico-palette\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Flexible catalog customization</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Pick one of four product card designs and four product page layouts, set your accent color, and choose which categories, brands and attributes visitors can filter by.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-stack__card pl-stack__card--light pl-ico-quote\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-stack__card pl-stack__card--light pl-ico-quote\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Quote-focused product presentation</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Instead of add-to-cart, every product shows “Get a quote” and “Check availability” buttons that link to the page you choose, next to your phone, email and location.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group --></div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"anchor\":\"features\",\"className\":\"pl-section pl-features\",\"layout\":{\"type\":\"default\"}} -->\n<section id=\"features\" class=\"wp-block-group pl-section pl-features\"><!-- wp:group {\"className\":\"pl-head pl-head--center\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-head pl-head--center\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">Features</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Everything You Need to Manage Your Product Catalog</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>From the first product to a full catalog with filters, Catazilo covers the whole job inside WordPress, with no extra plugins required.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-bento\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-bento\"><!-- wp:group {\"className\":\"pl-tile pl-tile--wide pl-tile--blue pl-ico-box\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-tile--wide pl-tile--blue pl-ico-box\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Product Catalog Management</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Add products with a full description, a short summary, a featured image, a sortable gallery and an optional SKU, all in their own Products section of WordPress.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-tags\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-tags\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Categories, Brands &amp; Attributes</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Nested categories with images, brands and tags, plus reusable attributes such as Color, Thickness or Size.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-filter\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-filter\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Advanced Product Filters</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Filter by category, brand, tag and attribute, with search, sorting and pagination that refresh without reloading the page.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-cards\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-cards\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Multiple Product Card Designs</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Minimal, Modern Commerce, Editorial or Showcase cards, with a quick view popup on every card.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-layout\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-layout\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Customizable Product Layouts</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Split, Stacked, Gallery focus and Editorial product pages. Empty fields are left out, so there are never blank boxes.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-tile--wide pl-tile--light pl-ico-images\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-tile--wide pl-tile--light pl-ico-images\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Product Image Galleries</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Drag-and-drop gallery ordering in the product editor, and a gallery on the product page with thumbnails, arrows, swipe, keyboard support and a full-screen viewer.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-tile--wide pl-tile--orange pl-ico-quote\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-tile--wide pl-tile--orange pl-ico-quote\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Quote &amp; Contact Actions</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>“Get a quote” and “Check availability” buttons that link to the pages you choose, plus your phone number, email address and location on every product.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-csv\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-csv\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">CSV Import &amp; Export</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Every product field in and out by CSV. Re-imports update products by SKU or slug instead of duplicating them.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-blocks\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-blocks\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Gutenberg Blocks &amp; Shortcodes</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Four blocks, six shortcodes and a Shortcode Generator, so a catalog fits on any page.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-devices\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-devices\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Responsive Design</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Grids, filters, product pages and galleries adapt to phones, tablets and desktops, with swipe in the gallery.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-tile--wide pl-tile--blue pl-ico-search\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-tile--wide pl-tile--blue pl-ico-search\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">SEO-Friendly Product Pages</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Product and category sitemaps that work with WordPress, Rank Math and Yoast SEO, product structured data when no SEO plugin adds it, and breadcrumbs on every product.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-tile pl-ico-theme\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-tile pl-ico-theme\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">WordPress Theme Integration</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Works with block and classic themes, and with Elementor, Divi and WPBakery.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group --></div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-shots\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-shots\"><!-- wp:group {\"className\":\"pl-head pl-head--center\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-head pl-head--center\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">Screenshots</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">See Catazilo in Action</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Real screens from Catazilo on a WordPress site, using the plugin’s own demo products. Select a screenshot to view it full size.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:gallery {\"imageCrop\":false,\"linkTo\":\"none\",\"sizeSlug\":\"large\",\"className\":\"pl-shots__gallery\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default pl-shots__gallery\"><!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":689,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"/wp-content/uploads/2026/12/catazilo-admin-dashboard-1024x576.webp\" alt=\"Catazilo settings dashboard in WordPress admin showing counts of products, categories, brands, tags and attributes, recently updated products and quick actions\" class=\"wp-image-689\"/><figcaption class=\"wp-element-caption\"><strong>Plugin dashboard</strong> Catalog overview with product, category, brand, tag and attribute counts, recently updated products and quick actions.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":690,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"/wp-content/uploads/2026/12/catazilo-admin-products-1024x576.webp\" alt=\"Catazilo All Products screen in WordPress admin with image, title, SKU, tags, gallery, brands and categories columns and Import, Export and Download Demo CSV buttons\" class=\"wp-image-690\"/><figcaption class=\"wp-element-caption\"><strong>Product management</strong> Every product at a glance, with its image, SKU, tags, brand and category, plus one-click import and export.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":687,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"/wp-content/uploads/2026/12/catazilo-front-catalog-1024x527.webp\" alt=\"Catazilo product catalog as visitors see it, with a search box, brand, category, tag and color filters, sorting and product cards with Get a quote buttons\" class=\"wp-image-687\"/><figcaption class=\"wp-element-caption\"><strong>Frontend catalog</strong> What visitors see: search, filter by brand, category, tag or color, sort the results and ask for a quote from any card.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":688,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"/wp-content/uploads/2026/12/catazilo-front-product-1024x527.webp\" alt=\"Catazilo single product page in the Split layout with an image gallery, color attribute, SKU, brand, category and tags, and Get a quote and Check availability buttons\" class=\"wp-image-688\"/><figcaption class=\"wp-element-caption\"><strong>Product page with quote buttons</strong> The Split layout: gallery, attributes, SKU and brand, with “Get a quote” and “Check availability” in place of a cart.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":691,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"/wp-content/uploads/2026/12/catazilo-admin-card-designs-1024x576.webp\" alt=\"Catazilo catalog settings showing four product card designs to choose from: Minimal, Modern Commerce, Editorial and Showcase\" class=\"wp-image-691\"/><figcaption class=\"wp-element-caption\"><strong>Card designs</strong> Choose one of four product card designs for every grid: Minimal, Modern Commerce, Editorial or Showcase.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"lightbox\":{\"enabled\":true},\"id\":692,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"/wp-content/uploads/2026/12/catazilo-admin-import-1024x576.webp\" alt=\"Catazilo Import / Export screen with a product CSV export, a five-step CSV import and Download Demo CSV and Field guide buttons\" class=\"wp-image-692\"/><figcaption class=\"wp-element-caption\"><strong>CSV import &amp; export</strong> Export every product field, or import a CSV in five guided steps with a demo file and field guide.</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-steps\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-steps\"><!-- wp:group {\"className\":\"pl-head pl-head--center\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-head pl-head--center\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">How it works</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Get Started in Three Simple Steps</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-steps__track\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-steps__track\"><!-- wp:group {\"className\":\"pl-step pl-ico-download\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-step pl-ico-download\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Install Catazilo from WordPress.org</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>In your WordPress admin, go to Plugins → Add New Plugin, search for “Catazilo” and click Install, then Activate. Or <a href=\"https://wordpress.org/plugins/catazilo/\">download it from WordPress.org</a>.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-step pl-ico-box\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-step pl-ico-box\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Add your products</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Create products with categories, brands, attributes and images, or import them all from a CSV file. Six optional demo products help you try the layouts first.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-step pl-ico-rocket\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-step pl-ico-rocket\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Publish your catalog</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Your catalog is ready at /products/. Place it on any other page with a Catazilo block or the <code>[[catazilo]]</code> shortcode.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group --></div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-who\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-who\"><!-- wp:columns {\"className\":\"pl-who__grid\"} -->\n<div class=\"wp-block-columns pl-who__grid\"><!-- wp:column {\"className\":\"pl-who__intro\"} -->\n<div class=\"wp-block-column pl-who__intro\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">Who it’s for</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Built for Businesses That Showcase Products</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Catazilo suits any business whose customers browse first and then call, visit or ask for a price. A few of the businesses it is built for:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons {\"className\":\"pl-actions\"} -->\n<div class=\"wp-block-buttons pl-actions\"><!-- wp:button {\"className\":\"pl-btn pl-btn--primary pl-ico-download\"} -->\n<div class=\"wp-block-button pl-btn pl-btn--primary pl-ico-download\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/plugins/catazilo/\">Download Free</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {\"className\":\"pl-who__list\"} -->\n<div class=\"wp-block-column pl-who__list\"><!-- wp:group {\"className\":\"pl-row pl-ico-layers\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-row pl-ico-layers\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Flooring suppliers</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Show vinyl, laminate, tile or hardwood by brand, color, thickness or size, and let buyers filter to the right range.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-row pl-ico-cabinet\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-row pl-ico-cabinet\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Cabinet and countertop businesses</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Present door styles, finishes and slabs with large galleries, and send every enquiry to your quote page.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-row pl-ico-bricks\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-row pl-ico-bricks\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Building material suppliers</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>List products with specifications and SKUs, so contractors find what they need and ask about availability.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-row pl-ico-sofa\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-row pl-ico-sofa\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Furniture showrooms</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Put your showroom range online with photo galleries and collections, and invite visitors to come in or ask.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-row pl-ico-factory\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-row pl-ico-factory\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Manufacturers</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Publish a product catalog for dealers and distributors without running an online store.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-row pl-ico-truck\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-row pl-ico-truck\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Wholesale distributors</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Organize large ranges by brand and category, import them from a spreadsheet, and keep public prices and checkout off the site.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"anchor\":\"faq\",\"className\":\"pl-section pl-faq\",\"layout\":{\"type\":\"default\"}} -->\n<section id=\"faq\" class=\"wp-block-group pl-section pl-faq\"><!-- wp:columns {\"className\":\"pl-faq__grid\"} -->\n<div class=\"wp-block-columns pl-faq__grid\"><!-- wp:column {\"className\":\"pl-faq__intro\"} -->\n<div class=\"wp-block-column pl-faq__intro\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">FAQ</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Frequently Asked Questions</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Short answers about pricing, WooCommerce, quotes, importing, the block editor, layouts, themes and support.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {\"className\":\"pl-faq__list\"} -->\n<div class=\"wp-block-column pl-faq__list\"><!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Is Catazilo free?</summary><!-- wp:paragraph -->\n<p>Yes. Catazilo is free to download from WordPress.org and is released under the GPL-2.0-or-later license, so you can use it on as many sites as you like.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Does Catazilo require WooCommerce?</summary><!-- wp:paragraph -->\n<p>No. Catazilo is a standalone catalog plugin and does not need WooCommerce or any other plugin. It does not add prices, a cart, checkout or payments.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Can customers request quotes?</summary><!-- wp:paragraph -->\n<p>Yes. Product pages and cards can show “Get a quote” and “Check availability” buttons, plus your phone, email and location. The buttons link to pages you choose, such as your contact or quote form page. Catazilo does not collect or store form submissions itself; the form on that page handles the enquiry.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Can I import and export products?</summary><!-- wp:paragraph -->\n<p>Yes. Catazilo → Import / Export exports every product field to CSV and imports CSV files in batches with a progress bar. A demo CSV and a field guide are included, and re-importing updates products by SKU or slug instead of creating duplicates.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Does it support Gutenberg?</summary><!-- wp:paragraph -->\n<p>Yes. Catazilo adds four blocks to the block editor: Products grid, Featured products, Single product and Product categories. You can also place any Catazilo shortcode with the Shortcode block.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Can I customize product layouts?</summary><!-- wp:paragraph -->\n<p>Yes. Choose from four product card designs and four product page layouts, and set the accent color in Catazilo → Settings. Developers can copy the plugin’s template files into their theme and change them there.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Does it work with my WordPress theme?</summary><!-- wp:paragraph -->\n<p>Catazilo is built to work with both block themes and classic themes. If your theme has its own single product template, Catazilo uses it; otherwise it uses its own layout. It also works on pages built with Elementor, Divi or WPBakery. If something doesn’t look right with your theme, tell us on the support forum.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:details {\"className\":\"pl-faq__item\"} -->\n<details class=\"wp-block-details pl-faq__item\"><summary>Where can I get support?</summary><!-- wp:paragraph -->\n<p>Ask in the <a href=\"https://wordpress.org/support/plugin/catazilo/\">Catazilo support forum on WordPress.org</a>, or email <a href=\"mailto:developer@smartleading.net\">developer@smartleading.net</a>.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-dev\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-dev\"><!-- wp:columns {\"className\":\"pl-dev__grid\"} -->\n<div class=\"wp-block-columns pl-dev__grid\"><!-- wp:column {\"className\":\"pl-dev__intro\"} -->\n<div class=\"wp-block-column pl-dev__intro\"><!-- wp:paragraph {\"className\":\"pl-kicker\"} -->\n<p class=\"pl-kicker\">Developer &amp; support</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Developed by Smart Leading Solutions LLC</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Catazilo is built and maintained by Smart Leading Solutions LLC, a digital marketing and web development company. Ask the community, or contact the developers directly.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {\"className\":\"pl-dev__links\"} -->\n<div class=\"wp-block-column pl-dev__links\"><!-- wp:group {\"className\":\"pl-link pl-ico-globe\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-link pl-ico-globe\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Website</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"https://smartleading.net/\">smartleading.net</a></p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-link pl-ico-mail\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-link pl-ico-mail\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Email</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"mailto:developer@smartleading.net\">developer@smartleading.net</a></p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-link pl-ico-forum\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-link pl-ico-forum\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Community support</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"https://wordpress.org/support/plugin/catazilo/\">wordpress.org/support/plugin/catazilo</a></p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"className\":\"pl-link pl-ico-shield\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group pl-link pl-ico-shield\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Privacy &amp; license</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"/privacy-policy/#catazilo-wordpress-plugin\">Privacy Policy</a> · <a href=\"/terms-conditions/#catazilo-open-source-wordpress-plugin\">Terms &amp; Conditions</a></p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"pl-section pl-cta\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group pl-section pl-cta\"><!-- wp:image {\"id\":686,\"width\":\"96px\",\"sizeSlug\":\"full\",\"linkDestination\":\"none\",\"className\":\"pl-cta__icon\"} -->\n<figure class=\"wp-block-image size-full is-resized pl-cta__icon\"><img src=\"/wp-content/uploads/2026/12/catazilo-icon.webp\" alt=\"\" class=\"wp-image-686\" style=\"width:96px\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Ready to Showcase Your Products?</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Build your WordPress product catalog with Catazilo.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons {\"className\":\"pl-actions\"} -->\n<div class=\"wp-block-buttons pl-actions\"><!-- wp:button {\"className\":\"pl-btn pl-btn--light pl-ico-download\"} -->\n<div class=\"wp-block-button pl-btn pl-btn--light pl-ico-download\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/plugins/catazilo/\">Get Catazilo Free</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></section>\n<!-- /wp:group -->",
+            "og_image": 696,
+            "meta": {
+                "rank_math_title": "Catazilo – Product Catalog Manager for WordPress",
+                "rank_math_description": "Create beautiful WordPress product catalogs with Catazilo. Features include advanced filters, product galleries, customizable layouts, and quote requests.",
+                "rank_math_focus_keyword": "wordpress product catalog plugin,product catalog without woocommerce",
+                "rank_math_twitter_use_facebook": "on",
+                "rank_math_twitter_card_type": "summary_large_image"
+            }
+        }
+    ],
+    "inserts": [
+        {
+            "path": "privacy-policy",
+            "heading": ">Catazilo WordPress Plugin</h2>",
+            "before": "<h2 class=\"wp-block-heading\">Changes to this policy</h2>",
+            "html": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Catazilo WordPress Plugin</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"className\":\"legal-plain\"} -->\n<p class=\"legal-plain\">Catazilo runs on the website where it is installed. It does not track that site’s visitors and does not send any information to us.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>This section explains how our WordPress plugin “<a href=\"https://wordpress.org/plugins/catazilo/\">Catazilo – Product Catalog, Quote Requests &amp; Filters</a>” (the “Plugin”) handles information. It describes version 4.0.1 and applies only to the Plugin. A business that installs the Plugin on its own website (a “site owner”) decides what that website publishes and collects, and the site owner’s own privacy policy applies to its visitors.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Summary</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The Plugin runs inside the site owner’s WordPress installation. Smart Leading Solutions LLC does not host those websites and does not receive, see or store any information through the Plugin. The Plugin does not track visitors, does not set cookies, does not send emails and does not load files from other websites on the site’s pages.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">What the Plugin stores on the site owner’s website</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Everything the Plugin stores stays in that website’s own WordPress database and Media Library:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Products the site owner creates: titles, descriptions, SKUs, images and galleries</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Categories, brands, tags and attributes</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Plugin settings, including any phone number, email address, location and button links the site owner enters for product pages</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:paragraph -->\n<p>Published products, and any contact details the site owner enters, are shown publicly on that website. Published products are also listed in the website’s sitemaps, in product structured data and in a read-only product feed (REST API). Draft, private and password-protected products are left out of all of these.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Quote and contact buttons</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The “Get a quote” and “Check availability” buttons are links to pages the site owner chooses, such as a contact or quote form page. Phone and email links open the visitor’s own phone or email app. The Plugin does not include a form and does not collect or store names, email addresses, messages or any other details from visitors. Anything a visitor sends through a form on the linked page is handled by that form and by the site owner, under the site owner’s privacy policy, not by Smart Leading Solutions LLC.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">CSV import and export</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Only logged-in site administrators can import or export products.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>An uploaded CSV file is kept in a protected folder of the website’s uploads while the import runs, and is deleted when the import finishes or is reset. Any leftover import file older than one day is removed automatically. Import progress is kept temporarily, for up to six hours.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Exported CSV files download straight to the administrator’s own device. They contain only the product information the site owner chooses to export.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Remote image imports</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The Plugin contacts another website only during a CSV import, and only when the administrator turns on one of these options:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><strong>Download images given as web addresses:</strong> the website downloads the image files listed in the CSV.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Original site address:</strong> the website reads image addresses from the original site’s public WordPress media feed and downloads those images.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:paragraph -->\n<p>Nothing is sent to those websites except the requests for the files. As with any web request, the other website can see the requesting server’s address and the time of the request, under its own policies.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Removing the Plugin</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Deactivating or deleting the Plugin keeps the site owner’s products and settings, unless the site owner has turned on “Delete data on uninstall” in the Plugin’s settings. Media Library files are never deleted by the Plugin.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Information you send to us directly</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The sections above cover websites that use the Plugin. Information you send directly to Smart Leading Solutions LLC is different:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><strong>Email:</strong> if you contact us at <a href=\"mailto:developer@smartleading.net\">developer@smartleading.net</a>, we receive what you send, such as your name, email address, message, website address and any screenshots or files. We use it to answer you and to fix or improve the Plugin, as described in “Information we collect” and “How we use your information” above.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Support forum:</strong> posts in the <a href=\"https://wordpress.org/support/plugin/catazilo/\">Catazilo support forum</a> are public and are run by WordPress.org under its own terms and privacy policy.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Downloads and updates:</strong> the Plugin is downloaded and updated through WordPress.org, not through us. We do not receive information about who installs it. WordPress.org may show us general statistics, such as an approximate number of active installations.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:paragraph -->\n<p>Questions about the Plugin: <a href=\"mailto:developer@smartleading.net\">developer@smartleading.net</a></p>\n<!-- /wp:paragraph -->\n\n"
+        },
+        {
+            "path": "terms-conditions",
+            "heading": ">Catazilo Open-Source WordPress Plugin</h2>",
+            "before": "<h2 class=\"wp-block-heading\">Accounts and passwords</h2>",
+            "html": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Catazilo Open-Source WordPress Plugin</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"className\":\"legal-plain\"} -->\n<p class=\"legal-plain\">Catazilo is free, open-source software. Its GPL license, not these website terms, decides what you may do with it.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Who makes it</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The WordPress plugin “<a href=\"https://wordpress.org/plugins/catazilo/\">Catazilo – Product Catalog, Quote Requests &amp; Filters</a>” (the “Plugin”) is developed and maintained by Smart Leading Solutions LLC and is distributed free of charge through WordPress.org.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">License</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The Plugin is licensed under the <a href=\"https://www.gnu.org/licenses/gpl-2.0.html\">GNU General Public License, version 2</a>, or (at your option) any later version (GPL-2.0-or-later). Under that license you may use the Plugin for any purpose, study and change its code, and share copies of the original or your changed version, as long as you follow the license’s conditions, for example by keeping its license notices and making the source code available when you distribute it.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">These Terms do not limit the GPL</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Nothing in these Terms, including the “Intellectual property” section, removes or limits any right the GPL gives you for the Plugin. The restrictions in “Intellectual property” apply to the content of this website, not to the Plugin’s code. If anything in these Terms conflicts with the GPL as it applies to the Plugin, the GPL applies.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Third-party software</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Software made by others that you use with the Plugin, such as WordPress itself, your theme, page builders or SEO plugins, is covered by its own license and terms. We are not responsible for third-party software.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">No warranty</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>As the GPL states, the Plugin is provided “as is”, without warranty of any kind, to the extent permitted by applicable law. Please test it on your own website and keep backups before making changes to a live site.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Support</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Help is available in the <a href=\"https://wordpress.org/support/plugin/catazilo/\">Catazilo support forum on WordPress.org</a> and by email at <a href=\"mailto:developer@smartleading.net\">developer@smartleading.net</a>. Free support is offered on a best-effort basis, without a guaranteed response time. Paid work we carry out for you around the Plugin, such as custom development, is covered by a separate written agreement, as described in “Our services, audits and proposals”.</p>\n<!-- /wp:paragraph -->\n\n"
+        }
+    ]
+}
