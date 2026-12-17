@@ -30,7 +30,7 @@ function sln_legal_definitions() {
 			'key'     => 'privacy',
 			'label'   => __( 'Privacy Policy', 'smart-leading-net' ),
 			'lede'    => __( 'What we collect when you use our website, forms, AI chat and text messages, why we collect it, and how you stay in control.', 'smart-leading-net' ),
-			'updated' => '2026-12-16',
+			'updated' => '2026-12-17',
 			'glance'  => array(
 				array(
 					'icon'  => 'inbox',
@@ -67,6 +67,7 @@ function sln_legal_definitions() {
 				'childrens-privacy'              => 'users',
 				'leadleak-chrome-extension'      => 'puzzle',
 				'cabinet-visualizer-app'         => 'palette',
+				'catazilo-wordpress-plugin'      => 'list',
 				'changes-to-this-policy'         => 'refresh',
 			),
 		),
@@ -74,7 +75,7 @@ function sln_legal_definitions() {
 			'key'     => 'terms',
 			'label'   => __( 'Terms & Conditions', 'smart-leading-net' ),
 			'lede'    => __( 'The ground rules for using our website, forms, AI chat and SMS messages, written so you can actually read them.', 'smart-leading-net' ),
-			'updated' => '2026-12-07',
+			'updated' => '2026-12-17',
 			'glance'  => array(
 				array(
 					'icon'  => 'smartphone',
@@ -104,6 +105,7 @@ function sln_legal_definitions() {
 				'intellectual-property'             => 'copyright',
 				'disclaimers'                       => 'alert',
 				'third-party-purchases'             => 'cart',
+				'catazilo-open-source-wordpress-plugin' => 'file-text',
 				'accounts-and-passwords'            => 'key',
 				'ending-access'                     => 'ban',
 				'governing-law'                     => 'scale',
