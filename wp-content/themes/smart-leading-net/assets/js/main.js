@@ -14,6 +14,17 @@
 
 		var headerMain = document.querySelector('.header-main');
 
+		var headerTop = document.querySelector('.header-top');
+
+		// The sticky header hides exactly the top bar (its height changes on phones).
+		function setHeaderTopHeight() {
+			document.documentElement.style.setProperty('--header-top-h', (headerTop ? headerTop.offsetHeight : 0) + 'px');
+		}
+
+		setHeaderTopHeight();
+		window.addEventListener('resize', setHeaderTopHeight);
+		window.addEventListener('load', setHeaderTopHeight);
+
 		var mobileMenu = document.getElementById('slnMobileMenu');
 
 

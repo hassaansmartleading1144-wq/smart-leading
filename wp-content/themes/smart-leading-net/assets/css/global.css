@@ -77,6 +77,9 @@ body {
 	margin: 0 auto;
 	background: #ffffff;
 	overflow: hidden;
+	/* clip looks the same as hidden but keeps position: sticky working
+	   (sticky header, pinned sections). */
+	overflow: clip;
 }
 
 @media (min-width: 2120px) {

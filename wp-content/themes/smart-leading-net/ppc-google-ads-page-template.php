@@ -15,6 +15,12 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
+
+	// Main SEO page, rebuilt 22 Dec 2026 (inc/seo-hub.php).
+	if ( function_exists( 'sln_seo_hub_active' ) && sln_seo_hub_active() ) {
+		get_template_part( 'template-parts/seo-hub/page' );
+		continue;
+	}
 	?>
 
 <main id="primary" class="site-main sln-ppc-page<?php echo esc_attr( function_exists( 'sln_ppc_main_class' ) ? sln_ppc_main_class() : '' ); ?>">

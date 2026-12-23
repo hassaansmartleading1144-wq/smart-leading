@@ -254,6 +254,14 @@ function sln_ppc_subpage_head() {
 	$faq_section = sln_get_ppc_faq_section( $post_id );
 	$faqs        = sln_get_ppc_faq_items( $post_id );
 
+	// Main SEO page: its own copy (inc/seo-hub.php).
+	if ( function_exists( 'sln_seo_hub_active' ) && sln_seo_hub_active( $post_id ) ) {
+		$faq_section             = array( 'active' => true );
+		$faqs                    = sln_seo_hub_faq();
+		$graph[0]['description'] = 'Professional SEO services that connect search visibility, brand authority, website experience and customer acquisition.';
+		$graph[0]['areaServed']  = array( 'United States', 'United Kingdom', 'Europe', 'Australia' );
+	}
+
 	if ( sln_ppc_row_is_active( $faq_section ) && $faqs ) {
 		$questions = array();
 

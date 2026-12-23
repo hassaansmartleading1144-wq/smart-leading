@@ -4,7 +4,7 @@
  * a card to see its headline number, the project name and what grew.
  * Data: sln_home_case_studies() (inc/home-helpers.php).
  * Also used by the Web Development page, which passes its own cases and heading
- * ($args: cases, heading, accent, id).
+ * ($args: cases, heading, accent, id, button_below).
  * Styles: assets/css/home-cases.css · Motion: assets/js/home-cases.js
  *
  * @package Smart_Leading_Net
@@ -34,7 +34,7 @@ $middle  = ( $total - 1 ) / 2;
 	<div class="sls-container">
 		<div class="home-cases__head">
 			<div data-home-reveal>
-				<?php if ( empty( $args['heading'] ) ) : ?>
+				<?php if ( empty( $args['heading'] ) && ! is_front_page() ) : ?>
 					<p class="home-eyebrow home-eyebrow--light"><?php esc_html_e( 'Case studies', 'smart-leading-net' ); ?></p>
 				<?php endif; ?>
 				<h2 id="home-cases-heading" class="home-section-head__title home-cases__title">
@@ -42,10 +42,12 @@ $middle  = ( $total - 1 ) / 2;
 					<span class="home-cases__accent"><?php echo esc_html( $accent ); ?></span>
 				</h2>
 			</div>
-			<a class="home-cases__all" href="<?php echo esc_url( $hub_url ); ?>" data-home-reveal style="--reveal-delay: 120ms">
-				<?php esc_html_e( 'See all case studies', 'smart-leading-net' ); ?>
-				<?php echo sln_home_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</a>
+			<?php if ( empty( $args['button_below'] ) ) : ?>
+				<a class="home-cases__all" href="<?php echo esc_url( $hub_url ); ?>" data-home-reveal style="--reveal-delay: 120ms">
+					<?php esc_html_e( 'See all case studies', 'smart-leading-net' ); ?>
+					<?php echo sln_home_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
+			<?php endif; ?>
 		</div>
 
 		<ul class="home-cases__fan" style="--n: <?php echo (int) $total; ?>">
@@ -94,6 +96,16 @@ $middle  = ( $total - 1 ) / 2;
 			<?php endforeach; ?>
 		</ul>
 
-		<p class="home-cases__hint"><?php esc_html_e( 'Hover a project to see what we grew', 'smart-leading-net' ); ?></p>
+		<?php if ( empty( $args['button_below'] ) ) : ?>
+			<p class="home-cases__hint"><?php esc_html_e( 'Hover a project to see what we grew', 'smart-leading-net' ); ?></p>
+		<?php else : ?>
+			<?php // Location pages: the button sits under the cards instead of the hint. ?>
+			<div class="home-cases__below">
+				<a class="home-cases__all" href="<?php echo esc_url( $hub_url ); ?>">
+					<?php esc_html_e( 'See all case studies', 'smart-leading-net' ); ?>
+					<?php echo sln_home_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>

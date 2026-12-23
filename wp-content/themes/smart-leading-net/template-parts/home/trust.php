@@ -27,7 +27,6 @@ $rows = array_filter( array( array_slice( $logos, 0, $half ), array_slice( $logo
 <section class="home-trust" aria-labelledby="home-trust-heading">
 	<div class="sls-container">
 		<div class="home-trust__head" data-home-reveal>
-			<p class="home-eyebrow"><?php esc_html_e( 'Our clients', 'smart-leading-net' ); ?></p>
 			<h2 id="home-trust-heading" class="home-section-head__title home-trust__title">
 				<?php esc_html_e( 'Trusted by', 'smart-leading-net' ); ?>
 				<span class="home-accent"><?php esc_html_e( '50+ brands', 'smart-leading-net' ); ?></span>

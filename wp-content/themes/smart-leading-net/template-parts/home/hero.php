@@ -1,7 +1,8 @@
 <?php
 /**
- * Homepage hero — three rotating messages beside an animated Lead Analytics
- * dashboard (template-parts/home/hero-dashboard.php).
+ * Homepage hero — three messages beside three numbered USP cards
+ * (template-parts/home/hero-usp.php). On desktop the hero pins and scrolling
+ * moves through the three; elsewhere they rotate on a timer (home.js).
  *
  * @package Smart_Leading_Net
  */
@@ -14,12 +15,12 @@ $hero_assets = trailingslashit( content_url( '/uploads/2026/05' ) );
 $hero_cta    = sln_home_contact_url();
 
 /*
- * Two fixed stat cards beside the hero dashboard (they stay put while the
+ * Two fixed stat cards beside the USP cards (they stay put while the
  * slides change). 100k+ leads and 3x ROAS are owner-confirmed (17 Nov 2026).
  */
 $hc = sln_home_content()['hero'];
 
-// Two fixed stat cards beside the hero dashboard (100k+ and 3x owner-confirmed 17 Nov 2026).
+// Two fixed stat cards beside the USP cards (100k+ and 3x owner-confirmed 17 Nov 2026).
 $hero_card_slots = array(
 	'a' => array( 'icon' => 'funnel', 'value' => $hc['card_a_value'], 'label' => $hc['card_a_label'], 'tone' => 'blue' ),
 	'b' => array( 'icon' => 'trend', 'value' => $hc['card_b_value'], 'label' => $hc['card_b_label'], 'tone' => 'orange' ),
@@ -34,6 +35,7 @@ $hero_slides = $hc['slides'];
 ?>
 
 <section class="hero-banner hero-banner--home" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Homepage banner', 'smart-leading-net' ); ?>" style="--hero-banner-pattern: url('<?php echo esc_url( $hero_assets . rawurlencode( 'banner background.webp' ) ); ?>');" data-home-hero>
+	<div class="home-hero__pin" data-hero-pin>
 	<div class="sls-container hero-banner__container">
 		<div class="hero-banner__stage">
 			<div class="hero-banner__content">
@@ -109,7 +111,8 @@ $hero_slides = $hc['slides'];
 				</div>
 			</div>
 
-			<?php get_template_part( 'template-parts/home/hero-dashboard', null, array( 'card_slots' => $hero_card_slots ) ); ?>
+			<?php get_template_part( 'template-parts/home/hero-usp', null, array( 'slides' => $hero_slides, 'card_slots' => $hero_card_slots ) ); ?>
 		</div>
+	</div>
 	</div>
 </section>

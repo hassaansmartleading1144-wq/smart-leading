@@ -21,7 +21,6 @@ foreach ( $lc['steps'] as $li => $row ) {
 <section class="home-leads" aria-labelledby="home-leads-heading">
 	<div class="sls-container">
 		<header class="home-section-head" data-home-reveal>
-			<p class="home-eyebrow"><?php echo esc_html( $lc['eyebrow'] ); ?></p>
 			<h2 id="home-leads-heading" class="home-section-head__title">
 				<?php echo esc_html( $lc['title'] ); ?>
 				<span class="home-accent"><?php echo esc_html( $lc['accent'] ); ?></span>
@@ -29,9 +28,14 @@ foreach ( $lc['steps'] as $li => $row ) {
 			<p class="home-section-head__text"><?php echo esc_html( $lc['text'] ); ?></p>
 		</header>
 
+		<div class="home-leads__flow" data-lead-steps>
+		<div class="home-leads__track" aria-hidden="true">
+			<span class="home-leads__progress"></span>
+			<span class="home-leads__dot"></span>
+		</div>
 		<ol class="home-leads__steps">
 			<?php foreach ( $home_lead_steps as $i => $step ) : ?>
-				<li class="home-leads__step" data-home-reveal style="--reveal-delay: <?php echo esc_attr( (string) ( $i * 140 ) ); ?>ms">
+				<li class="home-leads__step" data-lead-step data-home-reveal style="--reveal-delay: <?php echo esc_attr( (string) ( $i * 140 ) ); ?>ms">
 					<span class="home-leads__badge" aria-hidden="true"><?php echo sln_home_icon( $step['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<div class="home-leads__card">
 						<h3 class="home-leads__title"><?php echo esc_html( $step['title'] ); ?></h3>
@@ -40,6 +44,7 @@ foreach ( $lc['steps'] as $li => $row ) {
 				</li>
 			<?php endforeach; ?>
 		</ol>
+		</div>
 
 		<div class="home-leads__action">
 			<?php

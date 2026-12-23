@@ -1,2 +1,4 @@
 Simple Icons (CC0 1.0), simple-icons@13 via jsDelivr, downloaded 9 Dec 2026. Fill set to each brand colour.
 wordpress, shopify, webflow, squarespace, react added 15 Dec 2026 from simple-icons@13 (CC0).
+ahrefs.svg, brightlocal.png, yext.png, callrail.png added 23 Dec 2026 from each company's own website icon (trademarks of their owners).
+screaming-frog.png: symbol cropped 23 Dec 2026 from the logo image the owner supplied.
