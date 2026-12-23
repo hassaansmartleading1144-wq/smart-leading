@@ -215,7 +215,7 @@ function sln_seo_hub_phases() {
 		array( 'name' => 'Fix the website', 'when' => 'Weeks 2–4', 'from' => 2, 'to' => 3, 'checks' => array( 'Page speed, images and caching', 'Mobile layout', 'Broken links and redirect chains', 'Sitemap, robots.txt and HTTPS', 'Clear URLs, three clicks from home' ), 'get' => 'A list of every fix, with before and after checks.' ),
 		array( 'name' => 'Improve pages and content', 'when' => 'Months 2–3', 'from' => 4, 'to' => 5, 'checks' => array( 'Titles, headings and descriptions', 'Pages that answer what customers ask', 'Content hubs and supporting articles', 'Links between related pages', 'Local business markup' ), 'get' => 'Updated pages and a content plan for the months ahead.' ),
 		array( 'name' => 'Build authority', 'when' => 'Month 2 onwards', 'from' => 4, 'to' => 6, 'checks' => array( 'Links from relevant websites', 'Local and industry directories', 'Matching name, address and phone everywhere', 'Review requests and replies', 'Google Posts' ), 'get' => 'A record of the links and listings we build.' ),
-		array( 'name' => 'Report and improve', 'when' => 'Ongoing', 'from' => 2, 'to' => 6, 'checks' => array( 'Report every two weeks', 'Audit every month', 'Deeper audits every quarter and six months', 'Older content refreshed', 'Heatmaps to see where visitors stop' ), 'get' => 'Regular reports, and a closing report when the project ends.' ),
+		array( 'name' => 'Report and improve', 'when' => 'Ongoing', 'from' => 2, 'to' => 6, 'checks' => array( 'Reports on your package\'s schedule', 'Audit every month', 'Deeper audits every quarter and six months', 'Older content refreshed', 'Heatmaps to see where visitors stop' ), 'get' => 'Regular reports, and a closing report when the project ends.' ),
 	);
 }
 

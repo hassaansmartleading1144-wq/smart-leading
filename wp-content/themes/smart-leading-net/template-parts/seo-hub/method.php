@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="sls-container">
 		<div class="sh-split">
 			<?php sln_seo_hub_heading( 'sh-method-heading', 'How Your SEO Project Runs,', 'Step by Step' ); ?>
-			<p data-sh-reveal>Pick a phase to see what we check and what you receive. This is a typical schedule. Yours depends on the size and condition of your website.</p>
+			<p data-sh-reveal>Pick a phase to see what we check and what you receive. This is a typical schedule. Yours depends on the package you choose and the size and condition of your website.</p>
 		</div>
 		<div class="sh-plan">
 			<div class="sh-plan__scale" aria-hidden="true">
