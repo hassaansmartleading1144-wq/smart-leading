@@ -224,7 +224,7 @@ function sln_enqueue_home_assets() {
 add_action( 'wp_enqueue_scripts', 'sln_enqueue_home_assets', 100 );
 
 /*
- * The homepage hero no longer shows banner_image.webp (it is now a dashboard
+ * The homepage hero no longer shows banner_image.webp (it now shows USP cards
  * drawn in HTML/CSS), so don't preload that image.
  */
 remove_action( 'wp_head', 'sln_preload_lcp_image', 1 );

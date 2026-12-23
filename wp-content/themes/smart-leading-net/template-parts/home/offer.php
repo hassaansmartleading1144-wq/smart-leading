@@ -14,9 +14,18 @@ $oc = sln_home_content()['offer'];
 <section class="home-offer" aria-labelledby="home-offer-heading">
 	<div class="sls-container">
 		<div class="home-offer__card" data-home-reveal>
-			<div class="home-offer__seal" aria-hidden="true">
-				<span class="home-offer__ring"></span>
-				<?php echo sln_home_icon( 'shield', 'home-offer__seal-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php
+			$seal_text = trim( $oc['title'] ) . ' • ' . trim( $oc['accent'] ) . ' • ';
+			$seal_text = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $seal_text ) : strtoupper( $seal_text );
+			?>
+			<div class="home-offer__seal" aria-hidden="true" data-offer-seal>
+				<svg class="home-offer__orbit" viewBox="0 0 200 200" focusable="false">
+					<defs>
+						<path id="home-offer-orbit-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path>
+					</defs>
+					<text class="home-offer__orbit-text"><textPath href="#home-offer-orbit-path" textLength="498" lengthAdjust="spacing"><?php echo esc_html( $seal_text ); ?></textPath></text>
+				</svg>
+				<span class="home-offer__core"><?php echo sln_home_icon( 'shield', 'home-offer__seal-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 			</div>
 
 			<div class="home-offer__content">

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-	define( 'SLN_THEME_VERSION', '1.8.41' );
+	define( 'SLN_THEME_VERSION', '1.8.43' );
 define( 'SLN_THEME_DIR', get_template_directory() );
 define( 'SLN_THEME_URI', get_template_directory_uri() );
 // Google Business Profile listing, linked from the business address.
@@ -125,6 +125,7 @@ require SLN_THEME_DIR . '/inc/ppc-google-ads-admin.php';
 require SLN_THEME_DIR . '/inc/ppc-subpages.php';
 require SLN_THEME_DIR . '/inc/ppc-subpage-ui.php';
 require SLN_THEME_DIR . '/inc/seo-subpages-v2.php';
+require SLN_THEME_DIR . '/inc/seo-hub.php';
 require SLN_THEME_DIR . '/inc/portfolio-page-helpers.php';
 require SLN_THEME_DIR . '/inc/portfolio-page-save.php';
 require SLN_THEME_DIR . '/inc/portfolio-page-admin-fields.php';
@@ -142,6 +143,8 @@ require SLN_THEME_DIR . '/inc/home-content-admin.php';
 require SLN_THEME_DIR . '/inc/referral-partners.php';
 require SLN_THEME_DIR . '/inc/legal-pages.php';
 require SLN_THEME_DIR . '/inc/team-page.php';
+require SLN_THEME_DIR . '/inc/regional-leads.php';
+require SLN_THEME_DIR . '/inc/about-page.php';
 require SLN_THEME_DIR . '/inc/leadleak-page.php';
 require SLN_THEME_DIR . '/inc/plugin-pages.php';
 require SLN_THEME_DIR . '/inc/home-pages-seed.php';
@@ -632,15 +635,8 @@ function sln_enqueue_about_page_assets() {
 		return;
 	}
 
-	sln_enqueue_page_banner_assets();
+	// The rebuilt sections load their own assets (inc/about-page.php).
 	sln_enqueue_workflow_assets();
-
-	wp_enqueue_style(
-		'sln-about-page',
-		SLN_THEME_URI . '/assets/css/about-page.css',
-		array( 'sln-page-banner', 'sln-workflow' ),
-		SLN_THEME_VERSION
-	);
 }
 add_action( 'wp_enqueue_scripts', 'sln_enqueue_about_page_assets' );
 

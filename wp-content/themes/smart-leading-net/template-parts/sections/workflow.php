@@ -23,7 +23,7 @@ $workflow_steps = array(
 		'number'      => '02',
 		'icon'        => 'strategy.svg',
 		'title'       => __( 'Strategy & Audit', 'smart-leading-net' ),
-		'description' => __( 'Full audit of your website, seo, ads, and competition to identify the highest-impact opportunities.', 'smart-leading-net' ),
+		'description' => __( 'Full audit of your website, SEO, ads, and competition to identify the highest-impact opportunities.', 'smart-leading-net' ),
 	),
 	array(
 		'number'      => '03',
@@ -35,7 +35,7 @@ $workflow_steps = array(
 		'number'      => '04',
 		'icon'        => 'optimze.svg',
 		'title'       => __( 'Optimize & Scale', 'smart-leading-net' ),
-		'description' => __( 'Continuous testing, monitoring, and scaling what\'s driving real revenue and roi for you.', 'smart-leading-net' ),
+		'description' => __( 'Continuous testing, monitoring, and scaling what\'s driving real revenue and ROI for you.', 'smart-leading-net' ),
 	),
 );
 
@@ -78,7 +78,7 @@ if ( $workflow_bg ) {
 			</h2>
 
 			<p class="workflow__description">
-				<?php esc_html_e( 'Our process combines smart strategy, lead generation, and marketing automation to grow your revenue exponentially.', 'smart-leading-net' ); ?>
+				<?php esc_html_e( 'Our process combines smart strategy, lead generation, and marketing automation to grow your revenue.', 'smart-leading-net' ); ?>
 			</p>
 		</header>
 

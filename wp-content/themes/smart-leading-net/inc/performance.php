@@ -115,9 +115,9 @@ function sln_get_deferred_style_handles() {
 	}
 
 	if ( is_page_template( array( 'about-us-template.php', 'about-template.php' ) ) ) {
-		$handles[] = 'sln-about-page';
 		$handles[] = 'sln-workflow';
-		$handles[] = 'sln-page-banner';
+		$handles[] = 'sln-home-trust';
+		$handles[] = 'sln-home-cases';
 	}
 
 	if ( is_page_template( 'contact-template.php' ) ) {

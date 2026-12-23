@@ -55,11 +55,14 @@ function sln_home_content_schema() {
 						'accent' => array( 'Headline, orange line', 'text' ),
 						'text'   => array( 'Text', 'textarea' ),
 						'cta'    => array( 'Button text', 'text' ),
+						'card_title' => array( 'Card title (right side)', 'text' ),
+						'card_text'  => array( 'Card line', 'text' ),
+						'card_tags'  => array( 'Card details, one per line', 'lines' ),
 					),
 					array(
-						array( 'lead' => 'Want more customers,', 'accent' => 'sales and appointments?', 'text' => 'Get a dedicated team for SEO, paid ads, websites and sales automation. We work together to bring you more of the customers your business needs.', 'cta' => 'Let’s talk about your business' ),
-						array( 'lead' => 'Spending on marketing but', 'accent' => 'not getting enough sales?', 'text' => 'We find where you are losing customers and improve your ads, website, tracking and follow ups.', 'cta' => 'Review my marketing' ),
-						array( 'lead' => 'Want customers to find you', 'accent' => 'before your competitors?', 'text' => 'Build your presence on Google, Maps and AI search. Give buyers a reason to trust your business.', 'cta' => 'Improve my visibility' ),
+						array( 'lead' => 'Want more customers,', 'accent' => 'sales and appointments?', 'text' => 'Get a dedicated team for SEO, paid ads, websites and sales automation. We work together to bring you more of the customers your business needs.', 'cta' => 'Let’s talk about your business', 'card_title' => 'More customers', 'card_text' => 'Get more customers, sales and appointments.', 'card_tags' => "SEO\nPaid ads\nWebsites\nSales automation" ),
+						array( 'lead' => 'Spending on marketing but', 'accent' => 'not getting enough sales?', 'text' => 'We find where you are losing customers and improve your ads, website, tracking and follow ups.', 'cta' => 'Review my marketing', 'card_title' => 'Stop losing customers', 'card_text' => 'We find where you lose them and fix it.', 'card_tags' => "Ads\nWebsite\nTracking\nFollow ups" ),
+						array( 'lead' => 'Want customers to find you', 'accent' => 'before your competitors?', 'text' => 'Build your presence on Google, Maps and AI search. Give buyers a reason to trust your business.', 'cta' => 'Improve my visibility', 'card_title' => 'Be found first', 'card_text' => 'Show up before your competitors.', 'card_tags' => "Google\nMaps\nAI search\nTrust" ),
 					),
 				),
 			),
@@ -88,7 +91,6 @@ function sln_home_content_schema() {
 		'why'      => array(
 			'label'  => '3. Why Smart Leading Solutions',
 			'fields' => array(
-				'eyebrow' => array( 'Small label', 'text', 'Why Smart Leading Solutions?' ),
 				'title'   => array( 'Headline, first line', 'text', 'Good people.' ),
 				'accent'  => array( 'Headline, second line', 'text', 'Working for your business.' ),
 				'text'    => array( 'Text', 'textarea', 'When you hire us, you get a team that knows your market, cares about your money and takes responsibility for the work.' ),
@@ -112,7 +114,6 @@ function sln_home_content_schema() {
 		'services' => array(
 			'label'  => '4. Services',
 			'fields' => array(
-				'eyebrow'    => array( 'Small label', 'text', 'Our services' ),
 				'title'      => array( 'Headline, first line', 'text', 'What do you need to' ),
 				'accent'     => array( 'Headline, blue line', 'text', 'grow your business?' ),
 				'text'       => array( 'Text', 'textarea', 'Choose the service you need, or let us take care of your entire marketing and sales setup.' ),
@@ -144,7 +145,6 @@ function sln_home_content_schema() {
 		'leads'    => array(
 			'label'  => '6. Lead tracking & sales',
 			'fields' => array(
-				'eyebrow' => array( 'Small label', 'text', 'Lead tracking & sales management' ),
 				'title'   => array( 'Headline, first line', 'text', 'Never let a good lead' ),
 				'accent'  => array( 'Headline, blue line', 'text', 'go to waste.' ),
 				'text'    => array( 'Text', 'textarea', 'We connect your website, ads, phone calls and GoHighLevel CRM so your team can track every inquiry, follow up and manage sales in one place.' ),
@@ -164,36 +164,9 @@ function sln_home_content_schema() {
 				),
 			),
 		),
-		'clients'  => array(
-			'label'  => '7. Client work',
-			'fields' => array(
-				'eyebrow'     => array( 'Small label', 'text', 'Our client work' ),
-				'title'       => array( 'Headline, first line', 'text', 'From their first customers to' ),
-				'accent'      => array( 'Headline, blue line', 'text', 'million dollar businesses.' ),
-				'count'       => array( 'Big number (digits only)', 'text', '30' ),
-				'suffix'      => array( 'After the number', 'text', '+' ),
-				'metric_text' => array( 'Text beside the number', 'textarea', 'Businesses helped to grow, with selected clients reaching over $1 million in annual sales.' ),
-				'link_label'  => array( 'Link text on each card', 'text', 'Visit client website' ),
-				'cards'       => array(
-					'Client cards (screenshots stay the same)',
-					'rows',
-					array(
-						'name' => array( 'Client name', 'text' ),
-						'text' => array( 'Text', 'textarea' ),
-						'url'  => array( 'Website', 'url' ),
-					),
-					array(
-						array( 'name' => 'Kitchen Cabinet Design', 'text' => 'Built online demand and supported expansion into two locations.', 'url' => 'https://www.kitchencabinetdesign.us/' ),
-						array( 'name' => 'Columbus Cabinets City', 'text' => 'Helped grow cabinet sales and expand into flooring.', 'url' => 'https://columbuscabinetscity.com/' ),
-						array( 'name' => 'Badger Granite', 'text' => 'Helped build countertop demand and expand into cabinets.', 'url' => 'https://badgergranite.com/' ),
-					),
-				),
-			),
-		),
 		'final'    => array(
-			'label'  => '8. Final call to action',
+			'label'  => '7. Final call to action',
 			'fields' => array(
-				'eyebrow'     => array( 'Small label', 'text', 'Let’s talk' ),
 				'title'       => array( 'Headline, first line', 'text', 'Tell us what is' ),
 				'accent'      => array( 'Headline, underlined line', 'text', 'holding your business back.' ),
 				'text'        => array( 'Text', 'textarea', 'More customers? Poor lead quality? A website that does not sell? We will look at your business and discuss what needs to change.' ),

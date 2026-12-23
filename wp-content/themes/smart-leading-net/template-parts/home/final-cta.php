@@ -23,7 +23,7 @@ $fc              = sln_home_content()['final'];
 $final_underline = trailingslashit( content_url( '/uploads/2026/05' ) ) . rawurlencode( 'vector_43_stroke.svg' );
 ?>
 
-<section class="starts-cta home-final" aria-labelledby="home-final-heading">
+<section class="starts-cta home-final" aria-labelledby="home-final-heading" data-home-final>
 	<div class="sls-container starts-cta__wrap">
 		<div
 			class="starts-cta__card"
@@ -32,15 +32,14 @@ $final_underline = trailingslashit( content_url( '/uploads/2026/05' ) ) . rawurl
 			<?php endif; ?>
 		>
 			<div class="starts-cta__overlay" aria-hidden="true"></div>
+			<div class="home-final__glow" aria-hidden="true"></div>
 
 			<div class="starts-cta__inner">
 				<div class="starts-cta__content">
-					<p class="home-eyebrow home-eyebrow--light"><?php echo esc_html( $fc['eyebrow'] ); ?></p>
 					<h2 id="home-final-heading" class="starts-cta__heading home-final__heading">
 						<?php echo esc_html( $fc['title'] ); ?>
 						<span class="starts-cta__growth-wrap">
-							<span class="starts-cta__growth-text"><?php echo esc_html( $fc['accent'] ); ?></span>
-							<img class="starts-cta__growth-underline" src="<?php echo esc_url( $final_underline ); ?>" alt="" width="223" height="13" loading="lazy" decoding="async">
+							<span class="starts-cta__growth-text" style="--final-underline: url('<?php echo esc_url( $final_underline ); ?>');"><?php echo esc_html( $fc['accent'] ); ?></span>
 						</span>
 					</h2>
 
@@ -50,7 +49,7 @@ $final_underline = trailingslashit( content_url( '/uploads/2026/05' ) ) . rawurl
 				<form class="starts-cta__form" action="<?php echo esc_url( sln_home_contact_url() ); ?>" method="get">
 					<label class="starts-cta__field">
 						<span class="screen-reader-text"><?php esc_html_e( 'Your website', 'smart-leading-net' ); ?></span>
-						<input class="starts-cta__input" type="url" name="website" placeholder="<?php echo esc_attr( $fc['placeholder'] ); ?>" autocomplete="url">
+						<input class="starts-cta__input" type="url" name="website" placeholder="<?php echo esc_attr( $fc['placeholder'] ); ?>" autocomplete="url" data-type-examples="<?php echo esc_attr( wp_json_encode( array( 'yourbusiness.com', 'yourclinic.com', 'yourstore.com' ) ) ); ?>">
 					</label>
 
 					<?php

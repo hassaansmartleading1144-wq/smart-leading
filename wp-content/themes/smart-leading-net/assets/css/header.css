@@ -6,8 +6,11 @@
    Site Header Wrapper
    -------------------------------------------------------------------------- */
 
+/* The whole header sticks, shifted up by the blue top bar's height
+   (--header-top-h, set by main.js) so only the main menu bar stays. */
 .site-header {
-	position: relative;
+	position: sticky;
+	top: calc(-1 * var(--header-top-h, 45px));
 	z-index: 1030;
 }
 

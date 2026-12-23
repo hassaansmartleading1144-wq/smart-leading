@@ -142,7 +142,6 @@ function sln_preload_critical_backgrounds() {
 			$preloads[] = $workflow_bg;
 		}
 
-		$preloads[] = content_url( '/uploads/2026/05/bg-businesses.webp' );
 	}
 
 	foreach ( array_unique( $preloads ) as $image_url ) {
