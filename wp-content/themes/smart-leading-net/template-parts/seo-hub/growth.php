@@ -63,6 +63,9 @@ $tiles = array(
 						<?php if ( $pack['term'] ) : ?>
 							<li class="is-term"><?php echo sln_home_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $pack['term'] ); ?></li>
 						<?php endif; ?>
+						<?php if ( ! empty( $pack['talk'] ) ) : ?>
+							<li class="is-term"><a class="sh-link" href="#contact"><?php echo esc_html( $pack['talk'] ); ?> <?php echo sln_home_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></li>
+						<?php endif; ?>
 						<?php foreach ( $pack['items'] as $item ) : ?>
 							<li><?php echo sln_home_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $item ); ?></li>
 						<?php endforeach; ?>
