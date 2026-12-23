@@ -83,7 +83,7 @@ function sln_about_ai_steps() {
 /**
  * How we work differently: three points and the numbers band.
  *
- * Sources: 2018 (trust copy), 50+ (owner), 34 projects / 4 countries /
+ * Sources: 2018 (trust copy), 50+ and 100+ projects (owner), 4 countries /
  * 13 states (output/case-studies/projects.json, Cypress Dental removed).
  *
  * @return array<string, array>
@@ -98,7 +98,7 @@ function sln_about_approach() {
 		'numbers' => array(
 			array( 'value' => 2018, 'suffix' => '', 'label' => 'Serving clients since', 'plain' => true ),
 			array( 'value' => 50, 'suffix' => '+', 'label' => 'Brands and businesses served' ),
-			array( 'value' => 34, 'suffix' => '', 'label' => 'Client projects delivered' ),
+			array( 'value' => 100, 'suffix' => '+', 'label' => 'Client projects delivered' ),
 			array( 'value' => 4, 'suffix' => '', 'label' => 'Countries with clients' ),
 			array( 'value' => 13, 'suffix' => '', 'label' => 'US states' ),
 		),
