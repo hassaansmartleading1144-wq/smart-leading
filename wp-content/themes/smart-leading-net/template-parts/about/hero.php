@@ -1,7 +1,7 @@
 <?php
 /**
- * About Us: hero with trust chips and a company facts card whose rows
- * tick in one by one. Data: sln_about_hero() (inc/about-page.php).
+ * About Us: hero with a company facts card whose rows tick in one
+ * by one. Data: sln_about_hero() (inc/about-page.php).
  *
  * @package Smart_Leading_Net
  */
@@ -29,15 +29,6 @@ $hero = sln_about_hero();
 			</h1>
 
 			<p class="sln-about-hero__lede"><?php esc_html_e( 'A US-based, AI-powered digital marketing agency and Google Partner, helping service businesses grow since 2018.', 'smart-leading-net' ); ?></p>
-
-			<ul class="sln-about-chips" data-about-chips>
-				<?php foreach ( $hero['chips'] as $i => $chip ) : ?>
-					<li class="sln-about-chips__item" style="--i: <?php echo (int) $i; ?>">
-						<?php echo sln_home_icon( $chip['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php echo esc_html( $chip['text'] ); ?>
-					</li>
-				<?php endforeach; ?>
-			</ul>
 
 			<div class="sln-about-hero__actions">
 				<a class="sln-about-btn sln-about-btn--primary" href="<?php echo esc_url( sln_about_url( 'contact-us' ) ); ?>">

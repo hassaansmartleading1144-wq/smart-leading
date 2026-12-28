@@ -4,7 +4,8 @@
  *
  * Sections follow the owner-approved plan (work/brand-foundation/03 + 04,
  * 22 Dec 2026). Content lives in inc/about-page.php and inc/regional-leads.php.
- * "Our story" (a timeline) goes after "Who we are" once the owner sends it.
+ * The founder profile was added on 28 Dec 2026 (owner). "Our story" (a
+ * timeline) goes after "Who we are" once the owner sends it.
  *
  * @package Smart_Leading_Net
  */
@@ -23,11 +24,12 @@ while ( have_posts() ) :
 	<?php
 	get_template_part( 'template-parts/about/hero' );
 	get_template_part( 'template-parts/about/who' );
+	get_template_part( 'template-parts/about/founder' );
+	get_template_part( 'template-parts/about/regional-leads' );
 	get_template_part( 'template-parts/about/services' );
 	get_template_part( 'template-parts/about/ai' );
 	get_template_part( 'template-parts/about/approach' );
 	get_template_part( 'template-parts/about/contract' );
-	get_template_part( 'template-parts/about/regional-leads' );
 	get_template_part( 'template-parts/home/trust' );
 	get_template_part(
 		'template-parts/home/cases',

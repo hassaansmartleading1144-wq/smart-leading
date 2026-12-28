@@ -5,10 +5,8 @@
 (function () {
 	'use strict';
 
-	var root = document.querySelector('.sls-founders-page');
-	if (!root) {
-		return;
-	}
+	// The page has several wrappers: shared sections sit between them.
+	document.querySelectorAll('.sls-founders-page').forEach(function (root) {
 
 	// Collapse long course lists.
 	root.querySelectorAll('[data-sfp-collapse]').forEach(function (list) {
@@ -63,5 +61,6 @@
 	}, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
 	root.querySelectorAll('.sfp-reveal').forEach(function (el) {
 		io.observe(el);
+	});
 	});
 })();

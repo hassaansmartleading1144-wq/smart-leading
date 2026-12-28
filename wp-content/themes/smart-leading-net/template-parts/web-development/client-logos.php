@@ -19,7 +19,7 @@ if ( ! $logos ) {
 
 <section class="wd-logos" aria-label="<?php esc_attr_e( 'Our clients', 'smart-leading-net' ); ?>">
 	<div class="wd-wrap wd-logos__layout">
-		<p class="wd-logos__title"><?php esc_html_e( 'Trusted by 50+ brands and businesses', 'smart-leading-net' ); ?></p>
+		<p class="wd-logos__title"><?php esc_html_e( 'Trusted by 300+ brands and businesses', 'smart-leading-net' ); ?></p>
 		<div class="wd-logos__row">
 			<div class="wd-logos__track">
 				<?php for ( $copy = 0; $copy < 2; $copy++ ) : ?>

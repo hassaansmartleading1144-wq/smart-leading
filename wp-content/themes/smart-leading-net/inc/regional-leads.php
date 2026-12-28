@@ -18,6 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Regional heads, in map order (west to east).
  *
  * US team works in Austin, Texas (owner, 22 Dec 2026).
+ * summary, timezone and clock are used by the homepage section
+ * (template-parts/home/regional-heads.php). The clock shows the market's time,
+ * not where the person sits.
  * Map position: x = longitude + 180, y = 80 - latitude, matching the
  * viewBox of assets/images/world-dots.svg (0 0 360 136).
  *
@@ -34,6 +37,9 @@ function sln_regional_leads() {
 			'title'     => __( 'Managing Partner, United States', 'smart-leading-net' ),
 			'place'     => __( 'Austin, Texas', 'smart-leading-net' ),
 			'bio'       => __( 'Muhammed Erenay heads Smart Leading Solutions LLC in the United States. A Columbus, Ohio business owner himself, he runs Rug Gallery, Columbus Cabinet City and Columbus Flooring City, so he judges marketing the way our clients do: by calls, showroom visits and booked estimates.', 'smart-leading-net' ),
+			'summary'   => __( 'Leads our US team in Austin, Texas. Also owns Rug Gallery, Columbus Cabinet City and Columbus Flooring City, so results are judged the way you judge them: calls, showroom visits and booked estimates.', 'smart-leading-net' ),
+			'timezone'  => 'America/Chicago',
+			'clock'     => __( 'Austin time', 'smart-leading-net' ),
 			'leads'     => array(
 				__( 'Our team in the United States', 'smart-leading-net' ),
 				__( 'Strategy and budget planning with US clients', 'smart-leading-net' ),
@@ -55,6 +61,9 @@ function sln_regional_leads() {
 			'title'     => __( 'Head of Australia', 'smart-leading-net' ),
 			'place'     => __( 'Australia', 'smart-leading-net' ),
 			'bio'       => __( 'Recep Kırkıl heads Smart Leading Solutions LLC in Australia. He leads our Australian team and works directly with Australian businesses, from the first call to the monthly results review, in their own time zone.', 'smart-leading-net' ),
+			'summary'   => __( 'Leads our Australian team and works with clients directly, from the first call to the monthly results review.', 'smart-leading-net' ),
+			'timezone'  => 'Australia/Sydney',
+			'clock'     => __( 'Sydney time', 'smart-leading-net' ),
 			'leads'     => array(
 				__( 'Our team in Australia', 'smart-leading-net' ),
 				__( 'Client relationships and onboarding', 'smart-leading-net' ),
@@ -76,6 +85,9 @@ function sln_regional_leads() {
 			'title'     => __( 'Head of UK', 'smart-leading-net' ),
 			'place'     => __( 'United Kingdom', 'smart-leading-net' ),
 			'bio'       => __( 'Usama Zaid heads Smart Leading Solutions LLC in the United Kingdom. He leads our UK team and is the main contact for British businesses, keeping plans, budgets and reporting in their own time zone.', 'smart-leading-net' ),
+			'summary'   => __( 'Leads our UK team and is the main contact for British businesses, from the first plan and budget to the monthly report.', 'smart-leading-net' ),
+			'timezone'  => 'Europe/London',
+			'clock'     => __( 'UK time', 'smart-leading-net' ),
 			'leads'     => array(
 				__( 'Our team in the United Kingdom', 'smart-leading-net' ),
 				__( 'New client conversations and onboarding', 'smart-leading-net' ),
@@ -97,6 +109,9 @@ function sln_regional_leads() {
 			'title'     => __( 'Head of International & Europe', 'smart-leading-net' ),
 			'place'     => __( 'Europe', 'smart-leading-net' ),
 			'bio'       => __( 'Farooq Saleh heads Smart Leading Solutions LLC in Europe and our international markets. He leads the team that serves clients outside the US, UK and Australia, and turns different languages, search habits and ad rules into one clear plan.', 'smart-leading-net' ),
+			'summary'   => __( 'Leads our team for Europe and international markets, and turns different languages, search habits and ad rules into one clear plan.', 'smart-leading-net' ),
+			'timezone'  => 'Europe/Paris',
+			'clock'     => __( 'Central Europe time', 'smart-leading-net' ),
 			'leads'     => array(
 				__( 'Our team in Europe and international markets', 'smart-leading-net' ),
 				__( 'Client relationships outside the US, UK and Australia', 'smart-leading-net' ),
@@ -135,10 +150,20 @@ function sln_is_about_page() {
 }
 
 /**
- * Section assets, About page only.
+ * Whether the page shows the founder profile and the regional heads
+ * (About page and Founders page).
+ *
+ * @return bool
+ */
+function sln_shows_leadership() {
+	return sln_is_about_page() || is_page_template( 'founders-behind.php' );
+}
+
+/**
+ * Section assets, About and Founders pages.
  */
 function sln_regional_leads_assets() {
-	if ( ! sln_is_about_page() ) {
+	if ( ! sln_shows_leadership() ) {
 		return;
 	}
 	wp_enqueue_style( 'sln-regional-leads', SLN_THEME_URI . '/assets/css/regional-leads.css', array(), SLN_THEME_VERSION . '.2' );
@@ -147,11 +172,13 @@ function sln_regional_leads_assets() {
 add_action( 'wp_enqueue_scripts', 'sln_regional_leads_assets' );
 
 /**
- * Organization + Person schema for the regional heads (About page only).
+ * Organization + Person schema for the regional heads (homepage, About and
+ * Founders pages; the @ids point at the About page on all, so they are one set
+ * of people).
  * The Organization @id matches the one SEO plugins use, so the nodes merge.
  */
 function sln_regional_leads_schema() {
-	if ( ! sln_is_about_page() ) {
+	if ( ! is_front_page() && ! sln_shows_leadership() ) {
 		return;
 	}
 
@@ -161,7 +188,7 @@ function sln_regional_leads_schema() {
 	foreach ( sln_regional_leads() as $lead ) {
 		$person = array(
 			'@type'        => 'Person',
-			'@id'          => get_permalink() . '#lead-' . $lead['slug'],
+			'@id'          => sln_about_url( 'about-us' ) . '#lead-' . $lead['slug'],
 			'name'         => $lead['name'],
 			'jobTitle'     => $lead['title'],
 			'description'  => $lead['bio'],

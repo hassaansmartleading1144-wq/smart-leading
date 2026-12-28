@@ -200,6 +200,9 @@ function sln_founders_render_meta_box( $post ) {
 				<?php sln_founders_media_field( sln_founders_field_name( 'founders', $fi, 'photo_id' ), (int) $f['photo_id'], __( 'Choose photo', 'smart-leading-net' ) ); ?>
 
 				<h4><?php esc_html_e( 'Profile', 'smart-leading-net' ); ?></h4>
+				<?php if ( sln_about_founder()['name'] === $f['name'] ) : ?>
+					<p class="description"><?php esc_html_e( 'This profile now shows the shared text, numbers and links used on the About page. Only the photo and name in the page banner come from this box; courses are saved here but not shown.', 'smart-leading-net' ); ?></p>
+				<?php endif; ?>
 				<div class="sfa__grid">
 					<div class="sfa__field"><label><?php esc_html_e( 'Name', 'smart-leading-net' ); ?><input type="text" name="<?php echo esc_attr( sln_founders_field_name( 'founders', $fi, 'name' ) ); ?>" value="<?php echo esc_attr( $f['name'] ); ?>" required></label></div>
 					<div class="sfa__field"><label><?php esc_html_e( 'Role', 'smart-leading-net' ); ?><input type="text" name="<?php echo esc_attr( sln_founders_field_name( 'founders', $fi, 'role' ) ); ?>" value="<?php echo esc_attr( $f['role'] ); ?>"></label></div>

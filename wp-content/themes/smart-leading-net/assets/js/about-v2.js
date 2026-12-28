@@ -236,12 +236,16 @@
 	}
 
 	whenSeen('[data-about-reveal]');
-	whenSeen('[data-about-chips]');
 	whenSeen('[data-about-group]', null, 0.25);
 	whenSeen('[data-about-facts]', null, 0.3);
 	whenSeen('[data-about-numbers]', function (el) {
 		Array.prototype.forEach.call(el.querySelectorAll('[data-about-count]'), countUp);
 	}, 0.3);
+
+	whenSeen('[data-about-founder-photo]', null, 0.25);
+	whenSeen('[data-about-founder-stats]', function (el) {
+		Array.prototype.forEach.call(el.querySelectorAll('[data-about-count]'), countUp);
+	}, 0.25);
 
 	initWords();
 	initScan();
