@@ -28,18 +28,12 @@ function sln_about_url( $path ) {
 }
 
 /**
- * Hero: trust chips and the company facts card.
+ * Hero: the company facts card.
  *
  * @return array<string, array>
  */
 function sln_about_hero() {
 	return array(
-		'chips' => array(
-			array( 'icon' => 'badge', 'text' => 'Google Partner' ),
-			array( 'icon' => 'shield', 'text' => 'US-registered LLC' ),
-			array( 'icon' => 'calendar', 'text' => 'Milestones in writing' ),
-			array( 'icon' => 'globe', 'text' => 'Teams in 4 regions' ),
-		),
 		'facts' => array(
 			array( 'icon' => 'key', 'label' => 'Company', 'value' => 'Smart Leading Solutions LLC' ),
 			array( 'icon' => 'shield', 'label' => 'Registered', 'value' => 'United States' ),
@@ -47,6 +41,62 @@ function sln_about_hero() {
 			array( 'icon' => 'calendar', 'label' => 'Founded', 'value' => '2018' ),
 			array( 'icon' => 'globe', 'label' => 'Regions', 'value' => 'USA · UK · Europe · Australia' ),
 			array( 'icon' => 'badge', 'label' => 'Partner', 'value' => 'Google Partner' ),
+		),
+	);
+}
+
+/**
+ * Founder profile (owner's text and numbers, 28 Dec 2026). Shown on the About
+ * page and the Founders page. No certificates (owner, 28 Dec 2026).
+ *
+ * @return array<string, mixed>
+ */
+function sln_about_founder() {
+	return array(
+		'name'      => 'Aqib Khan',
+		'title'     => 'Founder & CEO',
+		'roles'     => array(
+			array( 'icon' => 'badge', 'text' => 'Founder & CEO' ),
+			array( 'icon' => 'trend', 'text' => 'Business Growth Strategist' ),
+			array( 'icon' => 'sparkle', 'text' => 'AI Marketing Expert' ),
+		),
+		'bio'       => array(
+			'Aqib Khan is an entrepreneur, business growth strategist and digital marketing expert with over 10 years of industry experience.',
+			'His expertise goes beyond traditional marketing. He understands how customers think, why businesses lose sales, where marketing budgets are wasted and how technology can improve business performance.',
+			'As the Founder and CEO of Smart Leading Solutions LLC, he leads a team of specialists working across marketing, artificial intelligence, software development, data analytics and business automation.',
+		),
+		'mission'   => 'His mission is simple: help businesses earn more, spend smarter and build sustainable growth.',
+		'goals'     => array(
+			array( 'icon' => 'revenue', 'text' => 'Earn more' ),
+			array( 'icon' => 'wallet', 'text' => 'Spend smarter' ),
+			array( 'icon' => 'trend', 'text' => 'Sustainable growth' ),
+		),
+		'belief'    => 'He believes that marketing should not be measured by traffic, clicks or impressions alone. It should be measured by the real value it brings to a business.',
+		'metrics'   => array( 'Traffic', 'Clicks', 'Impressions' ),
+		'approach'  => 'His approach combines customer psychology, market research, data, technology and business intelligence to turn growth opportunities into measurable results.',
+		'growth'    => array( 'value' => 15, 'label' => 'Sales growth achieved for a cabinet business over five years' ),
+		'stats'     => array(
+			array( 'value' => 10, 'suffix' => '+', 'label' => 'Years of industry experience', 'icon' => 'award' ),
+			array( 'value' => 300, 'suffix' => '+', 'label' => 'Businesses served', 'icon' => 'bag' ),
+			array( 'value' => 30, 'suffix' => '+', 'label' => 'Team members', 'icon' => 'users' ),
+			array( 'value' => 100, 'suffix' => '+', 'label' => 'Websites delivered', 'icon' => 'layout' ),
+		),
+		'since'     => array( 'value' => 2018, 'label' => 'Company journey began' ),
+		'expertise' => array(
+			array( 'icon' => 'trend', 'area' => 'Business Growth Strategy', 'value' => 'Revenue growth and market expansion' ),
+			array( 'icon' => 'chat', 'area' => 'Customer Psychology', 'value' => 'Understanding buying decisions' ),
+			array( 'icon' => 'search', 'area' => 'SEO and AI Search', 'value' => 'Reaching customers at the right time' ),
+			array( 'icon' => 'click', 'area' => 'Performance Marketing', 'value' => 'Better returns on marketing spend' ),
+			array( 'icon' => 'bot', 'area' => 'Artificial Intelligence', 'value' => 'Lower costs and higher productivity' ),
+			array( 'icon' => 'chart', 'area' => 'Data Analytics', 'value' => 'Smarter business decisions' ),
+			array( 'icon' => 'funnel', 'area' => 'Sales and CRM Systems', 'value' => 'Turning more inquiries into sales' ),
+			array( 'icon' => 'users', 'area' => 'Business Leadership', 'value' => 'Building teams and scalable operations' ),
+			array( 'icon' => 'cpu', 'area' => 'Digital Transformation', 'value' => 'Preparing businesses for the future' ),
+		),
+		'socials'   => array(
+			'linkedin'  => array( 'label' => 'LinkedIn', 'url' => 'https://www.linkedin.com/in/aqib-khan-bba594240' ),
+			'facebook'  => array( 'label' => 'Facebook', 'url' => 'https://www.facebook.com/share/1FA8sjPQK9/' ),
+			'instagram' => array( 'label' => 'Instagram', 'url' => 'https://www.instagram.com/aqibkhandigital/' ),
 		),
 	);
 }
@@ -83,7 +133,7 @@ function sln_about_ai_steps() {
 /**
  * How we work differently: three points and the numbers band.
  *
- * Sources: 2018 (trust copy), 50+ and 100+ projects (owner), 4 countries /
+ * Sources: 2018 (trust copy), 300+ businesses and 300+ projects (owner, 28 Dec 2026), 4 countries /
  * 13 states (output/case-studies/projects.json, Cypress Dental removed).
  *
  * @return array<string, array>
@@ -97,8 +147,8 @@ function sln_about_approach() {
 		),
 		'numbers' => array(
 			array( 'value' => 2018, 'suffix' => '', 'label' => 'Serving clients since', 'plain' => true ),
-			array( 'value' => 50, 'suffix' => '+', 'label' => 'Brands and businesses served' ),
-			array( 'value' => 100, 'suffix' => '+', 'label' => 'Client projects delivered' ),
+			array( 'value' => 300, 'suffix' => '+', 'label' => 'Brands and businesses served' ),
+			array( 'value' => 300, 'suffix' => '+', 'label' => 'Client projects delivered' ),
 			array( 'value' => 4, 'suffix' => '', 'label' => 'Countries with clients' ),
 			array( 'value' => 13, 'suffix' => '', 'label' => 'US states' ),
 		),
@@ -181,7 +231,7 @@ function sln_about_faq() {
  * logo strip and case study fan.
  */
 function sln_about_page_assets() {
-	if ( ! function_exists( 'sln_is_about_page' ) || ! sln_is_about_page() ) {
+	if ( ! function_exists( 'sln_shows_leadership' ) || ! sln_shows_leadership() ) {
 		return;
 	}
 
@@ -190,6 +240,10 @@ function sln_about_page_assets() {
 
 	wp_enqueue_style( 'sln-about-v2', SLN_THEME_URI . '/assets/css/about-v2.css', array( 'sln-main' ), file_exists( $css ) ? (string) filemtime( $css ) : SLN_THEME_VERSION );
 	wp_enqueue_script( 'sln-about-v2', SLN_THEME_URI . '/assets/js/about-v2.js', array(), file_exists( $js ) ? (string) filemtime( $js ) : SLN_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+
+	if ( ! sln_is_about_page() ) {
+		return;
+	}
 
 	// Proof: homepage logo strip + case study fan.
 	wp_enqueue_style( 'sln-home-trust', SLN_THEME_URI . '/assets/css/home-trust.css', array( 'sln-main' ), SLN_THEME_VERSION );
@@ -228,3 +282,42 @@ function sln_about_faq_schema() {
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'sln_about_faq_schema', 30 );
+
+/**
+ * Founder as a Person, linked to the Organization node that
+ * inc/regional-leads.php prints (same @id, so the two merge).
+ */
+function sln_about_founder_schema() {
+	if ( ! function_exists( 'sln_shows_leadership' ) || ! sln_shows_leadership() ) {
+		return;
+	}
+
+	$founder = sln_about_founder();
+	$org_id  = home_url( '/#organization' );
+	$id      = sln_about_url( 'about-us' ) . '#founder';
+
+	$graph = array(
+		'@context' => 'https://schema.org',
+		'@graph'   => array(
+			array(
+				'@type'   => 'Organization',
+				'@id'     => $org_id,
+				'founder' => array( '@id' => $id ),
+			),
+			array(
+				'@type'         => 'Person',
+				'@id'           => $id,
+				'name'          => $founder['name'],
+				'jobTitle'      => $founder['title'],
+				'description'   => $founder['bio'][0],
+				'image'         => content_url( '/uploads/2026/10/aqib-khan-ceo-smart-leading-solutions.webp' ),
+				'worksFor'      => array( '@id' => $org_id ),
+				'knowsAbout'    => wp_list_pluck( $founder['expertise'], 'area' ),
+				'sameAs'        => array_values( wp_list_pluck( $founder['socials'], 'url' ) ),
+			),
+		),
+	);
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'sln_about_founder_schema', 25 );

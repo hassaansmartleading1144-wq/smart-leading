@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage trust strip — "Trusted by 50+ brands and businesses" with two
+ * Homepage trust strip — "Trusted by 300+ brands and businesses" with two
  * rows of client logos moving in opposite directions.
  *
  * Logos come from the Credibility settings (sln_get_credibility_logos()),
@@ -29,7 +29,7 @@ $rows = array_filter( array( array_slice( $logos, 0, $half ), array_slice( $logo
 		<div class="home-trust__head" data-home-reveal>
 			<h2 id="home-trust-heading" class="home-section-head__title home-trust__title">
 				<?php esc_html_e( 'Trusted by', 'smart-leading-net' ); ?>
-				<span class="home-accent"><?php esc_html_e( '50+ brands', 'smart-leading-net' ); ?></span>
+				<span class="home-accent"><?php esc_html_e( '300+ brands', 'smart-leading-net' ); ?></span>
 				<?php esc_html_e( 'and businesses', 'smart-leading-net' ); ?>
 			</h2>
 			<p class="home-trust__lede"><?php esc_html_e( 'From their first customers to million dollar businesses, these companies trust us with their growth.', 'smart-leading-net' ); ?></p>

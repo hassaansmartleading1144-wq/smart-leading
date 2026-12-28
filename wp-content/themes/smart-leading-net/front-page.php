@@ -19,6 +19,7 @@ get_template_part( 'template-parts/home/offer' );
 get_template_part( 'template-parts/home/lead-system' );
 get_template_part( 'template-parts/home/trust' );
 get_template_part( 'template-parts/home/cases' );
+get_template_part( 'template-parts/home/regional-heads' );
 if ( function_exists( 'sln_team_strip' ) ) {
 	sln_team_strip();
 }

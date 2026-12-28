@@ -5,6 +5,10 @@
  *
  * Founders page. Founder photos, bios, socials and courses are edited in the
  * "Founders Page" meta box on this page (inc/founders-page-admin.php).
+ * Aqib Khan's profile is the shared one from the About page
+ * (template-parts/about/founder.php), and the regional heads follow the
+ * founders (owner, 28 Dec 2026). Those two parts bring their own styles, so
+ * they sit outside the .sls-founders-page wrappers.
  *
  * @package Smart_Leading_Net
  */
@@ -22,9 +26,18 @@ while ( have_posts() ) :
 	$sfp_hero     = $sfp_data['hero'];
 	$sfp_founders = $sfp_data['founders'];
 	$sfp_editor   = current_user_can( 'edit_post', get_the_ID() );
+
+	// One title for Aqib on both pages.
+	$sfp_shared = sln_about_founder();
+	foreach ( $sfp_founders as $sfp_i => $sfp_f ) {
+		if ( $sfp_shared['name'] === $sfp_f['name'] ) {
+			$sfp_founders[ $sfp_i ]['role'] = $sfp_shared['title'];
+		}
+	}
 	?>
 
-<main id="primary" class="site-main sls-founders-page">
+<main id="primary" class="site-main">
+<div class="sls-founders-page">
 
 	<!-- ============ 1. Hero ============ -->
 	<section class="sfp-section sfp-hero" aria-labelledby="sfp-hero-title">
@@ -97,10 +110,33 @@ while ( have_posts() ) :
 	</section>
 
 	<!-- ============ 3. Founder profiles ============ -->
+</div>
 	<?php foreach ( $sfp_founders as $sfp_i => $sfp_f ) : ?>
-		<?php sln_founders_render_profile( $sfp_f, $sfp_i, $sfp_editor ); ?>
+		<?php if ( $sfp_shared['name'] === $sfp_f['name'] ) : ?>
+<div class="sln-about sln-about--founders">
+			<?php
+			get_template_part(
+				'template-parts/about/founder',
+				null,
+				array(
+					'id'        => $sfp_f['anchor'],
+					'label'     => __( 'Founder', 'smart-leading-net' ),
+					'expertise' => true,
+				)
+			);
+			?>
+</div>
+		<?php else : ?>
+<div class="sls-founders-page">
+			<?php sln_founders_render_profile( $sfp_f, $sfp_i, $sfp_editor ); ?>
+</div>
+		<?php endif; ?>
 	<?php endforeach; ?>
 
+	<!-- ============ Regional heads ============ -->
+	<?php get_template_part( 'template-parts/about/regional-leads' ); ?>
+
+<div class="sls-founders-page">
 	<!-- ============ 4. Principles ============ -->
 	<section class="sfp-section sfp-surface sfp-principles" aria-labelledby="sfp-principles-title">
 		<div class="sls-container">
@@ -144,6 +180,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+</div>
 </main>
 
 	<?php

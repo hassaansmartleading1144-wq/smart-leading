@@ -86,8 +86,8 @@ $rows  = $logos ? array_chunk( $logos, (int) ceil( count( $logos ) / 2 ) ) : arr
 		<dl class="sh-stats">
 			<div><dt>Agency credential</dt><dd><img src="<?php echo esc_url( SLN_THEME_URI . '/assets/images/partners/google-partner.webp' ); ?>" alt="Google Partner" width="316" height="70" loading="lazy" decoding="async"></dd></div>
 			<div><dt>Helping businesses since</dt><dd>2018</dd></div>
-			<div><dt>Projects completed</dt><dd>100+</dd></div>
-			<div><dt>Brands and businesses</dt><dd>50+</dd></div>
+			<div><dt>Projects completed</dt><dd>300+</dd></div>
+			<div><dt>Brands and businesses</dt><dd>300+</dd></div>
 		</dl>
 	</div>
 </section>

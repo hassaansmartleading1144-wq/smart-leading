@@ -240,38 +240,10 @@
 
 .sln-about .sln-about-hero__lede {
 	max-width: 54ch;
-	margin: 0 0 28px;
+	margin: 0 0 36px;
 	font-size: 19px;
 	line-height: 1.6;
 	color: var(--ab-text);
-}
-
-.sln-about-chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin: 0 0 36px;
-	padding: 0;
-	list-style: none;
-}
-
-.sln-about-chips__item {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 9px 14px;
-	border: 1px solid #d3def3;
-	border-radius: 999px;
-	background: #fff;
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--ab-ink);
-}
-
-.sln-about-chips__item .sls-home-icon {
-	width: 18px;
-	height: 18px;
-	color: var(--ab-blue);
 }
 
 .sln-about-hero__actions {
@@ -381,18 +353,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.sln-about-js .sln-about-chips__item {
-		opacity: 0;
-		transform: translateY(10px);
-		transition: opacity 0.45s ease, transform 0.55s var(--ab-ease);
-		transition-delay: calc(150ms + var(--i) * 90ms);
-	}
-
-	.sln-about-js .sln-about-chips.is-in .sln-about-chips__item {
-		opacity: 1;
-		transform: none;
-	}
-
 	.sln-about-js .sln-about-facts__row {
 		opacity: 0;
 		transform: translateX(14px);
@@ -509,6 +469,759 @@
 .sln-about-ticks__icon .sls-home-icon {
 	width: 20px;
 	height: 20px;
+}
+
+/* ==========================================================================
+   2b. Founder profile (owner, 28 Dec 2026)
+   ========================================================================== */
+
+.sln-about-founder {
+	padding: 0 0 var(--ab-space);
+	background: #fff;
+	scroll-margin-top: var(--header-height, 100px);
+}
+
+.sln-about-founder ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sln-about-founder__intro {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: 72px;
+	align-items: start;
+	padding-top: var(--ab-space);
+	border-top: 1px solid var(--ab-line);
+}
+
+.sln-about-founder__side {
+	position: sticky;
+	top: calc(var(--header-height, 100px) + 32px);
+}
+
+/* Founders page: follows a tinted section, so no divider line. */
+.sln-about--founders .sln-about-founder__intro {
+	border-top: 0;
+}
+
+/* Portrait on a solid orange block that slides out from behind it. */
+.sln-about-founder__photo {
+	position: relative;
+	margin: 0 18px 18px 0;
+	isolation: isolate;
+}
+
+.sln-about-founder__photo::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: 24px;
+	background: var(--ab-orange);
+	transform: translate(18px, 18px);
+	transition: transform 0.9s var(--ab-ease) 0.25s;
+}
+
+.sln-about-founder__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 4.7;
+	object-fit: cover;
+	object-position: 50% 70%;
+	border-radius: 24px;
+}
+
+.sln-about-founder__socials {
+	display: flex;
+	gap: 10px;
+	padding-top: 12px !important;
+}
+
+.sln-about-founder__socials a {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 14px;
+	background: var(--ab-tint);
+	color: var(--ab-blue);
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s var(--ab-ease);
+}
+
+.sln-about-founder__socials a:hover,
+.sln-about-founder__socials a:focus-visible {
+	background: var(--ab-blue);
+	color: #fff;
+	transform: translateY(-3px);
+}
+
+.sln-about-founder__socials svg {
+	width: 21px;
+	height: 21px;
+}
+
+.sln-about .sln-about-founder__name {
+	margin-bottom: 20px;
+	font-size: clamp(38px, 3.4vw + 8px, 60px);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+/* One joined strip: the title in solid blue, then what he is known for. */
+.sln-about-founder__roles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	overflow: hidden;
+	border: 1px solid var(--ab-line);
+	border-radius: 18px;
+}
+
+.sln-about-founder__roles li {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 20px;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ab-ink);
+}
+
+.sln-about-founder__roles li + li {
+	border-left: 1px solid var(--ab-line);
+}
+
+.sln-about-founder__roles li:first-child {
+	background: var(--ab-blue);
+	color: #fff;
+}
+
+.sln-about-founder__roles .sls-home-icon {
+	width: 28px;
+	height: 28px;
+	color: var(--ab-orange);
+}
+
+.sln-about-founder__roles li:first-child .sls-home-icon {
+	color: #fff;
+}
+
+.sln-about .sln-about-founder__lede {
+	margin: 32px 0 20px;
+	font-size: clamp(20px, 0.7vw + 14px, 24px);
+	font-weight: 600;
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+	color: var(--ab-ink);
+}
+
+.sln-about .sln-about-founder__text {
+	margin: 0 0 18px;
+	font-size: 18px;
+	line-height: 1.7;
+	color: var(--ab-text);
+}
+
+.sln-about .sln-about-founder__text--last {
+	margin-bottom: 0;
+}
+
+/* Mission and belief -------------------------------------------------------- */
+
+.sln-about-founder__beliefs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 64px;
+}
+
+.sln-about-founder__belief {
+	display: flex;
+	flex-direction: column;
+	padding: 36px;
+	border-radius: 24px;
+	background: var(--ab-tint);
+}
+
+.sln-about-founder__belief--mission {
+	background: var(--ab-blue);
+}
+
+.sln-about .sln-about-founder__belief h3 {
+	margin: 0 0 14px;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--ab-blue);
+}
+
+.sln-about .sln-about-founder__belief p {
+	margin: 0 0 36px;
+	font-size: clamp(20px, 0.9vw + 11px, 25px);
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: -0.012em;
+	color: var(--ab-ink);
+}
+
+.sln-about .sln-about-founder__belief--mission h3,
+.sln-about .sln-about-founder__belief--mission p {
+	color: #fff;
+}
+
+.sln-about-founder .sln-about-founder__goals {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+	margin-top: auto;
+}
+
+.sln-about-founder__goals li {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px;
+	border-radius: 14px;
+	background: #fff;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ab-ink);
+}
+
+.sln-about-founder__goals .sls-home-icon {
+	width: 24px;
+	height: 24px;
+	color: var(--ab-orange);
+}
+
+.sln-about-founder__measure {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: auto;
+}
+
+.sln-about-founder__measure > span {
+	padding: 11px 16px;
+	border-radius: 12px;
+	background: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--ab-text);
+}
+
+.sln-about-founder__measure > .sls-home-icon {
+	width: 20px;
+	height: 20px;
+	color: var(--ab-orange);
+}
+
+.sln-about-founder__measure strong {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 20px;
+	border-radius: 12px;
+	background: var(--ab-orange);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #fff;
+}
+
+.sln-about-founder__measure strong .sls-home-icon {
+	width: 18px;
+	height: 18px;
+	stroke-width: 3;
+}
+
+.sln-about .sln-about-founder__sub {
+	margin: 72px 0 24px;
+	font-size: clamp(24px, 1vw + 14px, 30px);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	color: var(--ab-ink);
+}
+
+/* Career highlights --------------------------------------------------------- */
+
+.sln-about-founder__stats {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: 20px;
+}
+
+.sln-about-founder__growth {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	padding: 36px 36px 28px;
+	border-radius: 24px;
+	background: #fff0e8;
+}
+
+.sln-about .sln-about-founder__growth p {
+	margin: 0;
+}
+
+.sln-about-founder__growth-value {
+	display: block;
+	margin-bottom: 14px;
+	font-size: clamp(64px, 5.6vw + 18px, 104px);
+	font-weight: 800;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+	color: #d9531b;
+}
+
+.sln-about-founder__growth-label {
+	display: block;
+	max-width: 26ch;
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--ab-ink);
+}
+
+.sln-about-founder__bars {
+	display: flex;
+	flex: 1;
+	gap: 20px;
+	min-height: 190px;
+}
+
+.sln-about-founder__bar {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 10px;
+	text-align: center;
+}
+
+/* The track is the space left above the label, so --h is a true ratio. */
+.sln-about-founder__bar i {
+	position: relative;
+	display: block;
+	flex: 1;
+}
+
+.sln-about-founder__bar i::before {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: var(--h);
+	border-radius: 10px 10px 0 0;
+	background: #e9a585;
+	transform-origin: center bottom;
+}
+
+.sln-about-founder__bar--now i::before {
+	background: var(--ab-orange);
+}
+
+.sln-about-founder__bar b {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #6b4636;
+}
+
+.sln-about-founder__tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.sln-about-founder__tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 172px;
+	padding: 28px;
+	overflow: hidden;
+	border-radius: 24px;
+	background: var(--ab-tint);
+}
+
+/* Large line icon, cropped by the corner. */
+.sln-about-founder__tile-icon {
+	position: absolute;
+	top: -14px;
+	right: -14px;
+	color: #b9cdf0;
+}
+
+.sln-about-founder__tile-icon .sls-home-icon {
+	width: 112px;
+	height: 112px;
+	stroke-width: 1.1;
+	transition: transform 0.6s var(--ab-ease);
+}
+
+.sln-about-founder__tile-value {
+	position: relative;
+	display: block;
+	margin-bottom: 8px;
+	font-size: clamp(42px, 2.8vw + 16px, 60px);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	font-variant-numeric: tabular-nums;
+	color: var(--ab-blue);
+}
+
+.sln-about-founder__tile-label {
+	position: relative;
+	display: block;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--ab-ink);
+}
+
+.sln-about-founder__tile--since {
+	flex-direction: row;
+	grid-column: 1 / -1;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 36px;
+	min-height: 140px;
+	background: var(--ab-blue);
+}
+
+.sln-about-founder__tile--since .sln-about-founder__tile-value,
+.sln-about-founder__tile--since .sln-about-founder__tile-label {
+	color: #fff;
+	white-space: nowrap;
+}
+
+/* Line that runs from the first year to today. */
+.sln-about-founder__journey {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 14px;
+}
+
+.sln-about-founder__journey i {
+	position: relative;
+	display: block;
+	flex: 1;
+	height: 4px;
+	border-radius: 4px;
+	background: #fff;
+	transform-origin: left center;
+}
+
+.sln-about-founder__journey b {
+	padding: 10px 18px;
+	border-radius: 12px;
+	background: var(--ab-orange);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #fff;
+}
+
+@media (hover: hover) {
+	.sln-about-founder__tile:hover .sln-about-founder__tile-icon .sls-home-icon {
+		transform: scale(1.12) rotate(-6deg);
+	}
+}
+
+/* Expertise ----------------------------------------------------------------- */
+
+.sln-about-founder__skills {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.sln-about-founder__skill {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 20px;
+	overflow: hidden;
+	border-radius: 18px;
+	background: var(--ab-tint-2);
+	isolation: isolate;
+}
+
+/* Solid blue fill that rises on hover. */
+.sln-about-founder__skill::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--ab-blue);
+	transform: scaleY(0);
+	transform-origin: center bottom;
+	transition: transform 0.45s var(--ab-ease);
+}
+
+.sln-about-founder__skill-icon {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: #fff;
+	color: var(--ab-blue);
+}
+
+.sln-about-founder__skill-icon .sls-home-icon {
+	width: 24px;
+	height: 24px;
+	transition: transform 0.45s var(--ab-ease);
+}
+
+.sln-about-founder__skill-copy {
+	display: block;
+	min-width: 0;
+}
+
+.sln-about-founder__skill-copy strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ab-ink);
+	transition: color 0.3s ease;
+}
+
+.sln-about-founder__skill-copy > span {
+	display: flex;
+	gap: 7px;
+	font-size: 15px;
+	line-height: 1.4;
+	color: var(--ab-text);
+	transition: color 0.3s ease;
+}
+
+.sln-about-founder__skill-copy .sls-home-icon {
+	width: 15px;
+	height: 15px;
+	margin-top: 3px;
+	color: var(--ab-orange);
+	transition: transform 0.45s var(--ab-ease);
+}
+
+@media (hover: hover) {
+	.sln-about-founder__skill:hover::before {
+		transform: none;
+	}
+
+	.sln-about-founder__skill:hover strong,
+	.sln-about-founder__skill:hover .sln-about-founder__skill-copy > span,
+	.sln-about-founder__skill:hover .sln-about-founder__skill-copy .sls-home-icon {
+		color: #fff;
+	}
+
+	.sln-about-founder__skill:hover .sln-about-founder__skill-copy .sls-home-icon {
+		transform: translateX(3px);
+	}
+
+	.sln-about-founder__skill:hover .sln-about-founder__skill-icon .sls-home-icon {
+		transform: scale(1.14);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sln-about-js .sln-about-founder__photo::before {
+		transform: none;
+	}
+
+	.sln-about-js .sln-about-founder__photo.is-in::before {
+		transform: translate(18px, 18px);
+	}
+
+	.sln-about-js .sln-about-founder__goals li,
+	.sln-about-js .sln-about-founder__measure > * {
+		opacity: 0;
+		transform: translateY(14px);
+		transition: opacity 0.45s ease, transform 0.6s var(--ab-ease);
+		transition-delay: calc(350ms + var(--i, 3) * 140ms);
+	}
+
+	.sln-about-js .sln-about-founder__measure strong {
+		transform: scale(0.8);
+		transition-delay: 950ms;
+	}
+
+	.sln-about-js .sln-about-founder__belief.is-in .sln-about-founder__goals li,
+	.sln-about-js .sln-about-founder__belief.is-in .sln-about-founder__measure > * {
+		opacity: 1;
+		transform: none;
+	}
+
+	.sln-about-js .sln-about-founder__growth,
+	.sln-about-js .sln-about-founder__tile {
+		opacity: 0;
+		transform: translateY(18px);
+		transition: opacity 0.5s ease, transform 0.6s var(--ab-ease);
+		transition-delay: calc(var(--i) * 80ms);
+	}
+
+	.sln-about-js .sln-about-founder__stats.is-in .sln-about-founder__growth,
+	.sln-about-js .sln-about-founder__stats.is-in .sln-about-founder__tile {
+		opacity: 1;
+		transform: none;
+	}
+
+	.sln-about-js .sln-about-founder__bar i::before {
+		transform: scaleY(0);
+		transition: transform 0.5s var(--ab-ease) 0.4s;
+	}
+
+	.sln-about-js .sln-about-founder__bar--now i::before {
+		transition: transform 1.3s var(--ab-ease) 0.7s;
+	}
+
+	.sln-about-js .sln-about-founder__stats.is-in .sln-about-founder__bar i::before {
+		transform: none;
+	}
+
+	.sln-about-js .sln-about-founder__journey i {
+		transform: scaleX(0);
+		transition: transform 1.2s var(--ab-ease) 0.7s;
+	}
+
+	.sln-about-js .sln-about-founder__stats.is-in .sln-about-founder__journey i {
+		transform: none;
+	}
+}
+
+@media (max-width: 1199px) {
+	.sln-about-founder__intro {
+		gap: 48px;
+	}
+
+	.sln-about-founder__skills {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sln-about-founder__belief {
+		padding: 28px;
+	}
+}
+
+@media (max-width: 991px) {
+	.sln-about-founder__intro,
+	.sln-about-founder__beliefs,
+	.sln-about-founder__stats {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sln-about-founder__intro {
+		gap: 40px;
+	}
+
+	.sln-about-founder__side {
+		position: static;
+		max-width: 440px;
+	}
+
+	.sln-about-founder__beliefs {
+		margin-top: 44px;
+	}
+
+	.sln-about .sln-about-founder__sub {
+		margin-top: 52px;
+	}
+}
+
+@media (max-width: 640px) {
+	.sln-about-founder__roles,
+	.sln-about-founder__skills {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sln-about-founder__roles li {
+		flex-direction: row;
+		align-items: center;
+		gap: 14px;
+		padding: 16px 18px;
+	}
+
+	.sln-about-founder__roles li + li {
+		border-top: 1px solid var(--ab-line);
+		border-left: 0;
+	}
+
+	.sln-about-founder__belief,
+	.sln-about-founder__growth {
+		padding: 24px 20px;
+		border-radius: 20px;
+	}
+
+	.sln-about-founder .sln-about-founder__goals {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sln-about-founder__goals li {
+		flex-direction: row;
+		align-items: center;
+		padding: 14px 16px;
+		font-size: 16px;
+	}
+
+	.sln-about-founder__tiles {
+		gap: 12px;
+	}
+
+	.sln-about-founder__tile {
+		min-height: 176px;
+		padding: 18px;
+		border-radius: 20px;
+	}
+
+	.sln-about-founder__tile-label {
+		font-size: 16px;
+	}
+
+	.sln-about-founder__tile-icon {
+		top: -8px;
+		right: -8px;
+	}
+
+	.sln-about-founder__tile-icon .sls-home-icon {
+		width: 60px;
+		height: 60px;
+		stroke-width: 1.4;
+	}
+
+	.sln-about-founder__tile--since {
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: center;
+		gap: 20px;
+	}
+
+	.sln-about-founder__journey {
+		flex: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sln-about-founder__skill::before,
+	.sln-about-founder__tile-icon .sls-home-icon,
+	.sln-about-founder__socials a {
+		transition: none;
+	}
 }
 
 /* ==========================================================================

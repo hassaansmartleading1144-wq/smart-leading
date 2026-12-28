@@ -204,6 +204,12 @@ function sln_enqueue_home_assets() {
 	wp_enqueue_style( 'sln-home-cases', SLN_THEME_URI . '/assets/css/home-cases.css', array( 'sln-home' ), file_exists( $cases_css ) ? (string) filemtime( $cases_css ) : SLN_THEME_VERSION );
 	wp_enqueue_script( 'sln-home-cases', SLN_THEME_URI . '/assets/js/home-cases.js', array(), file_exists( $cases_js ) ? (string) filemtime( $cases_js ) : SLN_THEME_VERSION, true );
 
+	// Regional heads (template-parts/home/regional-heads.php).
+	$regions_css = SLN_THEME_DIR . '/assets/css/home-regions.css';
+	$regions_js  = SLN_THEME_DIR . '/assets/js/home-regions.js';
+	wp_enqueue_style( 'sln-home-regions', SLN_THEME_URI . '/assets/css/home-regions.css', array( 'sln-home' ), file_exists( $regions_css ) ? (string) filemtime( $regions_css ) : SLN_THEME_VERSION );
+	wp_enqueue_script( 'sln-home-regions', SLN_THEME_URI . '/assets/js/home-regions.js', array(), file_exists( $regions_js ) ? (string) filemtime( $regions_js ) : SLN_THEME_VERSION, true );
+
 	$unused = array(
 		'sln-accomplishments',
 		'sln-businesses-choose',
